@@ -1,5 +1,5 @@
 KRONIKA - posledních 7 dní (archiv od začátku: state/kronika.db)
-Celkem zapsáno: 864 signálů, 169 obchodů, 657 hodinových snímků radaru, 649 událostí
+Celkem zapsáno: 864 signálů, 171 obchodů, 658 hodinových snímků radaru, 652 událostí
 
 NEKOUPENÉ SIGNÁLY A JAK BY DOPADLY (stínové obchody):
   Degen II  | paměť: když likvidita = do 150k $, prodělal j |   2x, vyhrálo by 1, průměr -35.3 %
@@ -29,7 +29,7 @@ NEKOUPENÉ SIGNÁLY A JAK BY DOPADLY (stínové obchody):
 UZAVŘENÉ OBCHODY:
   Medvěd    |   2 obchodů, 0 výher, průměr -26.0 %, celkem -63.61 $
   Sokol     |   2 obchodů, 0 výher, průměr -2.7 %, celkem -26.04 $
-  Stín      |  10 obchodů, 3 výher, průměr -2.2 %, celkem -42.32 $
+  Stín      |  12 obchodů, 3 výher, průměr -2.0 %, celkem -46.62 $
 
 NEJČASTĚJŠÍ COINY NA RADARU:
-  BTC (168h), CATE (168h), PENGU (142h), PEARL (85h), ETH (72h), VVV (56h), ZYLO (56h), HYPE (55h), SOL (49h), MON (48h), SUI (47h), TOSHI (43h), WLFI (39h), TRUMP (37h), XRP (35h), PEI (29h), USD1 (29h), ZEC (28h), PUMP (27h), VAR (24h)
+  BTC (168h), CATE (168h), PENGU (142h), PEARL (86h), ETH (72h), ZYLO (57h), HYPE (55h), VVV (55h), SOL (49h), MON (48h), SUI (46h), TOSHI (44h), WLFI (40h), TRUMP (36h), XRP (35h), PEI (30h), USD1 (29h), ZEC (28h), PUMP (27h), PUMPCHAN (25h)

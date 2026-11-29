@@ -7,9 +7,18 @@ Lev-50   roč.  +4.1 % | celkem  +22.0 % | max propad 38.3 % | Sharpe 0.29 | 191
 Sokol    roč.  +4.9 % | celkem  +26.1 % | max propad  7.3 % | Sharpe 0.74 | 129 obch., úspěšnost 72 % | 2022:+0% 2023:+1% 2024:+11% 2025:+8% 2026:+4%
 Spořič   roč.  +8.1 % | celkem  +46.2 % | max propad 31.0 % | Sharpe 0.46 | 0 obch., úspěšnost 0 % | 2022:-6% 2023:+12% 2024:+53% 2025:+4% 2026:-13%
 Želva    roč.  +7.7 % | celkem  +43.5 % | max propad 33.1 % | Sharpe 0.33 | 19 obch., úspěšnost 42 % | 2022:-15% 2023:+39% 2024:+50% 2025:-6% 2026:-15%
+Portfolio roč.  +7.3 % | celkem  +41.0 % | max propad 11.2 % | Sharpe 0.75 | 93 obch., úspěšnost 59 % | 2022:-7% 2023:+10% 2024:+19% 2025:+13% 2026:+3%
 S&P 500  roč. +10.4 % | celkem  +62.6 % | max propad 24.5 % | Sharpe 0.66 | srovnání: jen držet | 2022:-19% 2023:+26% 2024:+25% 2025:+18% 2026:+8%
-Bitcoin  roč.  +6.5 % | celkem  +36.3 % | max propad 66.8 % | Sharpe 0.31 | srovnání: jen držet | 2022:-62% 2023:+156% 2024:+121% 2025:-6% 2026:-32%
+Bitcoin  roč.  +7.0 % | celkem  +39.0 % | max propad 66.8 % | Sharpe 0.32 | srovnání: jen držet | 2022:-62% 2023:+156% 2024:+121% 2025:-6% 2026:-31%
+Portfolio: pravidlo 7 PROŠEL ✅ celkem +41 % (propad 11 %) vs. S&P 500 +63 % (propad 24 %)
 
-VÍCELETÝ TEST 2021-11-28..2026-11-22 (po čtvrtletích; rozhoduje poctivé přehrání - nastavení vybrané jen z minulosti) | dokončen 2026-11-22
-Stín    NEPROŠEL ❌ | poctivě -99.9 % (v plusu 0/16 čtvrtletí s obchody) | nejodolnější {'atr_mult': 3.0, 'max_hold_h': 48} v plusu 2/20, 3443 obch.
-        čtvrtletí %: +5 +13 -9 -26 -24 -75 -16 -21 -21 -28 -23 -20 -31 -46 -39 -25 -60 -53 -17 -16
+VÍCELETÝ TEST 2021-12-05..2026-11-29 (po čtvrtletích; rozhoduje poctivé přehrání - nastavení vybrané jen z minulosti) | dokončen 2026-11-29
+Stín    NEPROŠEL ❌ | poctivě -99.9 % (v plusu 1/16 čtvrtletí s obchody) | nejodolnější {'atr_mult': 2.5} v plusu 3/20, 3477 obch.
+        čtvrtletí %: +4 +11 -4 -18 -18 -78 -20 -21 -23 -20 +7 -31 -36 -51 -35 -34 -63 -51 -10 -26
+Stín Opatrný NEPROŠEL ❌ | poctivě -87.7 % (v plusu 1/15 čtvrtletí s obchody) | nejodolnější {} v plusu 2/19, 2241 obch.
+        čtvrtletí %: +4 -5 -8 -5 -41 -7 -7 -8 -7 +1 -8 -11 -17 -11 -12 -26 -20 -1 -9
+Stín Rychlý NEPROŠEL ❌ | poctivě -100.0 % (v plusu 1/16 čtvrtletí s obchody) | nejodolnější {} v plusu 2/20, 4701 obch.
+        čtvrtletí %: +6 -9 -14 -21 -13 -79 -23 -22 -23 -20 +3 -31 -40 -57 -40 -39 -64 -51 -14 -20
+Stín Velký NEPROŠEL ❌ | poctivě -99.1 % (v plusu 1/16 čtvrtletí s obchody) | nejodolnější {} v plusu 2/20, 2681 obch.
+        čtvrtletí %: -1 +1 -0 -8 -10 -61 -11 -15 -15 -35 -12 -24 -33 -42 -21 -24 -40 -33 +12 -9
+  (výpadky dat: 1, např. Stín Opatrný 2021-12: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))
