@@ -217,6 +217,15 @@ h3 { margin: 14px 0 4px; font: 600 11px var(--mono); letter-spacing: .1em; text-
 .evalc { border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; display: grid; gap: 2px; font-size: 11.5px; background: var(--s2) }
 .evalc b { font-size: 12.5px; display: flex; justify-content: space-between } .ok { color: var(--up-t) } .no { color: var(--ink3) }
 
+/* ---------- portfolio: do čeho investuje ---------- */
+.pfhold { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 22px }
+@media (max-width: 900px) { .pfhold { grid-template-columns: 1fr } }
+.pfhold .segbar { height: 44px } .pfhold .segbar div { font-size: 12.5px; padding: 0 9px; flex-direction: column; align-items: flex-start; justify-content: center; line-height: 1.15 }
+.pfhold .segbar div small { font-size: 10.5px; opacity: .85 }
+.part { font: 500 10px var(--mono); letter-spacing: .06em; text-transform: uppercase; padding: 1px 6px; border-radius: 3px; background: var(--s3); color: var(--ink2) }
+.wbar { display: inline-block; width: 110px; height: 6px; background: var(--s3); border-radius: 3px; position: relative; vertical-align: middle }
+.wbar i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 3px } .wbar b { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--ink) }
+
 /* ---------- výzkum: mapa trhu, makro ---------- */
 .heat { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 3px }
 .heat .g { grid-column: 1 / -1; font: 500 10px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink3); padding: 8px 0 3px }
@@ -260,13 +269,16 @@ footer { max-width: 1480px; margin: 0 auto; padding: 0 16px 28px; font: 11px var
 <div class="wrap">
   <!-- ================================================================ PORTFOLIO -->
   <div class="page" id="pagePortfolio" hidden>
-    <section class="p s8">
-      <div class="ph"><h2>Společné portfolio</h2><span class="sub" id="pfstate"></span></div>
-      <div class="cards" id="pfcards"></div>
+    <section class="p">
+      <div class="ph"><h2>Do čeho portfolio investuje</h2><span class="sub" id="pfweek"></span></div>
+      <div class="pfhold">
+        <div><div class="lbl" id="pfholdLbl">Zainvestováno</div><div class="fig" id="pfInv">–</div><div class="delta" id="pfInvSub"></div><div class="kv" id="pfKv"></div></div>
+        <div><div id="pfalloc"></div><div class="tw" id="pfholdings"></div></div>
+      </div>
     </section>
-    <section class="p s4">
-      <div class="ph"><h2>Rozložení peněz</h2><span class="sub" id="pfweek"></span></div>
-      <div id="pfalloc"></div>
+    <section class="p">
+      <div class="ph"><h2>Jak se rozhoduje</h2><span class="sub" id="pfstate"></span></div>
+      <div class="cards" id="pfcards"></div>
     </section>
     <section class="p s6">
       <div class="ph"><h2>Výnos vs. propad</h2><span class="sub">dlouhodobý test · nahoře vlevo je nejlíp</span></div>
@@ -977,6 +989,48 @@ document.addEventListener("keydown", e => {
 });
 
 // ---------------------------------------------------------------- PORTFOLIO
+const PF_ROLE = { ITOT: "celý americký akciový trh", SHV: "krátké státní dluhopisy USA (skoro bez kolísání, úrok)", IAU: "zlato", VGIT: "střední státní dluhopisy USA",
+  VGT: "technologické firmy USA", IEFA: "akcie vyspělého světa (Evropa, Japonsko…)", IEMG: "akcie rozvíjejících se trhů", VGLT: "dlouhé státní dluhopisy USA",
+  XLRE: "nemovitostní firmy USA", PDBC: "suroviny (ropa, kovy, zemědělství)" };
+function pfPart(sym, P) {
+  const p = [];
+  if (sym === "ITOT") p.push("jádro");
+  if ((P.picks || []).includes(sym)) p.push("rotace");
+  if (["IAU", "VGIT"].includes(sym)) p.push("pojistka");
+  if (sym === "SHV") p.push("bezpečí");
+  return p.join(" + ") || "–";
+}
+function renderHoldings(P) {
+  const bot = (RAW.bots || []).find(b => b.name === "Portfolio"), T = P.targets || {};
+  const eq = bot ? bot.equity : 1000, cash = bot ? Math.max(0, bot.cash) : eq;
+  const pos = new Map((bot ? bot.positions : []).map(p => [p.symbol, p]));
+  const syms = [...new Set([...Object.keys(T), ...pos.keys()])].sort((a, z) => (T[z] || 0) - (T[a] || 0));
+  const inv = [...pos.values()].reduce((a, p) => a + p.qty * p.last, 0), held = pos.size > 0;
+  $("pfweek").textContent = (P.week ? "plán na týden " + P.week : "") + (P.scale < 1 ? ` · brzda: akcie jen na ${Math.round(P.scale * 100)} %` : "");
+  $("pfholdLbl").textContent = held ? "Zainvestováno" : "Plán (zatím nenakoupeno)";
+  countTo($("pfInv"), held ? inv : Object.values(T).reduce((a, w) => a + w * eq, 0), bigUsd);
+  const pnl = [...pos.values()].reduce((a, p) => a + p.pnl, 0);
+  $("pfInvSub").innerHTML = held ? `<span class="pill">${Math.round(inv / eq * 100)} % peněz</span><span class="${cls(pnl)}">${susd(pnl)} na pozicích</span>`
+    : `<span class="pill">${Math.round(Object.values(T).reduce((a, w) => a + w, 0) * 100)} % peněz</span><span class="dim">nakoupí po otevření burzy (15:30 Praha)</span>`;
+  $("pfKv").innerHTML = [["Hodnota portfolia", usd(eq)], ["Výnos", bot ? `<span class="${cls(bot.return)}">${sgn(bot.return, 2)}</span>` : "–"],
+    ["Hotovost", usd(cash, 0)], ["Pozic", `${pos.size} <span class="dim">z ${Object.keys(T).length} plánovaných</span>`]]
+    .map(([k, v]) => `<div><div class="k">${k}</div><div class="v">${v}</div></div>`).join("");
+  if (!syms.length) { $("pfalloc").innerHTML = `<div class="empty">Plán se spočítá při první kontrole trhu (do hodiny po zapojení).</div>`; $("pfholdings").innerHTML = ""; return; }
+  const colOf = new Map(syms.map((s, i) => [s, SLOT[i % SLOT.length]]));
+  const parts = syms.map(s => ({ label: s, v: held ? (pos.has(s) ? pos.get(s).qty * pos.get(s).last : 0) : (T[s] || 0) * eq, color: colOf.get(s), dark: colOf.get(s) === "#d28e05" })).filter(p => p.v > 0);
+  if (held && cash > 5) parts.push({ label: "hotovost", v: cash, color: "#474a51" });
+  const tot = parts.reduce((a, p) => a + p.v, 0) || 1;
+  $("pfalloc").innerHTML = `<div class="segbar">${parts.map(p => `<div style="flex-grow:${p.v};background:${p.color}${p.dark ? ";color:#0b0c0e" : ""}" ${dt(usd(p.v, 0) + " · " + Math.round(p.v / tot * 100) + " %", p.label + (PF_ROLE[p.label] ? " · " + PF_ROLE[p.label] : ""))}>
+      ${p.v / tot > .07 ? `<b>${esc(p.label)}</b><small>${Math.round(p.v / tot * 100)} %</small>` : ""}</div>`).join("")}</div>`;
+  $("pfholdings").innerHTML = `<table><thead><tr><th class="l">ETF</th><th class="l">Co to je</th><th class="l">Část</th><th class="l">Teď / cíl</th><th>Cíl</th><th>Teď</th><th>Kolik $</th><th>Zisk</th></tr></thead><tbody>` +
+    syms.map(s => { const p = pos.get(s), tgt = T[s] || 0, val = p ? p.qty * p.last : 0, now = val / eq, c = colOf.get(s);
+      return `<tr><td class="l"><span class="key" style="--k:${c}"></span><b>${esc(s)}</b></td><td class="l mut">${esc(PF_ROLE[s] || "")}</td><td class="l"><span class="part">${esc(pfPart(s, P))}</span></td>
+        <td class="l"><span class="wbar" ${dt("teď " + Math.round(now * 100) + " % · cíl " + Math.round(tgt * 100) + " %", s)}><i style="width:${Math.min(100, now / .55 * 100)}%;background:${c}"></i><b style="left:${Math.min(100, tgt / .55 * 100)}%"></b></span></td>
+        <td>${Math.round(tgt * 100)} %</td><td>${held ? Math.round(now * 100) + " %" : "–"}</td><td>${held ? usd(val, 0) : `<span class="dim">${usd(tgt * eq, 0)}</span>`}</td>
+        <td class="${p ? cls(p.pnl) : ""}">${p ? `${susd(p.pnl)} <span class="dim">(${sgn(p.pnl_pct)})</span>` : "–"}</td></tr>`; }).join("") +
+    (held ? `<tr><td class="l"><span class="key" style="--k:#474a51"></span><b>hotovost</b></td><td class="l mut">rezerva na dorovnání</td><td></td><td></td><td>${Math.round((1 - Object.values(T).reduce((a, w) => a + w, 0)) * 100)} %</td><td>${Math.round(cash / eq * 100)} %</td><td>${usd(cash, 0)}</td><td></td></tr>` : "") + `</tbody></table>` +
+    `<div class="note">Čárka v pruhu = cíl. Když se pozice od cíle odchýlí o víc než 4 body, portfolio ji při týdenním přepočtu dorovná.</div>`;
+}
 function renderPortfolio() {
   const P = RAW.portfolio || {}, L = RAW.longtest || {};
   $("pfstate").textContent = P.active ? "obchoduje na papíře" : P.passed === false ? "neprošlo testem - neobchoduje" : P.passed ? "prošlo testem - zapojí se do hodiny" : "čeká na dlouhodobý test";
@@ -985,19 +1039,9 @@ function renderPortfolio() {
     ["pojistka 20 %", "Zlato (IAU) a střední dluhopisy (VGIT), každé jen ve vlastním růstovém trendu."],
     ["brzda", "Když trh divoce kolísá, akcie se zmenší až na polovinu a peníze jdou do bezpečných dluhopisů."]];
   $("pfcards").innerHTML = `<div class="idea ${P.passed ? "příležitost" : P.passed === false ? "opatrnost" : "trh"}" style="grid-column:1/-1"><span class="k">pravidlo 7 · cíl: jako trh, ale s menšími propady</span>
-      <b>${esc(P.verdict || "čeká na dlouhodobý test")}</b><p class="r">Test běží na serveru jednou denně (asi 6 let historie, s poplatky a skluzem). Obchodovat začne samo, až projde.</p></div>` +
+      <b>${esc(P.verdict || "čeká na dlouhodobý test")}</b><p class="r">Test běží na serveru jednou denně (asi 6 let historie, s poplatky a skluzem). ${P.active ? "Prošlo, takže obchoduje na papíře se svými $1000." : "Obchodovat začne samo, až projde."}</p></div>` +
     parts.map(([k, v], i) => `<div class="idea trh" style="--i:${i + 1}"><span class="k">${esc(k)}</span><p style="margin-top:4px">${esc(v)}</p></div>`).join("");
-  const T = Object.entries(P.targets || {}).sort((a, z) => z[1] - a[1]);
-  $("pfweek").textContent = P.week ? "týden " + P.week + (P.scale < 1 ? ` · brzda ${Math.round(P.scale * 100)} %` : "") : "";
-  const group = s => s === "ITOT" ? 0 : s === "SHV" ? 4 : ["IAU", "VGIT"].includes(s) ? 2 : 1;
-  $("pfalloc").innerHTML = T.length ? "" : `<div class="empty">Rozložení se spočítá po prvním týdenním přepočtu (až portfolio začne obchodovat).</div>`;
-  if (T.length) {
-    segbar($("pfalloc"), T.map(([s, w], i) => ({ label: s, v: w, color: SLOT[i % SLOT.length], dark: SLOT[i % SLOT.length] === "#d28e05" })), v => Math.round(v * 100) + " %");
-    const ROLE = { ITOT: "jádro · celý trh USA", SHV: "bezpečí · krátké dluhopisy", IAU: "zlato", VGIT: "střední dluhopisy", VGT: "technologie", IEFA: "vyspělý svět",
-      IEMG: "rozvíjející se trhy", VGLT: "dlouhé dluhopisy", XLRE: "nemovitosti", PDBC: "suroviny" };
-    $("pfalloc").insertAdjacentHTML("beforeend", `<table style="margin-top:12px"><thead><tr><th class="l">ETF</th><th class="l">Co to je</th><th>Cíl</th></tr></thead><tbody>` +
-      T.map(([s, w], i) => `<tr><td class="l"><span class="key" style="--k:${SLOT[i % SLOT.length]}"></span><b>${esc(s)}</b></td><td class="l mut">${esc(ROLE[s] || "")}</td><td>${Math.round(w * 100)} %</td></tr>`).join("") + `</tbody></table>`);
-  }
+  renderHoldings(P);
   const names = ["Portfolio", "S&P 500", "Kompas", "Sokol", "Spořič", "Lev-50", "Želva", "Bitcoin"].filter(n => L[n]);
   const pcol = n => n === "Portfolio" ? "#338ced" : n in BENCH ? BENCH[n] : "#6c717a";
   const spx = L["S&P 500"];

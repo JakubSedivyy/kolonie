@@ -758,7 +758,7 @@ class Colony:
                          for ok, c in [report.evaluate(w, 0)]],
                 "bench": self.bench, "longtest": longtest, "research": self.research.snapshot(),
                 "portfolio": {"active": self.portfolio in self.bar_agents, "passed": self.portfolio_verdict[0],
-                              "verdict": self.portfolio_verdict[1], "targets": self.portfolio.targets,
+                              "verdict": self.portfolio_verdict[1], "targets": self.portfolio.targets, "picks": self.portfolio.picks,
                               "scale": self.portfolio.scale, "week": self.portfolio.week,
                               "rules": (PortfolioAgent.__doc__ or "").strip()}}
 

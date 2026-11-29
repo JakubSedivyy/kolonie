@@ -19,7 +19,7 @@ class DegenAgent:
     name = "Degen II"
     asset_class = "degen"
     crypto = True
-    position_usd = 30.0           # 3 % peněženky na jeden coin (první Degen sázel 5 % a umřel)
+    position_usd = 100.0          # 10 % peněženky na coin (29. 11. 2026 z 3 % - Jakub chtěl větší sázky; první Degen sázel 5 % a umřel)
     max_positions = 4
     min_liquidity = 100_000       # první Degen: 30k -> rug pully
     max_fdv = 20_000_000

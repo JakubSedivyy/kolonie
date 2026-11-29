@@ -797,7 +797,7 @@ class DipAgent(DailyAgent):
     name = "Sokol"
     indexes = ["IVV", "QQQM", "DIA", "IWM"]
     max_positions = 2
-    slot_frac = 0.48
+    slot_frac = 0.66          # 29. 11. 2026: z 0.48 - většina peněz do prvního poklesu (druhý dostane zbytek)
     rsi_max = 10
     stop_pct = 0.10
 
@@ -826,12 +826,13 @@ class DipAgent(DailyAgent):
 
 class SaverAgent(DailyAgent):
     """SPOŘIČ - pravidelné investování, srovnání pro ostatní boty.
-    Každý týden přikoupí za $50 index S&P 500 (VOO) a za $50 bitcoin (přes ETF IBIT - akcie,
-    takže bez poplatků za krypto). Nic nechytá, nic neprodává. Peníze dojdou zhruba za 10 týdnů,
-    pak jen drží. Ukazuje, jestli ostatní boti porazí obyčejné spoření."""
+    Každý týden přikoupí za $200 index S&P 500 (VOO) a za $200 bitcoin (přes ETF IBIT - akcie,
+    takže bez poplatků za krypto), až má v každém ~$490. Nic nechytá, nic neprodává. Od 29. 11. 2026
+    (Jakub chtěl, aby boti investovali většinu peněz) je plně zainvestovaný za ~3 týdny, pak jen drží.
+    Ukazuje, jestli ostatní boti porazí obyčejné spoření."""
     name = "Spořič"
     plan = ["VOO", "IBIT"]
-    weekly_usd = 50.0
+    weekly_usd = 200.0
     cap_usd = 490.0            # max vloženo do jednoho symbolu
     max_positions = 2
 
@@ -853,9 +854,10 @@ class SaverAgent(DailyAgent):
         """Vrátí (dolary, klíč týdne, důvod), když je čas přikoupit, jinak None."""
         wk = self.week(now)
         last = lot.meta.get("topup_key") or self.week(lot.opened)
-        if wk == last or lot.cost >= self.cap_usd:
+        if wk == last or lot.cost >= self.cap_usd - 10:
             return None
-        usd = self.size_usd(0, 0)
+        usd = min(self.size_usd(0, 0), self.cap_usd - lot.cost)     # nepřestřelit strop na symbol
+        usd = usd if usd >= 10.0 else 0.0
         return (usd, wk, f"pravidelné spoření (týden {wk})") if usd else None
 
 

@@ -28,8 +28,8 @@ class ShadowAgent:
     crypto = True
     minutes = 60
     max_positions = 3
-    risk_per_trade = 0.01
-    max_position_frac = 0.30
+    risk_per_trade = 0.025         # 29. 11. 2026 z 1 % (Jakub chtěl investovat většinu peněz): pozice ~25-33 %
+    max_position_frac = 0.33       # 3 pozice = až ~100 % peněženky
     atr_mult = 2.5
     max_hold_h = 72
     funding_8h = 0.0001
@@ -159,10 +159,11 @@ class ShadowAgent:
 # Na přání Jakuba 29. 11. 2026: tři pokusné klony s jiným nastavením (výjimka z pravidla 7 - jen simulace,
 # Stín v pětiletém testu NEPROŠEL; klony jdou taky do víceletého testu, ať je vidět, jestli je to jen štěstí).
 class ShadowCautious(ShadowAgent):
-    """STÍN OPATRNÝ - jako Stín, ale poloviční sázky, max 2 pozice, širší stop a kratší držení."""
+    """STÍN OPATRNÝ - jako Stín, ale menší riziko na obchod, max 2 pozice, širší stop a kratší držení."""
     name = "Stín Opatrný"
     max_positions = 2
-    risk_per_trade = 0.005
+    risk_per_trade = 0.02          # 29. 11. 2026 z 0,5 % (víc peněz v obchodech); pořád míň než Stín
+    max_position_frac = 0.45
     atr_mult = 3.0
     max_hold_h = 48
 

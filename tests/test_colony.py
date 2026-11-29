@@ -902,15 +902,19 @@ def test_live_colony_ticks():
     c2.mood = "risk_off"                                          # nálada spoření nezmenší
     c2.run_bar_agent(sav, now)
     assert set(sav.wallet.lots) == {"VOO", "IBIT"}, sav.wallet.lots
-    assert all(abs(l.cost - 50) < 0.5 for l in sav.wallet.lots.values())
+    assert all(abs(l.cost - 200) < 1 for l in sav.wallet.lots.values())          # 29. 11.: $200 týdně
     c2.last_bar = {}
     c2.run_bar_agent(sav, now)
-    assert all(abs(l.cost - 50) < 0.5 for l in sav.wallet.lots.values())   # stejný týden nepřikupuje
+    assert all(abs(l.cost - 200) < 1 for l in sav.wallet.lots.values())   # stejný týden nepřikupuje
     sav.wallet.lots["VOO"].meta["topup_key"] = "2000-01"          # jako by minulý nákup byl dávno
     c2.last_bar = {}
     c2.run_bar_agent(sav, now)
-    assert abs(sav.wallet.lots["VOO"].cost - 100) < 1, sav.wallet.lots["VOO"].cost
+    assert abs(sav.wallet.lots["VOO"].cost - 400) < 2, sav.wallet.lots["VOO"].cost
     assert sav.wallet.lots["VOO"].meta["topup_key"] == SaverAgent.week(now)
+    sav.wallet.lots["VOO"].meta["topup_key"] = "2000-02"
+    c2.last_bar = {}
+    c2.run_bar_agent(sav, now)
+    assert abs(sav.wallet.lots["VOO"].cost - SaverAgent.cap_usd) < 2, sav.wallet.lots["VOO"].cost   # strop $490, ne $600
     assert any("Spořič PŘIKOUPIL VOO" in m for m in out)
     # Kompas si výběr měsíce pamatuje přes restart
     kom = [a for a in c2.bar_agents if a.name == "Kompas"][0]
@@ -1795,6 +1799,20 @@ def test_portfolio_joins_colony_only_after_passing():
     assert len(st.bar_agents) == 1 and len(sent) == 1
     os.remove(path)
     assert config.profit_deadline("Portfolio") == 90
+
+
+def test_bots_invest_most_of_the_money():
+    """29. 11. 2026 (Jakub): boti mají investovat většinu peněz. Stín: jedna pozice ~25-33 %, 3 pozice skoro vše;
+    Sokol dá do prvního poklesu 2/3; Spořič je plně zainvestovaný za ~3 týdny; Degen sází 10 %."""
+    from colony.agents.shadow import ShadowCautious
+    for cls_, lo in ((ShadowAgent, 0.24), (ShadowCautious, 0.30)):
+        a = cls_(None)
+        eq = 1000.0
+        frac = min(eq * a.risk_per_trade / 0.06, eq * a.max_position_frac) / eq      # typický stop 6 %
+        assert lo <= frac <= a.max_position_frac and a.max_positions * a.max_position_frac >= 0.9, (a.name, frac)
+    assert DipAgent.slot_frac >= 0.6
+    assert SaverAgent.weekly_usd * 3 >= SaverAgent.cap_usd
+    assert DegenAgent.position_usd >= 100
 
 
 if __name__ == "__main__":

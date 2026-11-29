@@ -19,7 +19,7 @@ Majitel: Jakub (píše česky, neformálně). Odpovídej česky, srozumitelně, 
   Výsledek na konci `lab.txt`. Od 22. 11. v něm je i Stín (`lab.MULTIYEAR_ONLY`, přehrání `colony/shadowtest.py`).
 - V dlouhodobém testu jsou od 22. 11. i dva kandidáti, kteří ŽIVĚ NEOBCHODUJÍ: Lev-50 (Lev na 50 největších firmách
   ke konci 2021 - bez zkreslení dnešními hvězdami) a Želva (týdenní trend BTC/ETH). Do kolonie jen když projdou (pravidlo 7).
-- KLONY STÍNA (od 29. 11. 2026 na přání Jakuba, výjimka z pravidla 7 - jen simulace): Stín Opatrný (poloviční sázky,
+- KLONY STÍNA (od 29. 11. 2026 na přání Jakuba, výjimka z pravidla 7 - jen simulace): Stín Opatrný (menší riziko,
   max 2 pozice), Stín Rychlý (těsnější stop, drží max 24 h), Stín Velký (jen BTC/ETH/SOL... bez meme coinů).
   `colony/agents/shadow.py` (`SHADOW_CLONES`), jdou i do víceletého testu (`lab.MULTIYEAR_ONLY`). Jakub byl upozorněn,
   že Stín v pětiletém testu prodělal 99,9 % a vydělává jen při pádu krypta. Ostatní boti zůstávají.
