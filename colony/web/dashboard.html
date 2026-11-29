@@ -283,8 +283,19 @@ canvas.fx { position: fixed; inset: 0; pointer-events: none; z-index: 60 }
   </header>
   <div id="banner" class="banner" hidden></div>
   <nav class="tabs pages" id="pages" role="group" aria-label="Stránka">
-    <button type="button" data-p="stin">🥷 Stíny</button><button type="button" data-p="other">🤖 Ostatní boti</button><button type="button" data-p="research">🔎 Výzkum</button>
+    <button type="button" data-p="stin">🥷 Stíny</button><button type="button" data-p="other">🤖 Ostatní boti</button><button type="button" data-p="portfolio">💼 Portfolio</button><button type="button" data-p="research">🔎 Výzkum</button>
   </nav>
+  <div id="pagePortfolio" hidden>
+    <section class="card reveal in">
+      <div class="card-h"><h2><span class="ic">💼</span>Společné portfolio</h2><span class="hint" id="pfstate"></span></div>
+      <div class="research-note">Cíl: vydělat podobně jako trh, ale s menšími propady. Obchodovat začne samo, až projde dlouhodobým testem (pravidlo 7).</div>
+      <div class="rgrid" id="pfcards"></div>
+    </section>
+    <section class="card reveal in">
+      <div class="card-h"><h2><span class="ic">⚖️</span>Portfolio vs. jen držet S&amp;P 500</h2><span class="hint">dlouhodobý test na historii</span></div>
+      <div class="tablewrap" id="pfcompare"></div>
+    </section>
+  </div>
   <div id="pageResearch" hidden>
     <section class="card reveal in">
       <div class="card-h"><h2><span class="ic">💡</span>Body k zamyšlení</h2><span class="hint" id="rinfo"></span></div>
@@ -444,7 +455,7 @@ const hhmm = iso => new Date(iso).toLocaleTimeString("cs-CZ", { hour: "2-digit",
 const cls = x => x >= 0 ? "pos" : "neg";
 let page = "stin", RAW = null;
 try { page = localStorage.getItem("page") || "stin"; } catch (e) {}
-const isStin = b => (b.family || (String(b.name).startsWith("Stín") ? "stin" : "other")) === "stin";
+const fam = b => b.family || (String(b.name).startsWith("Stín") ? "stin" : "other");
 let painted = false, S = null, prevEq = {}, seenEv = null, tradeFilter = "Vše", hidden = new Set(), heroRange = "all", heroChart = null, perfChart = null;
 try { tradeFilter = localStorage.getItem("tf") || "Vše"; hidden = new Set(JSON.parse(localStorage.getItem("hid") || "[]")); heroRange = localStorage.getItem("hr") || "all"; } catch (e) {}
 
@@ -948,7 +959,7 @@ async function loadCandles(b, key) {
 function pageData(raw) {
   // Stíny / Ostatní boti: stejný dashboard, jen s boty té stránky (součty, grafy i obchody se počítají jen z nich)
   if (page === "research") return raw;
-  const bots = (raw.bots || []).filter(b => page === "stin" ? isStin(b) : !isStin(b));
+  const bots = (raw.bots || []).filter(b => fam(b) === page);
   const names = new Set(bots.map(b => b.name));
   return { ...raw, bots, trades: (raw.trades || []).filter(t => names.has(t.bot)), eval: (raw.eval || []).filter(e => names.has(e.bot)) };
 }
@@ -960,12 +971,32 @@ function setPage(p) {
 function renderPages() {
   $("pages").querySelectorAll("button").forEach(b => { b.setAttribute("aria-pressed", b.dataset.p === page); b.onclick = () => setPage(b.dataset.p); });
   $("pageResearch").hidden = page !== "research";
-  $("pageBots").hidden = page === "research";
+  $("pagePortfolio").hidden = page !== "portfolio";
+  $("pageBots").hidden = page === "research" || (page === "portfolio" && !(S && S.bots && S.bots.length));
   document.querySelectorAll("[data-only]").forEach(el => el.hidden = el.dataset.only !== page);
-  $("heroLbl").textContent = page === "stin" ? "Hodnota Stínů" : "Hodnota ostatních botů";
+  $("heroLbl").textContent = { stin: "Hodnota Stínů", portfolio: "Hodnota portfolia" }[page] || "Hodnota ostatních botů";
 }
 const R_GROUP = { trhy: "Akciové trhy", sektory: "Sektor", "přístavy": "Bezpečné přístavy a suroviny", krypto: "Krypto" };
 function trendCell(x) { return x == null ? "<td>–</td>" : `<td class="${x ? "pos" : "neg"}">${x ? "↑ nad" : "↓ pod"}</td>`; }
+function renderPortfolio() {
+  const P = (RAW && RAW.portfolio) || {}, L = (RAW && RAW.longtest) || {};
+  $("pfstate").textContent = P.active ? "obchoduje na papíře" : P.passed === false ? "neprošlo testem - neobchoduje" : "čeká na dlouhodobý test";
+  const T = Object.entries(P.targets || {}).sort((a, z) => z[1] - a[1]);
+  const parts = [["jádro 50 %", "celý americký trh (ITOT), když roste; jinak krátké státní dluhopisy (SHV)"],
+    ["rotace 30 %", "3 nejsilnější ETF (akcie, technologie, svět, zlato, dluhopisy, nemovitosti, suroviny), jen když rostou"],
+    ["pojistka 20 %", "zlato (IAU) a střední dluhopisy (VGIT), každé jen ve vlastním růstovém trendu"],
+    ["brzda", "když trh divoce kolísá, akcie se zmenší (nejvýš na polovinu) a peníze jdou do bezpečných dluhopisů"]];
+  $("pfcards").innerHTML = `<div class="idea ${P.passed ? "příležitost" : P.passed === false ? "opatrnost" : "trh"}"><span class="k">pravidlo 7</span><b>${esc(P.verdict || "čeká na dlouhodobý test")}</b>
+      <p class="r">Test běží na serveru jednou denně (asi 6 let historie, s poplatky a skluzem).</p></div>` +
+    parts.map(([k, v]) => `<div class="idea trh"><span class="k">${esc(k)}</span><p>${esc(v)}</p></div>`).join("") +
+    (T.length ? `<div class="idea trh"><span class="k">rozložení ${esc(P.week || "")}</span><p>${T.map(([s, w]) => `<b style="display:inline">${esc(s)}</b> ${(w * 100).toFixed(0)} %`).join(" · ")}</p>` +
+      (P.scale < 1 ? `<p class="r">⚠️ brzda: akcie jen na ${(P.scale * 100).toFixed(0)} %</p>` : "") + `</div>` : "");
+  const rows = ["Portfolio", "S&P 500", "Kompas", "Sokol", "Spořič", "Bitcoin"].filter(n => L[n]);
+  $("pfcompare").innerHTML = rows.length ? `<table><thead><tr><th class="l">Kdo</th><th>Ročně</th><th>Celkem</th><th>Největší propad</th><th>Sharpe</th></tr></thead><tbody>` +
+    rows.map(n => { const r = L[n]; return `<tr${n === "Portfolio" ? ' style="font-weight:700"' : ""}><td class="l">${esc(n)}${n === "S&P 500" || n === "Bitcoin" ? " <span class=\"muted\">(jen držet)</span>" : ""}</td>
+      <td class="${cls(r.cagr)}">${sgn(r.cagr)}</td><td class="${cls(r.return)}">${sgn(r["return"], 0)}</td><td class="neg">${sgn(-r.max_dd, 0)}</td><td>${r.sharpe ?? "–"}</td></tr>`; }).join("") + `</tbody></table>` +
+    (L.Portfolio ? "" : `<div class="empty">Portfolio v testu ještě není - spočítá se při nejbližším běhu laboratoře (do 6 h).</div>`) : `<div class="empty">Dlouhodobý test se zatím nenačetl.</div>`;
+}
 function renderResearch() {
   const R = (RAW && RAW.research) || {};
   $("rinfo").textContent = R.generated ? "aktualizováno " + ago(R.generated) + (R.errors && R.errors.length ? ` · ${R.errors.length} zdrojů nedostupných` : "") : "první přehled se počítá (do pár minut po startu)…";
@@ -988,6 +1019,10 @@ function renderResearch() {
 function render() {
   try { renderPages(); } catch (e) { console.error("pages", e); }
   if (page === "research") { try { renderHeader(); } catch (e) {} try { renderResearch(); } catch (e) { console.error("research", e); } return; }
+  if (page === "portfolio") {
+    try { renderPortfolio(); } catch (e) { console.error("portfolio", e); }
+    if (!S || !S.bots || !S.bots.length) { try { renderHeader(); } catch (e) {} return; }
+  }
   if (!S || !S.bots || !S.bots.length) { $("chips").innerHTML = `<span class="chip">Kolonie se rozjíždí…</span>`; return; }
   const steps = [renderHeader, renderHero, renderKpis, renderGroups, renderRace, renderPerf, renderDonut, renderHisto, renderHeat,
     renderPositions, renderEvents, renderRadar, renderLongtest, renderTrades, renderEval, () => renderDetail()];

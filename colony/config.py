@@ -28,7 +28,8 @@ START_CAPITAL = 1000.0          # každý bot začíná s $1000
 DEATH_EQUITY = 800.0            # pod $800 (-20 %) bot umírá
 PROFIT_DEADLINE_DAYS = 30       # když po 30 dnech nemá víc než na začátku, umírá
 # dlouhodobí boti obchodují málo a drží týdny až měsíce -> delší lhůta (Jakub schválil 16. 11. 2026)
-PROFIT_DEADLINE_BY_BOT = {"Kompas": 90, "Lev": 90, "Sokol": 90, "Spořič": 90}
+PROFIT_DEADLINE_BY_BOT = {"Kompas": 90, "Lev": 90, "Sokol": 90, "Spořič": 90,
+                          "Portfolio": 90}     # 29. 11. 2026: dlouhodobé jako ostatní (Jakub chtěl celý plán)
 
 
 def profit_deadline(name: str) -> int:

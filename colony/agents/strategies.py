@@ -857,3 +857,149 @@ class SaverAgent(DailyAgent):
             return None
         usd = self.size_usd(0, 0)
         return (usd, wk, f"pravidelné spoření (týden {wk})") if usd else None
+
+
+class PortfolioAgent(DailyAgent):
+    """PORTFOLIO - společné portfolio s hlídáním rizika (na přání Jakuba 29. 11. 2026).
+    Cíl: vydělat podobně jako trh, ale s menšími propady. Tři části, každý týden přepočet:
+      * jádro 50 % - celý americký trh (ITOT), jen když je nad 200denním průměrem, jinak krátké dluhopisy (SHV)
+      * rotace 30 % - 3 nejsilnější ETF z koše jako u Kompasu (3 × 10 %, jen když opravdu rostou)
+      * pojistka 20 % - zlato (IAU) a střední dluhopisy (VGIT) po 10 %, každé jen ve vlastním růstovém trendu
+    Brzda: když trh divoce kolísá (roční kolísavost ITOT za 60 dní nad 16 %), akciové části se úměrně zmenší
+    (nejvýš na polovinu) a rozdíl jde do SHV. Dorovnává jen při odchylce přes 4 body - málo obchodů.
+    ETF jsou rovnocenná Kompasovým, ale jiné značky (na společném účtu nesmí dva boti držet stejný symbol).
+    Obchodovat smí až po projití dlouhodobého testu (pravidlo 7) - do té doby jen v testu."""
+    name = "Portfolio"
+    core, safe = "ITOT", "SHV"
+    # stejné druhy jako Kompas (VTI, XLK, VEA, VWO, GLD, TLT, IEF, VNQ, DBC), jen jiní správci
+    basket = ["ITOT", "VGT", "IEFA", "IEMG", "IAU", "VGLT", "VGIT", "XLRE", "PDBC"]
+    shield = ["IAU", "VGIT"]
+    w_core, w_rot, w_shield = 0.50, 0.30, 0.20
+    rot_n = 3
+    risky = {"ITOT", "VGT", "IEFA", "IEMG", "XLRE", "PDBC"}
+    vol_target, min_scale = 0.16, 0.5
+    band = 0.04
+    invest = 0.98                  # 2 % hotovost na skluz a celé akcie
+    max_positions = 10
+    stop_pct = 0.30                # jen nouzová pojistka; riziko hlídá trend a brzda
+    family = "portfolio"
+    gated = True                   # živě až po projití dlouhodobého testu (pravidlo 7)
+
+    def __init__(self, wallet=None):
+        super().__init__(wallet)
+        self.targets: dict[str, float] = {}
+        self.week, self.month = "", ""
+        self.picks: list[str] = []
+        self.scale = 1.0
+        self._sym = ""
+
+    def universe(self, ctx):
+        return list(dict.fromkeys([self.core] + self.basket + self.shield + [self.safe]))
+
+    @staticmethod
+    def above_sma(close, n=200) -> bool | None:
+        if len(close) < n:
+            return None
+        return bool(close.iloc[-1] > close.tail(n).mean())
+
+    @staticmethod
+    def vol(close, n=60) -> float | None:
+        r = close.pct_change().dropna().tail(n)
+        return float(r.std() * np.sqrt(252)) if len(r) >= n // 2 else None
+
+    def compute(self, bars: dict, now) -> dict[str, float]:
+        """Cílové podíly peněženky pro všechny symboly (součet = invest)."""
+        t: dict[str, float] = {}
+        add = lambda s, w: t.__setitem__(s, t.get(s, 0.0) + w)
+        close = {s: df["close"] for s, df in bars.items() if df is not None and len(df)}
+        month = pd.Timestamp(now).strftime("%Y-%m")
+        if month != self.month:                          # rotace jako Kompas: jednou měsíčně
+            scores = {s: RotationAgent.score(close[s]) for s in self.basket if s in close}
+            scores = {s: v for s, v in scores.items() if v is not None}
+            if len(scores) >= 5:
+                self.picks = [s for s, v in sorted(scores.items(), key=lambda kv: -kv[1]) if v > 0][: self.rot_n]
+                self.month = month
+        core_up = self.above_sma(close[self.core]) if self.core in close else None
+        add(self.core if core_up else self.safe, self.w_core)
+        for s in self.picks:
+            add(s, self.w_rot / self.rot_n)
+        add(self.safe, self.w_rot / self.rot_n * (self.rot_n - len(self.picks)))
+        for s in self.shield:
+            up = self.above_sma(close[s]) if s in close else None
+            add(s if up else self.safe, self.w_shield / len(self.shield))
+        v = self.vol(close[self.core]) if self.core in close else None
+        self.scale = 1.0 if not v else float(min(1.0, max(self.min_scale, self.vol_target / v)))
+        if self.scale < 1.0:
+            for s in [s for s in t if s in self.risky]:
+                cut = t[s] * (1 - self.scale)
+                t[s] -= cut
+                add(self.safe, cut)
+        return {s: round(w * self.invest, 4) for s, w in t.items() if w > 1e-9}
+
+    def on_bars(self, bars: dict, now):
+        week = pd.Timestamp(now).strftime("%G-%V")
+        if week == self.week or self.core not in bars or len(bars[self.core]) < 200:
+            return
+        old = self.targets
+        self.targets = self.compute(bars, now)
+        self.week = week
+        if {s: round(w, 2) for s, w in old.items()} != {s: round(w, 2) for s, w in self.targets.items()}:
+            parts = ", ".join(f"{s} {w*100:.0f} %" for s, w in sorted(self.targets.items(), key=lambda kv: -kv[1]))
+            self.news = f"💼 Portfolio na týden {week}: {parts}" + (
+                f" · brzda: trh kolísá, akcie jen na {self.scale*100:.0f} %" if self.scale < 1 else "")
+
+    def state(self):
+        return {"week": self.week, "month": self.month, "targets": self.targets, "picks": self.picks, "scale": self.scale}
+
+    def restore(self, st):
+        self.week, self.month = st.get("week", ""), st.get("month", "")
+        self.targets, self.picks, self.scale = st.get("targets", {}), st.get("picks", []), st.get("scale", 1.0)
+
+    def weight(self, symbol, price) -> float:
+        w, lot = self.wallet, self.wallet.lots.get(symbol)
+        eq = w.equity()
+        return lot.qty * price / eq if lot and eq > 0 else 0.0
+
+    def size_usd(self, price, stop, mood_mult=1.0):
+        w = self.wallet
+        usd = min(w.equity() * self.targets.get(self._sym, 0.0), w.cash * 0.97)
+        return usd if usd >= 10.0 else 0.0
+
+    def entry(self, df, i, ctx):
+        s = ctx.get("symbol", "")
+        self._sym = s
+        if self.targets.get(s, 0.0) <= 0:
+            return None
+        why = {self.core: "jádro: celý americký trh v růstovém trendu",
+               self.safe: "bezpečná část: krátké státní dluhopisy (úrok, skoro bez kolísání)"}.get(s)
+        if not why:
+            why = ("rotace: mezi 3 nejsilnějšími ETF" if s in self.picks else "pojistka: zlato/dluhopisy v růstovém trendu")
+        return Entry(stop=df["close"].iloc[i] * (1 - self.stop_pct), reason=f"{why} (cíl {self.targets[s]*100:.0f} %)")
+
+    def exit_signal(self, df, i, lot):
+        if self.week and self.targets.get(lot.symbol, 0.0) <= 0:
+            return "přestavba portfolia: už v něm nemá místo"
+        return None
+
+    def topup(self, df, i, lot, now):
+        """Dokoupit, když je pozice o víc než `band` pod cílem (jednou za týdenní přepočet)."""
+        if not self.week or lot.meta.get("topup_key") == self.week:
+            return None
+        price = float(df["close"].iloc[i])
+        gap = self.targets.get(lot.symbol, 0.0) - self.weight(lot.symbol, price)
+        if gap <= self.band:
+            return None
+        usd = min(gap * self.wallet.equity(), self.wallet.cash * 0.97)
+        return (usd, self.week, f"dorovnání na cíl {self.targets[lot.symbol]*100:.0f} %") if usd >= 10 else None
+
+    def trim(self, df, i, lot, now):
+        """Prodat část, když je pozice o víc než `band` nad cílem. Vrátí (kusy, klíč týdne, důvod) nebo None."""
+        if not self.week or lot.meta.get("trim_key") == self.week or lot.symbol not in self.targets:
+            return None
+        price = float(df["close"].iloc[i])
+        extra = self.weight(lot.symbol, price) - self.targets[lot.symbol]
+        if extra <= self.band:
+            return None
+        qty = extra * self.wallet.equity() / price
+        return (min(qty, lot.qty * 0.999), self.week, f"zmenšení na cíl {self.targets[lot.symbol]*100:.0f} %") \
+            if qty * price >= 10 else None

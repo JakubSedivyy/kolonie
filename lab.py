@@ -107,10 +107,10 @@ def long_test(data_api) -> list[str]:
     """Dlouhodobí boti na ~6 letech denní historie - jednou denně (laboratoř běží každých 6 h)."""
     from colony.longtest import run as long_run
     from colony.agents.strategies import (RotationAgent, LeaderAgent, DipAgent, SaverAgent,
-                                          LeaderBroadAgent, TortoiseAgent)
+                                          LeaderBroadAgent, TortoiseAgent, PortfolioAgent)
     txt = os.path.join(config.STATE_DIR, "longtest.txt")
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-    agents = [RotationAgent(), LeaderAgent(), LeaderBroadAgent(), DipAgent(), SaverAgent(), TortoiseAgent()]
+    agents = [RotationAgent(), LeaderAgent(), LeaderBroadAgent(), DipAgent(), SaverAgent(), TortoiseAgent(), PortfolioAgent()]
     if os.path.exists(txt) and datetime.fromtimestamp(os.path.getmtime(txt), timezone.utc).strftime("%Y-%m-%d") == today:
         cached = open(txt).read()
         if all(a.name in cached for a in agents):      # nový bot v testu -> přepočítat hned, ne až zítra

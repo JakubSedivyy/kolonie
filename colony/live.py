@@ -9,10 +9,10 @@ from zoneinfo import ZoneInfo
 
 import pandas as pd
 
-from . import config, survival, report
+from . import config, survival, report, longtest as longtest_mod
 from .agents.base import Executor, BarAgent
 from .agents.strategies import (OrbitAgent, TrendAgent, MemeAgent, WaveAgent, WhisperAgent, BearAgent, CaptainAgent,
-                                RotationAgent, LeaderAgent, DipAgent, SaverAgent)
+                                RotationAgent, LeaderAgent, DipAgent, SaverAgent, PortfolioAgent)
 from .agents.degen import DegenAgent, HunterAgent
 from .agents.shadow import ShadowAgent, SHADOW_CLONES
 from .broker import AlpacaBroker
@@ -60,6 +60,15 @@ class Colony:
         self.stin = ShadowAgent(self.data)
         self.stiny = [self.stin] + [c(self.data) for c in SHADOW_CLONES]   # Stín + pokusné klony (29. 11. 2026)
         self.oracle = OracleAgent(self.grok)
+        # Společné portfolio (29. 11. 2026): do kolonie až po projití dlouhodobého testu (pravidlo 7).
+        # Peněženka vznikne až v den zapojení - do té doby neplatí nájem a neběží mu lhůta na zisk.
+        self.portfolio = PortfolioAgent()
+        self.portfolio_verdict, self._pf_checked = (None, "čeká na dlouhodobý test"), 0.0
+        try:
+            if os.path.exists(self.state_path) and "Portfolio" in json.load(open(self.state_path)).get("wallets", {}):
+                self.bar_agents.append(self.portfolio)      # už zapojené - obnoví se v load()
+        except Exception as e:
+            log.warning("portfolio ze stavu: %s", e)
         try:                                            # stránka Výzkum: vlastní klient dat (běží ve vlákně)
             self.research = Research(AlpacaData())
         except Exception as e:
@@ -381,6 +390,11 @@ class Colony:
                 why = a.short_exit_signal(df, i, lot) if is_short(lot) else a.exit_signal(df, i, lot)
                 if why:
                     self.exec.exit(a, s, price, why, now)
+                    continue
+                cut = a.trim(df, i, lot, now) if hasattr(a, "trim") and not self.paused else None
+                if cut:                                     # dorovnání portfolia: prodat část nad cílem
+                    if self.exec.reduce(a, s, price, cut[0], cut[2], now) and s in w.lots:
+                        w.lots[s].meta["trim_key"] = cut[1]
                 elif hasattr(a, "topup") and not is_short(lot) and not self.paused and w.status == "ALIVE":
                     add = a.topup(df, i, lot, now)          # pravidelné přikupování (Spořič)
                     if add and self.exec.add(a, s, price, add[0], now, add[2]):
@@ -588,9 +602,34 @@ class Colony:
             self.tg.send("🧪 Laboratoř: nové nastavení botů\n" + "\n".join(msgs))
         self._lab_sig = sig
 
+    def check_portfolio(self, now, force=False):
+        """Jednou za hodinu: prošlo Portfolio dlouhodobým testem? Pak ho zapoj (jen jednou, pak už zůstává
+        a o jeho osudu rozhodují pravidla přežití jako u ostatních)."""
+        if not force and time.time() - self._pf_checked < 3600:
+            return
+        self._pf_checked = time.time()
+        lt = {}
+        try:
+            path = os.path.join(config.STATE_DIR, "longtest.json")
+            if os.path.exists(path):
+                lt = json.load(open(path))
+        except Exception as e:
+            log.warning("longtest.json: %s", e)
+        self.portfolio_verdict = longtest_mod.rule7(lt, self.portfolio.name)
+        if self.portfolio in self.bar_agents or not self.portfolio_verdict[0]:
+            return
+        self.portfolio.wallet.born = now.isoformat()
+        self.bar_agents.append(self.portfolio)
+        self.tg.send(f"💼 Společné portfolio prošlo dlouhodobým testem ({self.portfolio_verdict[1]}) "
+                     f"a začíná obchodovat na papíře s ${self.portfolio.wallet.start:.0f}.")
+
     def tick(self):
         now = utcnow()
         self.load_lab()
+        try:
+            self.check_portfolio(now)
+        except Exception as e:
+            log.warning("portfolio: %s", e)
         self.handle_commands(now)
         self.refresh_universe(now)
         self.update_mood(now)
@@ -717,7 +756,11 @@ class Colony:
                              for n, v in (self.lab.get("bots") or {}).items()}},
                 "eval": [{"bot": w.name, "ok": ok, "checks": c} for w in self.wallets if w.name in live_names
                          for ok, c in [report.evaluate(w, 0)]],
-                "bench": self.bench, "longtest": longtest, "research": self.research.snapshot()}
+                "bench": self.bench, "longtest": longtest, "research": self.research.snapshot(),
+                "portfolio": {"active": self.portfolio in self.bar_agents, "passed": self.portfolio_verdict[0],
+                              "verdict": self.portfolio_verdict[1], "targets": self.portfolio.targets,
+                              "scale": self.portfolio.scale, "week": self.portfolio.week,
+                              "rules": (PortfolioAgent.__doc__ or "").strip()}}
 
     # ------------------------------------------------------------------ grafy pro dashboard
     TF = {"5": 5, "15": 15, "60": 60, "1440": 1440}

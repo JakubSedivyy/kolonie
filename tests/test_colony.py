@@ -1704,9 +1704,95 @@ def test_research_build_survives_dead_sources():
 
 def test_dashboard_has_pages_for_shadows_others_and_research():
     html = open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "colony", "web", "dashboard.html")).read()
-    for needle in ('data-p="stin"', 'data-p="other"', 'data-p="research"', 'id="pageResearch"', 'id="pageBots"',
+    for needle in ('data-p="stin"', 'data-p="other"', 'data-p="research"', 'data-p="portfolio"', "function renderPortfolio", 'id="pageResearch"', 'id="pageBots"',
                    "function pageData", "function renderResearch"):
         assert needle in html, needle
+
+
+def _pf_frames(drift, vol=0.008, n=600, seed=0, end="2026-11-27"):
+    from colony.agents.strategies import PortfolioAgent
+    return {s: _daily(n, drift, seed=seed + k, end=end) for k, s in enumerate(PortfolioAgent().universe({}))}
+
+
+def test_portfolio_targets_trend_and_brake():
+    """Portfolio: v růstu drží jádro + rotaci + pojistku, v poklesu utíká do krátkých dluhopisů (SHV),
+    při divokém kolísání brzda zmenší akcie. Součet podílů = 98 %. Symboly se nekříží s ostatními boty."""
+    from colony.agents.strategies import PortfolioAgent
+    now = datetime(2026, 11, 28, tzinfo=timezone.utc)
+    up = PortfolioAgent()
+    t = up.compute(_pf_frames(0.002), now)
+    assert abs(sum(t.values()) - 0.98) < 1e-3, t
+    assert t.get("ITOT", 0) >= 0.49 and len(up.picks) == 3 and up.scale == 1.0
+    assert t.get("IAU", 0) > 0 and t.get("VGIT", 0) > 0
+    down = PortfolioAgent()
+    t2 = down.compute(_pf_frames(-0.002), now)
+    assert t2.get("SHV", 0) >= 0.97 and not down.picks, t2               # všechno padá -> bezpečí
+    wild = PortfolioAgent()
+    frames = _pf_frames(0.002)
+    rng = np.random.default_rng(9)
+    c = frames["ITOT"]["close"].values * np.exp(np.r_[np.zeros(540), rng.normal(0.004, 0.035, 60)])
+    frames["ITOT"] = frames["ITOT"].assign(close=c)
+    t3 = wild.compute(frames, now)
+    assert wild.scale < 1.0 and t3.get("SHV", 0) > 0.05 and t3.get("ITOT", 0) < 0.49, (wild.scale, t3)
+    others = set()
+    for cls in (RotationAgent, DipAgent, SaverAgent, LeaderAgent):
+        others |= set(cls().universe({}))
+    assert not set(PortfolioAgent().universe({})) & others             # na společném účtu se pozice nesmí míchat
+
+
+def test_portfolio_long_test_rebalances_and_rule7():
+    """Přehrání na historii: portfolio nakoupí, dorovnává (i částečným prodejem) a drží se cílů.
+    Pravidlo 7: vydělat a nemít horší propad než S&P 500."""
+    from colony.agents.strategies import PortfolioAgent
+    from colony import longtest
+    frames = _pf_frames(0.0008, n=900)
+    frames["IAU"] = frames["IAU"].assign(close=frames["IAU"]["close"] * np.linspace(1, 3, 900))   # zlato uteče -> zmenšit
+    a = PortfolioAgent()
+    w, curve = longtest.simulate(a, frames, frames["ITOT"].index[420])
+    assert len(w.lots) >= 3 and w.trades
+    assert any("zmenšení na cíl" in t["why"] for t in w.trades), [t["why"] for t in w.trades][:10]
+    eq = w.equity()
+    for s, lot in w.lots.items():
+        weight = lot.qty * w.last_prices[s] / eq
+        assert weight <= a.targets.get(s, 0) + a.band + 0.05, (s, weight, a.targets)
+    out = {"Portfolio": {"return": 0.3, "max_dd": 0.12}, "S&P 500": {"return": 0.6, "max_dd": 0.245}}
+    assert longtest.rule7(out, "Portfolio")[0] is True
+    assert longtest.rule7({**out, "Portfolio": {"return": 0.3, "max_dd": 0.3}}, "Portfolio")[0] is False
+    assert longtest.rule7({**out, "Portfolio": {"return": -0.1, "max_dd": 0.1}}, "Portfolio")[0] is False
+    assert longtest.rule7({}, "Portfolio")[0] is None
+
+
+def test_executor_reduce_sells_part():
+    from colony.agents.strategies import PortfolioAgent
+    a = PortfolioAgent()
+    ex = Executor(SimBroker())
+    now = datetime(2026, 11, 28, tzinfo=timezone.utc)
+    ex.enter(a, "IAU", 50.0, Entry(stop=30.0, reason="t"), 400.0, now)
+    q = a.wallet.lots["IAU"].qty
+    t = ex.reduce(a, "IAU", 55.0, q / 4, "zmenšení", now)
+    assert t and abs(a.wallet.lots["IAU"].qty - q * 0.75) < 1e-9 and t["pnl"] > 0
+    assert ex.reduce(a, "IAU", 55.0, q * 2, "víc než drží", now) is None     # celé se prodává jen přes exit
+
+
+def test_portfolio_joins_colony_only_after_passing():
+    """Portfolio se do živé kolonie zapojí, až longtest.json ukáže, že prošlo pravidlem 7 - a jen jednou."""
+    from colony import live
+    from colony.agents.strategies import PortfolioAgent
+    sent = []
+    st = types.SimpleNamespace(portfolio=PortfolioAgent(), bar_agents=[], _pf_checked=0.0,
+                               portfolio_verdict=(None, ""), tg=types.SimpleNamespace(send=sent.append))
+    path = os.path.join(config.STATE_DIR, "longtest.json")
+    now = datetime(2026, 12, 1, tzinfo=timezone.utc)
+    json.dump({"Portfolio": {"return": 0.4, "max_dd": 0.30}, "S&P 500": {"return": 0.6, "max_dd": 0.245}}, open(path, "w"))
+    live.Colony.check_portfolio(st, now, force=True)
+    assert not st.bar_agents and st.portfolio_verdict[0] is False and not sent       # horší propad -> čeká
+    json.dump({"Portfolio": {"return": 0.4, "max_dd": 0.15}, "S&P 500": {"return": 0.6, "max_dd": 0.245}}, open(path, "w"))
+    live.Colony.check_portfolio(st, now, force=True)
+    assert st.bar_agents == [st.portfolio] and st.portfolio.wallet.born == now.isoformat() and len(sent) == 1
+    live.Colony.check_portfolio(st, now, force=True)
+    assert len(st.bar_agents) == 1 and len(sent) == 1
+    os.remove(path)
+    assert config.profit_deadline("Portfolio") == 90
 
 
 if __name__ == "__main__":

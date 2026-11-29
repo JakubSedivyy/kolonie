@@ -43,8 +43,12 @@ def simulate(agent, data: dict, start: pd.Timestamp, end: pd.Timestamp | None = 
             lot = w.lots.get(s)
             if lot:
                 why = agent.exit_signal(df, i, lot)
+                cut = None if why or not hasattr(agent, "trim") else agent.trim(df, i, lot, now)
                 if why:
                     ex.exit(agent, s, op, why, now)
+                elif cut:
+                    if ex.reduce(agent, s, op, cut[0], cut[2], now) and s in w.lots:
+                        w.lots[s].meta["trim_key"] = cut[1]
                 elif hasattr(agent, "topup"):
                     add = agent.topup(df, i, lot, now)
                     if add and ex.add(agent, s, op, add[0], now, add[2]):
@@ -113,6 +117,19 @@ def report(results: dict, bench: dict, start, end) -> list[str]:
     return lines
 
 
+def rule7(out: dict, name: str, crypto: bool = False) -> tuple[bool | None, str]:
+    """Pravidlo 7: bot smí obchodovat, když v dlouhodobém testu vydělal a neměl horší propad než
+    obyčejné držení S&P 500 (u krypta bitcoinu). None = test ještě nedoběhl."""
+    r, b = (out or {}).get(name), (out or {}).get("Bitcoin" if crypto else "S&P 500")
+    if not r or not b:
+        return None, "čeká na dlouhodobý test"
+    ok = r["return"] > 0 and r["max_dd"] <= b["max_dd"]
+    bn = "bitcoin" if crypto else "S&P 500"
+    txt = (f"celkem {r['return']*100:+.0f} % (propad {r['max_dd']*100:.0f} %) vs. {bn} {b['return']*100:+.0f} % "
+           f"(propad {b['max_dd']*100:.0f} %)")
+    return ok, ("PROŠEL ✅ " if ok else "NEPROŠEL ❌ ") + txt
+
+
 def run(data_api, agents, years: int = 6) -> tuple[list[str], dict]:
     """Stáhne denní historii (očištěnou o dividendy a splity) a přehraje všechny dlouhodobé boty."""
     end = datetime.now(timezone.utc)
@@ -144,4 +161,8 @@ def run(data_api, agents, years: int = 6) -> tuple[list[str], dict]:
         bench["Bitcoin"] = metrics(buy_hold(data["BTC/USD"], start))
         out["Bitcoin"] = bench["Bitcoin"]
     last = max(df.index[-1] for df in data.values() if len(df))
-    return report(results, bench, start, last), out
+    lines = report(results, bench, start, last)
+    for a in agents:
+        if getattr(a, "gated", False):                # živě obchoduje až po projití (Portfolio)
+            lines.append(f"{a.name}: pravidlo 7 {rule7(out, a.name, a.crypto)[1]}")
+    return lines, out

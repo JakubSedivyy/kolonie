@@ -231,6 +231,23 @@ class Executor:
                     f"stop {m['stop_px']:.6g} ({e.reason})")
         return lot
 
+    def reduce(self, agent: BarAgent, symbol: str, price: float, qty: float, why: str, now: datetime):
+        """Prodá jen část pozice (dorovnání portfolia). Jen long."""
+        w = agent.wallet
+        lot = w.lots.get(symbol)
+        if not lot or is_short(lot) or qty <= 0 or qty >= lot.qty:
+            return None
+        try:
+            f = self.broker.sell(symbol, qty, price, crypto=agent.crypto)
+        except Exception as ex:
+            log.warning("%s reduce %s failed: %s", agent.name, symbol, ex)
+            return None
+        if not f or f.qty <= 0:
+            return None
+        t = w.close(symbol, f.price, why, now=now, apply_slippage=self.slip, qty=min(f.qty, lot.qty * 0.999))
+        self.notify(f"{'✅' if t['pnl'] > 0 else '🔻'} {agent.name} PRODAL ČÁST {symbol}: {t['pnl']:+.2f} $ - {why}")
+        return t
+
     def exit(self, agent: BarAgent, symbol: str, price: float, why: str, now: datetime):
         w = agent.wallet
         lot = w.lots.get(symbol)

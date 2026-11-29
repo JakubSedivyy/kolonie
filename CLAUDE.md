@@ -23,7 +23,12 @@ Majitel: Jakub (píše česky, neformálně). Odpovídej česky, srozumitelně, 
   max 2 pozice), Stín Rychlý (těsnější stop, drží max 24 h), Stín Velký (jen BTC/ETH/SOL... bez meme coinů).
   `colony/agents/shadow.py` (`SHADOW_CLONES`), jdou i do víceletého testu (`lab.MULTIYEAR_ONLY`). Jakub byl upozorněn,
   že Stín v pětiletém testu prodělal 99,9 % a vydělává jen při pádu krypta. Ostatní boti zůstávají.
-- DASHBOARD má 3 stránky: Stíny / Ostatní boti / Výzkum. VÝZKUM (`colony/research.py`, každé ~2 h ve vlákně):
+- SPOLEČNÉ PORTFOLIO (od 29. 11. 2026 na přání Jakuba, `PortfolioAgent` ve `strategies.py`): jádro 50 % ITOT (jen v trendu,
+  jinak SHV), rotace 30 % (3 nejsilnější ETF jako Kompas, jiné značky), pojistka 20 % IAU+VGIT, brzda při velkém kolísání,
+  dorovnání při odchylce > 4 body (částečné prodeje `Executor.reduce` / `trim`). Je v dlouhodobém testu; do živé kolonie
+  se zapojí SAMO, až projde pravidlem 7 (`Colony.check_portfolio`, `longtest.rule7`), peněženka vznikne až v den zapojení.
+  Lhůta na zisk 90 dní jako ostatní dlouhodobí. Symboly se nesmí krýt s ostatními boty (společný účet).
+- DASHBOARD má 4 stránky: Stíny / Ostatní boti / Portfolio / Výzkum. VÝZKUM (`colony/research.py`, každé ~2 h ve vlákně):
   trhy, sektory, zlato/dluhopisy, krypto (Alpaca), velké firmy, ekonomika z FRED, zprávy z RSS a "body k zamyšlení"
   (pravidla, ne doporučení; žádný bot podle nich neobchoduje). Textová verze v `reports/vyzkum.txt`.
 - `stav.txt` končí řádkem SROVNÁNÍ S TRHEM (kolonie vs. jen držet S&P 500 a bitcoin od startu).
