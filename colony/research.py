@@ -86,6 +86,8 @@ def describe(df: pd.DataFrame, now: datetime) -> dict | None:
            "above200": None if sma200 is None else bool(c.iloc[-1] > sma200),
            "rsi14": float(rsi(c, 14).iloc[-1]), "rsi2": float(rsi(c, 2).iloc[-1]),
            "from_high": float(c.iloc[-1] / c.tail(252).max() - 1)}
+    tail = c.tail(126)                                             # ~půl roku pro mini-graf (každý 2. den)
+    out["spark"] = [round(float(v) / float(tail.iloc[0]), 4) for v in tail.iloc[::2]] if len(tail) > 4 else []
     moms = [out[k] for k in ("r3m", "r6m", "r12m") if out[k] is not None]
     out["momentum"] = sum(moms) / len(moms) if moms else None      # jako Kompas: průměr 3/6/12 měsíců
     return out
@@ -112,7 +114,9 @@ def macro_from_csv(text: str, kind: str | None = None) -> dict | None:
     def at(days):
         p = s[s.index <= last - pd.Timedelta(days=days)]
         return None if p.empty else round(float(p.iloc[-1]), 2)
-    return {"value": round(float(s.iloc[-1]), 2), "date": last.strftime("%Y-%m-%d"), "m1": at(28), "y1": at(360)}
+    monthly = s[s.index >= last - pd.Timedelta(days=3 * 365)].resample("MS").last().dropna()   # 3 roky po měsících
+    return {"value": round(float(s.iloc[-1]), 2), "date": last.strftime("%Y-%m-%d"), "m1": at(28), "y1": at(360),
+            "hist": [[d.strftime("%Y-%m"), round(float(v), 2)] for d, v in monthly.items()]}
 
 
 def parse_rss(xml_text: str, source: str, limit: int = 12) -> list[dict]:
@@ -201,7 +205,8 @@ def ideas(markets: list[dict], stocks: list[dict], macro: dict) -> list[dict]:
     if infl.get("value") is not None and infl.get("y1") is not None:
         trend = "klesá" if infl["value"] < infl["y1"] else "roste"
         out.append({"kind": "trh", "title": f"Inflace v USA {infl['value']:.1f} % a {trend}",
-                    "why": f"Před rokem {infl['y1']:.1f} %. Klesající inflace dává Fedu prostor snižovat úroky (dobré pro akcie i dluhopisy).",
+                    "why": f"Před rokem {infl['y1']:.1f} %. " + ("Klesající inflace dává Fedu prostor snižovat úroky (dobré pro akcie i dluhopisy)."
+                           if trend == "klesá" else "Rostoucí inflace může Fed přimět držet úroky výš (horší pro akcie i dluhopisy)."),
                     "risk": "Data jsou měsíc stará."})
     gold, tlt = by.get("GLD"), by.get("TLT")
     if gold and gold.get("momentum") is not None and spy and spy.get("momentum") is not None and gold["momentum"] > spy["momentum"]:

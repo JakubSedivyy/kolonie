@@ -1639,6 +1639,7 @@ def test_research_describe_macro_news_and_ideas():
     now = datetime(2026, 11, 29, tzinfo=timezone.utc)
     up, down = R.describe(_daily(400, 0.002), now), R.describe(_daily(400, -0.002, seed=2), now)
     assert up["above200"] is True and up["r12m"] > 0 and up["momentum"] > 0
+    assert 50 <= len(up["spark"]) <= 63 and up["spark"][0] == 1.0          # mini-graf: půl roku, začíná na 1
     assert down["above200"] is False and down["r12m"] < 0
     assert R.describe(_daily(10, 0.0), now) is None                 # málo dat -> nic
     # FRED: "." = chybějící den, inflace jako meziroční změna indexu
@@ -1646,7 +1647,8 @@ def test_research_describe_macro_news_and_ideas():
     infl = R.macro_from_csv(csv, "yoy")
     assert abs(infl["value"] - (1.003 ** 12 - 1) * 100) < 0.05 and infl["y1"] is not None
     dgs = R.macro_from_csv("DATE,DGS10\n2026-11-25,4.1\n2026-11-26,.\n2026-11-27,4.2\n")
-    assert dgs["value"] == 4.2 and dgs["date"] == "2026-11-27"
+    assert dgs["value"] == 4.2 and dgs["date"] == "2026-11-27" and dgs["hist"] == [["2026-11", 4.2]]
+    assert len(infl["hist"]) >= 12 and infl["hist"][-1][1] == infl["value"]     # historie pro graf
     assert R.macro_from_csv("nesmysl") is None or R.macro_from_csv("nesmysl")["value"] is None
     rss = "<rss><channel><item><title>Fed holds rates</title><link>https://x/1</link><pubDate>Fri, 27 Nov 2026 14:00:00 GMT</pubDate></item><item><title></title></item></channel></rss>"
     news = R.parse_rss(rss, "CNBC")

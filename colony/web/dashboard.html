@@ -3,461 +3,451 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#06080d">
-<title>Kolonie · trading terminál</title>
+<meta name="theme-color" content="#0b0c0e">
+<title>Kolonie · terminál</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <style>
-/* Kolonie - tmavý "trading terminál": hero s křivkou zisku -> dvě skupiny botů (aktivní / klidní) -> žebříček
-   -> grafy (výkon, rozložení peněz, rozdělení obchodů, denní heatmapa) -> detail bota se svíčkami -> tabulky. */
+/* Kolonie - terminál. Hustá mřížka panelů, vlasové linky, data jsou jediná hlasitá věc.
+   Barvy: 5 kategorických slotů (ověřeno validátorem na tmavém povrchu, i pro barvoslepé), zisk/ztráta = stav (+ znaménko),
+   srovnání s trhem = neutrální šedé. Grafy: vlastní SVG + TradingView Lightweight Charts (svíčky, křivky). */
 :root {
-  --bg: #06080d; --bg2: #0a0e16; --panel: rgba(17, 23, 34, .72); --panel-solid: #111722; --line: rgba(148, 163, 184, .13);
-  --line2: rgba(148, 163, 184, .22); --ink: #e6edf7; --muted: #8b98ad; --dim: #5d6a7f;
-  --gain: #22e39b; --loss: #ff5470; --warn: #ffb547; --accent: #7c8cff; --accent2: #22d3ee;
-  --gain-soft: rgba(34, 227, 155, .12); --loss-soft: rgba(255, 84, 112, .12);
-  --display: "Space Grotesk", "Inter", system-ui, sans-serif;
-  --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
-  --r: 16px; color-scheme: dark;
+  color-scheme: dark;
+  --page: #0b0c0e; --s1: #131416; --s2: #18191c; --s3: #1f2024; --hover: #23252a;
+  --line: #26282d; --line2: #33363c; --axis: #474a51;
+  --ink: #eceef1; --ink2: #a3a8b1; --ink3: #6c717a;
+  --up: #0aac23; --up-t: #53c556; --dn: #dc3c3d; --dn-t: #f0706f; --warn: #fbb315; --mid: #383a3f;
+  --c1: #338ced; --c2: #e76624; --c3: #00a888; --c4: #d28e05; --c5: #e24d8b;
+  --bench1: #c9ccd1; --bench2: #7d828a;
+  --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --r: 8px; --gap: 10px;
 }
 * { box-sizing: border-box }
 html, body { margin: 0 }
-body { background: var(--bg); color: var(--ink); font: 14.5px/1.5 var(--body); min-height: 100vh; overflow-x: hidden;
-  -webkit-font-smoothing: antialiased }
-a { color: var(--accent2); text-decoration: none } a:hover { text-decoration: underline }
-button { font: inherit }
-
-/* ---------- pozadí: pomalá polární záře + mřížka ---------- */
-.aurora { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden }
-.aurora i { position: absolute; width: 60vmax; height: 60vmax; border-radius: 50%; filter: blur(90px); opacity: .32; mix-blend-mode: screen }
-.aurora i:nth-child(1) { background: radial-gradient(circle, #3b4cff 0, transparent 65%); top: -25vmax; left: -15vmax; animation: drift1 28s ease-in-out infinite alternate }
-.aurora i:nth-child(2) { background: radial-gradient(circle, #00c2d8 0, transparent 65%); top: -20vmax; right: -25vmax; animation: drift2 34s ease-in-out infinite alternate }
-.aurora i:nth-child(3) { background: radial-gradient(circle, #13c47d 0, transparent 65%); bottom: -35vmax; left: 20vmax; opacity: .18; animation: drift3 40s ease-in-out infinite alternate }
-.grid-bg { position: fixed; inset: 0; z-index: 0; pointer-events: none;
-  background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
-  background-size: 56px 56px; mask-image: radial-gradient(ellipse at 50% 0%, #000 0, transparent 70%); opacity: .5 }
-@keyframes drift1 { to { transform: translate(18vmax, 12vmax) scale(1.15) } }
-@keyframes drift2 { to { transform: translate(-16vmax, 18vmax) scale(.9) } }
-@keyframes drift3 { to { transform: translate(-20vmax, -10vmax) scale(1.2) } }
-
-.wrap { position: relative; z-index: 1; max-width: 1360px; margin: 0 auto; padding: 0 16px 56px; display: grid; gap: 20px }
+body { background: var(--page); color: var(--ink); font: 13px/1.45 var(--sans); min-height: 100vh; overflow-x: hidden; -webkit-font-smoothing: antialiased }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: 320px; pointer-events: none; z-index: 0;
+  background: radial-gradient(1200px 320px at 50% -120px, rgba(51, 140, 237, .07), transparent 70%) }
+a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--line2); text-underline-offset: 2px }
+a:hover { text-decoration-color: var(--ink2) }
+button { font: inherit; color: inherit }
+.num, td, .mono { font-family: var(--mono); font-variant-numeric: tabular-nums }
+.up { color: var(--up-t) } .dn { color: var(--dn-t) } .mut { color: var(--ink2) } .dim { color: var(--ink3) }
+:focus-visible { outline: 2px solid var(--c1); outline-offset: 2px; border-radius: 4px }
 
 /* ---------- horní lišta ---------- */
-.ticker { position: sticky; top: 0; z-index: 20; margin: 0 -16px; border-bottom: 1px solid var(--line); background: rgba(6, 8, 13, .78);
-  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); overflow: hidden; white-space: nowrap; font: 12px var(--mono); color: var(--muted) }
-.ticker .track { display: inline-block; padding: 8px 0 8px 16px; animation: tick 120s linear infinite }
-.ticker span { margin-right: 34px } .ticker b { color: var(--ink); font-weight: 500 }
-@keyframes tick { to { transform: translateX(-50%) } }
-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; padding-top: 18px }
-.brand { display: flex; align-items: center; gap: 12px }
-.logo { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center;
-  background: conic-gradient(from 210deg, #7c8cff, #22d3ee, #22e39b, #7c8cff); box-shadow: 0 0 30px rgba(124, 140, 255, .45) }
-.logo svg { width: 24px; height: 24px }
-h1 { margin: 0; font: 700 26px/1 var(--display); letter-spacing: -.02em;
-  background: linear-gradient(92deg, #fff 0%, #c7d2fe 45%, #67e8f9 100%); -webkit-background-clip: text; background-clip: text; color: transparent }
-.sub { font-size: 12.5px; color: var(--muted); margin-top: 3px }
-.chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center }
-.chip { font: 500 11.5px var(--mono); padding: 5px 10px; border-radius: 999px; background: rgba(148, 163, 184, .08); color: var(--muted);
-  border: 1px solid var(--line); white-space: nowrap; display: inline-flex; align-items: center; gap: 6px }
-.chip.good { color: var(--gain); border-color: rgba(34, 227, 155, .3) } .chip.bad { color: var(--loss); border-color: rgba(255, 84, 112, .3) }
-.chip.warn { color: var(--warn); border-color: rgba(255, 181, 71, .35) }
-.live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gain); box-shadow: 0 0 0 0 rgba(34, 227, 155, .6); animation: pulse 2s infinite }
-.live-dot.stale { background: var(--loss); animation: none }
-@keyframes pulse { 70% { box-shadow: 0 0 0 9px rgba(34, 227, 155, 0) } 100% { box-shadow: 0 0 0 0 rgba(34, 227, 155, 0) } }
-.banner { padding: 10px 14px; border-radius: 12px; background: rgba(255, 84, 112, .12); border: 1px solid rgba(255, 84, 112, .35); color: #ffc2cc; font-size: 13.5px }
+.top { position: sticky; top: 0; z-index: 30; background: rgba(11, 12, 14, .86); backdrop-filter: blur(12px) saturate(140%);
+  -webkit-backdrop-filter: blur(12px) saturate(140%); border-bottom: 1px solid var(--line) }
+.bar { max-width: 1480px; margin: 0 auto; padding: 0 16px; height: 48px; display: flex; align-items: center; gap: 18px }
+.brand { display: flex; align-items: center; gap: 10px; font: 600 13px var(--mono); letter-spacing: .14em; white-space: nowrap }
+.mark { width: 22px; height: 22px; border-radius: 5px; background: var(--ink); display: grid; place-items: center }
+.mark svg { width: 14px; height: 14px }
+.pages { position: relative; display: flex; height: 48px; align-self: stretch }
+.pages button { all: unset; cursor: pointer; padding: 0 14px; display: flex; align-items: center; gap: 7px; color: var(--ink2); font: 500 13px var(--sans); white-space: nowrap }
+.pages button:hover { color: var(--ink) }
+.pages button[aria-pressed="true"] { color: var(--ink) }
+.pages button kbd { font: 500 10px var(--mono); color: var(--ink3); border: 1px solid var(--line2); border-radius: 3px; padding: 0 4px; line-height: 14px }
+.pages .ind { position: absolute; bottom: -1px; height: 2px; background: var(--ink); border-radius: 2px; transition: left .35s cubic-bezier(.3, .8, .2, 1), width .35s cubic-bezier(.3, .8, .2, 1) }
+.chips { margin-left: auto; display: flex; align-items: center; gap: 6px; flex-wrap: nowrap; overflow: hidden }
+.chip { font: 500 11px var(--mono); padding: 3px 8px; border-radius: 4px; color: var(--ink2); border: 1px solid var(--line); white-space: nowrap; display: inline-flex; align-items: center; gap: 6px }
+.chip.good { color: var(--up-t) } .chip.bad { color: var(--dn-t) } .chip.warn { color: var(--warn) }
+.dot-live { width: 6px; height: 6px; border-radius: 50%; background: var(--up); box-shadow: 0 0 0 0 rgba(10, 172, 35, .55); animation: ping 2s infinite }
+.dot-live.stale { background: var(--dn); animation: none }
+@keyframes ping { 70% { box-shadow: 0 0 0 7px rgba(10, 172, 35, 0) } 100% { box-shadow: 0 0 0 0 rgba(10, 172, 35, 0) } }
+@media (max-width: 1100px) { .chips .opt { display: none } }
+@media (max-width: 760px) { .bar { gap: 8px; overflow-x: auto } .brand span { display: none } .pages button kbd { display: none } .pages button { padding: 0 9px } .chips { display: none } }
+.tape { border-bottom: 1px solid var(--line); overflow: hidden; white-space: nowrap; font: 11.5px var(--mono); color: var(--ink2); height: 28px; display: flex; align-items: center; background: var(--page) }
+.tape .track { display: inline-block; padding-left: 16px; animation: tape 140s linear infinite }
+.tape:hover .track { animation-play-state: paused }
+.tape span { margin-right: 28px } .tape b { color: var(--ink); font-weight: 500 } .tape i { font-style: normal; color: var(--ink3); margin-right: 6px }
+@keyframes tape { to { transform: translateX(-50%) } }
+.banner { max-width: 1480px; margin: 10px auto 0; padding: 8px 12px; border: 1px solid rgba(220, 60, 61, .45); background: rgba(220, 60, 61, .08); border-radius: var(--r); color: #ffb8b7; font-size: 12.5px }
 
-/* ---------- panely ---------- */
-.card { position: relative; background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 18px;
-  backdrop-filter: blur(18px) saturate(140%); -webkit-backdrop-filter: blur(18px) saturate(140%); min-width: 0;
-  box-shadow: 0 1px 0 rgba(255, 255, 255, .04) inset, 0 20px 50px -30px rgba(0, 0, 0, .8) }
-.card-h { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px }
-h2 { margin: 0; font: 600 17px/1.2 var(--display); letter-spacing: -.01em; display: flex; align-items: center; gap: 9px }
-h2 .ic { width: 28px; height: 28px; border-radius: 9px; display: grid; place-items: center; font-size: 15px; background: rgba(124, 140, 255, .14) }
-.hint { font-size: 12px; color: var(--muted) }
-.num { font-family: var(--mono); font-variant-numeric: tabular-nums }
-.pos { color: var(--gain) } .neg { color: var(--loss) } .muted { color: var(--muted) }
-.reveal { opacity: 0; transform: translateY(14px); transition: opacity .7s ease, transform .7s cubic-bezier(.2, .7, .2, 1) }
-.reveal.in { opacity: 1; transform: none }
+/* ---------- mřížka panelů ---------- */
+.wrap { position: relative; z-index: 1; max-width: 1480px; margin: 0 auto; padding: 12px 16px 48px }
+.page { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap) }
+.page[hidden] { display: none }
+.page > * { grid-column: span 12; min-width: 0 }
+.s3 { grid-column: span 3 } .s4 { grid-column: span 4 } .s5 { grid-column: span 5 } .s6 { grid-column: span 6 } .s7 { grid-column: span 7 } .s8 { grid-column: span 8 }
+@media (max-width: 1100px) { .s3, .s4, .s5 { grid-column: span 6 } .s7, .s8 { grid-column: span 12 } }
+@media (max-width: 760px) { .page > * { grid-column: span 12 !important } }
+.p { background: var(--s1); border: 1px solid var(--line); border-radius: var(--r); padding: 12px 14px 14px; position: relative; min-width: 0;
+  animation: rise .6s cubic-bezier(.2, .7, .2, 1) both; animation-delay: calc(var(--i, 0) * 45ms) }
+@keyframes rise { from { opacity: 0; transform: translateY(8px) } }
+.ph { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 10px; min-height: 20px; flex-wrap: wrap }
+.ph h2 { margin: 0; font: 600 11px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink2) }
+.ph .sub { font-size: 11.5px; color: var(--ink3) }
+.note { font-size: 11.5px; color: var(--ink3); margin-top: 8px }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 5px; overflow: hidden }
+.seg button { all: unset; cursor: pointer; font: 500 11px var(--mono); padding: 3px 9px; color: var(--ink3) }
+.seg button + button { border-left: 1px solid var(--line) }
+.seg button:hover { color: var(--ink) } .seg button[aria-pressed="true"] { background: var(--s3); color: var(--ink) }
+.empty { color: var(--ink3); font-size: 12.5px; padding: 18px 0; text-align: center }
 
 /* ---------- hero ---------- */
-.hero { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: 20px; padding: 22px; overflow: hidden }
-.hero::before { content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; pointer-events: none;
-  background: linear-gradient(120deg, rgba(124, 140, 255, .7), rgba(34, 211, 238, .25), transparent 40%, transparent 60%, rgba(34, 227, 155, .5));
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude }
-@media (max-width: 860px) { .hero { grid-template-columns: 1fr } }
-.hero .lbl { font: 500 12px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted) }
-.big { font: 600 clamp(40px, 6vw, 58px)/1.02 var(--display); letter-spacing: -.03em; margin: 8px 0 6px; font-variant-numeric: tabular-nums }
-.delta { display: inline-flex; align-items: center; gap: 6px; font: 600 14px var(--mono); padding: 4px 10px; border-radius: 999px }
-.delta.pos { background: var(--gain-soft) } .delta.neg { background: var(--loss-soft) }
-.hero-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px }
-.hs { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; background: rgba(255, 255, 255, .02) }
-.hs .k { font-size: 11.5px; color: var(--muted) } .hs .v { font: 600 17px var(--mono); margin-top: 2px }
-.vs { margin-top: 18px; display: grid; gap: 9px }
-.vs-row { display: grid; grid-template-columns: 78px 1fr 70px; gap: 10px; align-items: center; font-size: 12.5px }
-.vs-track { height: 8px; border-radius: 99px; background: rgba(148, 163, 184, .1); position: relative; overflow: hidden }
-.vs-track i { position: absolute; top: 0; bottom: 0; border-radius: 99px; transition: all 1.2s cubic-bezier(.2, .7, .2, 1) }
-.vs-track::after { content: ""; position: absolute; left: 50%; top: -2px; bottom: -2px; width: 1px; background: var(--line2) }
-.hero-chart { position: relative; min-height: 300px; display: grid; grid-template-rows: auto 1fr }
-.hero-chart .tabs { justify-self: end }
-#heroChart { min-height: 280px; height: 100%; }
+.hero { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 18px }
+@media (max-width: 900px) { .hero { grid-template-columns: 1fr } }
+.lbl { font: 500 10.5px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink3) }
+.fig { font: 500 52px/1 var(--sans); letter-spacing: -.035em; margin: 10px 0 8px; white-space: nowrap }
+.fig .c { color: var(--ink3); font-size: .55em; letter-spacing: -.01em; margin-left: 2px }
+.delta { display: inline-flex; gap: 8px; align-items: center; font: 500 13px var(--mono) }
+.delta .pill { padding: 2px 7px; border-radius: 4px; background: var(--s3) }
+.kv { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); margin-top: 16px }
+.kv > div { padding: 9px 0 8px; border-bottom: 1px solid var(--line) }
+.kv > div:nth-child(odd) { border-right: 1px solid var(--line); padding-right: 10px } .kv > div:nth-child(even) { padding-left: 12px }
+.kv .k { font-size: 11px; color: var(--ink3) } .kv .v { font: 500 15px var(--mono); margin-top: 1px }
+.vs { margin-top: 14px; display: grid; gap: 7px }
+.vsr { display: grid; grid-template-columns: 64px minmax(0, 1fr) 58px; gap: 8px; align-items: center; font-size: 11.5px }
+.vsr .t { height: 6px; background: var(--s3); border-radius: 3px; position: relative }
+.vsr .t::after { content: ""; position: absolute; left: 50%; top: -3px; bottom: -3px; width: 1px; background: var(--axis) }
+.vsr .t i { position: absolute; top: 0; bottom: 0; border-radius: 3px; transition: all 1s cubic-bezier(.2, .7, .2, 1) }
+.vsr .num { text-align: right }
+.chartbox { position: relative }
+#heroChart { height: 250px } #ddChart { height: 74px; margin-top: 2px }
+.ddlbl { position: absolute; left: 0; top: 2px; font: 500 10px var(--mono); color: var(--ink3); letter-spacing: .08em; z-index: 3; pointer-events: none }
 
-.tabs { display: inline-flex; gap: 2px; padding: 3px; border-radius: 10px; background: rgba(148, 163, 184, .08); border: 1px solid var(--line); flex-wrap: wrap }
-.tabs button { border: 0; background: transparent; color: var(--muted); padding: 5px 11px; border-radius: 7px; cursor: pointer; font-size: 12.5px; font-weight: 500 }
-.tabs button[aria-pressed="true"] { background: rgba(124, 140, 255, .22); color: #fff }
-.tabs button:focus-visible, .btn:focus-visible { outline: 2px solid var(--accent2); outline-offset: 2px }
-
-/* ---------- KPI ---------- */
-.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px }
-.kpi { padding: 14px 16px; display: grid; gap: 4px; overflow: hidden }
-.kpi .k { font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 7px }
-.kpi .v { font: 600 22px var(--mono); font-variant-numeric: tabular-nums; letter-spacing: -.02em }
-.kpi .s { font-size: 12px; color: var(--dim) }
-.kpi .v.name { font-family: var(--display); font-size: 21px }
-.kpi::after { content: ""; position: absolute; right: -30px; top: -30px; width: 90px; height: 90px; border-radius: 50%;
-  background: radial-gradient(circle, var(--glow, rgba(124, 140, 255, .25)), transparent 70%) }
-
-/* ---------- skupiny botů ---------- */
-.groups { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start }
-@media (max-width: 1020px) { .groups { grid-template-columns: 1fr } }
-.group-h { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; margin-bottom: 12px; flex-wrap: wrap }
-.group-h h2 { font-size: 19px }
-.group-h .gsum { font: 500 12.5px var(--mono); color: var(--muted) }
-.group.active h2 .ic { background: rgba(255, 181, 71, .16) } .group.calm h2 .ic { background: rgba(34, 211, 238, .14) }
-.bots { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: 12px }
-.bot { --c: var(--accent); padding: 16px; display: grid; gap: 10px; cursor: pointer; transform-style: preserve-3d;
-  transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease }
-.bot::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: .9;
-  background: radial-gradient(500px circle at var(--mx, 50%) var(--my, 0%), color-mix(in srgb, var(--c) 18%, transparent), transparent 45%) }
-.bot:hover { border-color: color-mix(in srgb, var(--c) 55%, transparent); box-shadow: 0 0 0 1px color-mix(in srgb, var(--c) 25%, transparent), 0 24px 60px -28px color-mix(in srgb, var(--c) 60%, transparent) }
-.bot-h { display: flex; align-items: center; gap: 10px; position: relative }
-.avatar { width: 38px; height: 38px; border-radius: 11px; display: grid; place-items: center; font-size: 19px; flex: none;
-  background: linear-gradient(135deg, color-mix(in srgb, var(--c) 45%, transparent), color-mix(in srgb, var(--c) 12%, transparent));
-  box-shadow: 0 0 22px -4px color-mix(in srgb, var(--c) 70%, transparent) }
-.bot-name { font: 600 17px var(--display); line-height: 1.1 }
-.bot-sub { font-size: 11.5px; color: var(--muted) }
-.rank { margin-left: auto; font: 600 11px var(--mono); color: var(--muted); padding: 3px 8px; border: 1px solid var(--line); border-radius: 999px; white-space: nowrap }
-.rank.g1 { color: #ffd76a; border-color: rgba(255, 215, 106, .45); box-shadow: 0 0 14px rgba(255, 215, 106, .25) }
-.bot-eq { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; position: relative }
-.bot-eq .v { font: 600 24px var(--mono); letter-spacing: -.02em; font-variant-numeric: tabular-nums }
-.badge { font: 600 12px var(--mono); padding: 3px 8px; border-radius: 8px }
-.badge.pos { background: var(--gain-soft) } .badge.neg { background: var(--loss-soft) }
-.spark { width: 100%; height: 54px; display: block; overflow: visible }
-.spark .ln { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1.6s cubic-bezier(.3, .7, .2, 1) forwards }
-@keyframes draw { to { stroke-dashoffset: 0 } }
-.mini { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; position: relative }
-.mini div { display: grid; gap: 1px; min-width: 0 } .mini .k { font-size: 10.5px; color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
-.mini .v { font: 500 13px var(--mono) }
-.life { height: 5px; border-radius: 99px; background: rgba(148, 163, 184, .1); position: relative; overflow: hidden }
-.life i { position: absolute; inset: 0 auto 0 0; border-radius: 99px; background: linear-gradient(90deg, color-mix(in srgb, var(--c) 40%, transparent), var(--c)); transition: width 1.2s ease }
-.life b { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--ink); opacity: .45 }
-.bot-foot { display: flex; justify-content: space-between; gap: 8px; font-size: 11.5px; color: var(--muted); position: relative }
-.status { display: inline-flex; align-items: center; gap: 5px }
-.status i { width: 6px; height: 6px; border-radius: 50%; background: var(--gain) }
-.status.idle i { background: var(--muted) } .status.rest i { background: var(--warn) } .status.hurt i { background: var(--loss) }
-.status.work i { animation: pulse 2s infinite }
-.flash-up { animation: fu 1.4s ease } .flash-down { animation: fd 1.4s ease }
-@keyframes fu { 0% { color: var(--gain); text-shadow: 0 0 18px var(--gain) } }
-@keyframes fd { 0% { color: var(--loss); text-shadow: 0 0 18px var(--loss) } }
-
-/* ---------- žebříček ---------- */
-.race { display: grid; gap: 8px }
-.race-row { display: grid; grid-template-columns: 22px 92px minmax(0, 1fr) 76px; gap: 10px; align-items: center; font-size: 13px }
-.race-row .pl { font: 600 12px var(--mono); color: var(--dim); text-align: right }
-.race-bar { height: 22px; position: relative; border-radius: 6px; background: rgba(148, 163, 184, .06) }
-.race-bar::after { content: ""; position: absolute; left: 50%; top: -3px; bottom: -3px; width: 1px; background: var(--line2) }
-.race-bar i { position: absolute; top: 3px; bottom: 3px; border-radius: 4px; transition: all 1.3s cubic-bezier(.2, .7, .2, 1);
-  box-shadow: 0 0 16px -2px var(--c) }
+/* ---------- tabulky ---------- */
+.tw { overflow-x: auto; margin: 0 -14px; padding: 0 14px }
+table { width: 100%; border-collapse: collapse; font-size: 12.5px }
+th, td { padding: 7px 8px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; vertical-align: middle }
+th { font: 500 10px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink3); background: var(--s1); position: sticky; top: 0; z-index: 1 }
+th:first-child, td:first-child { padding-left: 0 } th:last-child, td:last-child { padding-right: 0 }
+.l { text-align: left } td.l { font-family: var(--sans) }
+td.t { font-family: var(--sans); white-space: normal; min-width: 220px; color: var(--ink2); text-align: left; font-size: 12px }
+tbody tr { transition: background .15s } tbody tr:hover { background: var(--s2) }
+tbody tr:last-child td { border-bottom: 0 }
+tr.click { cursor: pointer } tr.sel { background: var(--s2); box-shadow: inset 2px 0 0 var(--ink) }
+.key { display: inline-block; width: 10px; height: 2px; border-radius: 1px; background: var(--k); vertical-align: middle; margin-right: 8px }
+.who { display: flex; align-items: center; gap: 9px; min-width: 150px }
+.mono2 { width: 26px; height: 26px; border-radius: 6px; display: grid; place-items: center; font: 600 10.5px var(--mono); color: var(--ink);
+  background: color-mix(in srgb, var(--k) 16%, var(--s2)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--k) 55%, transparent); flex: none }
+.who b { font-weight: 600; display: block; line-height: 1.15 } .who small { color: var(--ink3); font-size: 11px }
+.tag { font: 500 10px var(--mono); padding: 1px 5px; border-radius: 3px; border: 1px solid var(--line2); color: var(--ink2); letter-spacing: .03em }
+.tag.short { color: var(--dn-t); border-color: rgba(220, 60, 61, .4) } .tag.sim { color: var(--ink3) }
+.st { display: inline-flex; align-items: center; gap: 6px; font-family: var(--sans); color: var(--ink2) }
+.st i { width: 6px; height: 6px; border-radius: 50%; background: var(--ink3) }
+.st.work i { background: var(--up); animation: ping 2s infinite } .st.rest i { background: var(--warn) } .st.hurt i { background: var(--dn) }
+.dbar { position: relative; width: 90px; height: 14px; display: inline-block; vertical-align: middle }
+.dbar::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: var(--axis) }
+.dbar i { position: absolute; top: 3px; bottom: 3px; border-radius: 2px }
+.life { width: 96px; height: 4px; background: var(--s3); border-radius: 2px; position: relative; display: inline-block; vertical-align: middle }
+.life i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 2px; background: var(--ink2) }
+.life b { position: absolute; top: -3px; bottom: -3px; width: 1px; background: var(--ink) }
+.flash-up { animation: fu 1.6s ease } .flash-dn { animation: fd 1.6s ease }
+@keyframes fu { 0%, 30% { background: rgba(10, 172, 35, .22) } } @keyframes fd { 0%, 30% { background: rgba(220, 60, 61, .22) } }
 
 /* ---------- grafy ---------- */
-.charts { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 20px; align-items: stretch }
-.charts > .card { display: flex; flex-direction: column }
-.charts > .card .lw { flex: 1 }
-@media (max-width: 1020px) { .charts { grid-template-columns: 1fr } }
-.lw { min-height: 340px; position: relative }
-.legend { display: flex; flex-wrap: wrap; gap: 6px }
-.legend button { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--ink);
-  padding: 3px 9px; border-radius: 999px; border: 1px solid var(--line) }
-.legend button i { width: 8px; height: 8px; border-radius: 50%; background: var(--c); box-shadow: 0 0 8px var(--c) }
-.legend button[aria-pressed="false"] { opacity: .35 }
-.donut-wrap { display: grid; grid-template-columns: 170px 1fr; gap: 16px; align-items: center }
-@media (max-width: 460px) { .donut-wrap { grid-template-columns: 1fr; justify-items: center } }
-.donut circle.seg { transition: stroke-dasharray 1.3s cubic-bezier(.2, .7, .2, 1) }
-.dl { display: grid; gap: 7px; font-size: 12.5px; width: 100% }
-.dl div { display: grid; grid-template-columns: 10px 1fr auto; gap: 8px; align-items: center }
-.dl i { width: 10px; height: 10px; border-radius: 3px }
-.histo { width: 100%; height: 170px; display: block }
-.heat { display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, 14px); gap: 4px; overflow-x: auto; padding-bottom: 4px }
-.heat i { width: 14px; height: 14px; border-radius: 4px; background: rgba(148, 163, 184, .08) }
-.heat i:hover { outline: 1px solid var(--ink) }
-.stack { display: grid; gap: 20px }
+svg.ch { display: block; width: 100%; overflow: visible }
+svg.ch text { font: 10px var(--mono); fill: var(--ink3) }
+svg.ch .grid { stroke: var(--line); stroke-width: 1 } svg.ch .base { stroke: var(--axis); stroke-width: 1 }
+svg.ch .hit { fill: transparent; cursor: crosshair } svg.ch .hit:hover + .mk, svg.ch .mk:hover { filter: brightness(1.25) }
+svg.ch .lab { fill: var(--ink2); font-size: 10.5px } svg.ch .labs { fill: var(--ink); font-weight: 500 }
+.draw { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); animation: draw 1.4s cubic-bezier(.3, .7, .2, 1) forwards }
+@keyframes draw { to { stroke-dashoffset: 0 } }
+.grow { transform-box: fill-box; transform-origin: 50% 100%; animation: grow .8s cubic-bezier(.2, .7, .2, 1) both }
+.grow.neg { transform-origin: 50% 0 }
+@keyframes grow { from { transform: scaleY(0) } }
+.growx { transform-box: fill-box; transform-origin: 0 50%; animation: growx .8s cubic-bezier(.2, .7, .2, 1) both } .growx.neg { transform-origin: 100% 50% }
+@keyframes growx { from { transform: scaleX(0) } }
+.pop { transform-box: fill-box; transform-origin: center; animation: pop .6s cubic-bezier(.2, .9, .3, 1.3) both }
+@keyframes pop { from { transform: scale(0); opacity: 0 } }
+.lw { height: 300px; position: relative }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 11.5px }
+.legend button { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; color: var(--ink2) }
+.legend button:hover { color: var(--ink) } .legend button[aria-pressed="false"] { opacity: .35 }
+.legend i { width: 12px; height: 2px; border-radius: 1px; background: var(--k) } .legend .sq { width: 8px; height: 8px; border-radius: 2px }
+.lwtip { position: absolute; z-index: 5; pointer-events: none; background: var(--s3); border: 1px solid var(--line2); border-radius: 6px; padding: 7px 9px; font-size: 11.5px; min-width: 150px; display: none; box-shadow: 0 8px 24px rgba(0, 0, 0, .5) }
+.lwtip .r { display: grid; grid-template-columns: 12px 1fr auto; gap: 7px; align-items: center } .lwtip .r i { height: 2px; background: var(--k) }
+.lwtip .h { color: var(--ink3); font: 10.5px var(--mono); margin-bottom: 4px }
+#tip { position: fixed; z-index: 100; pointer-events: none; background: var(--s3); border: 1px solid var(--line2); border-radius: 6px; padding: 7px 9px; font-size: 11.5px;
+  max-width: 280px; box-shadow: 0 10px 30px rgba(0, 0, 0, .55); opacity: 0; transform: translateY(4px); transition: opacity .12s, transform .12s }
+#tip.on { opacity: 1; transform: none }
+#tip b { display: block; font: 500 13px var(--mono); color: var(--ink) } #tip span { display: block; color: var(--ink2) }
+.segbar { display: flex; gap: 2px; height: 28px; margin: 4px 0 10px }
+.segbar div { border-radius: 4px; display: flex; align-items: center; padding: 0 7px; font: 500 11px var(--mono); color: #fff; overflow: hidden; white-space: nowrap; min-width: 2px; transition: flex-grow .9s cubic-bezier(.2, .7, .2, 1) }
+.seglegend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 11.5px; color: var(--ink2) }
+.seglegend span { display: inline-flex; align-items: center; gap: 6px } .seglegend i { width: 8px; height: 8px; border-radius: 2px; background: var(--k) }
+.tm { position: relative; height: 230px; margin-top: 4px }
+.tm > div { position: absolute; border-radius: 4px; padding: 6px 7px; overflow: hidden; font-size: 11px; cursor: default; transition: filter .15s; animation: rise .5s both }
+.tm > div:hover { filter: brightness(1.2) }
+.tm b { display: block; font: 600 12px var(--mono); color: #fff } .tm span { font: 500 11px var(--mono); color: rgba(255, 255, 255, .85) }
+.tm small { display: block; color: rgba(255, 255, 255, .6); font-size: 10px; margin-top: 1px }
 
 /* ---------- detail ---------- */
-.detail-top { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: start; margin-bottom: 12px }
-@media (max-width: 700px) { .detail-top { grid-template-columns: 1fr } }
-.say { font-size: 13.5px; border-left: 3px solid var(--c, var(--accent)); padding: 6px 12px; background: rgba(255, 255, 255, .03); border-radius: 0 10px 10px 0 }
-.pills { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 10px }
-.pills .lbl { font-size: 11.5px; color: var(--dim); margin-right: 2px }
-.pills button { font: 500 12px var(--mono); padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--ink); cursor: pointer }
-.pills button[aria-pressed="true"] { background: var(--c, var(--accent)); border-color: transparent; color: #04060a }
-.candles { height: 420px; position: relative; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: rgba(0, 0, 0, .25) }
+.dhead { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: start; margin-bottom: 10px }
+@media (max-width: 760px) { .dhead { grid-template-columns: 1fr } }
+.say { font-size: 12.5px; color: var(--ink2); border-left: 2px solid var(--k, var(--ink2)); padding: 2px 0 2px 10px }
+.say b { color: var(--ink); font-weight: 600 }
+.pills { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; margin-bottom: 8px }
+.pills .lbl { margin-right: 4px }
+.pills button { all: unset; cursor: pointer; font: 500 11px var(--mono); padding: 3px 8px; border-radius: 4px; border: 1px solid var(--line); color: var(--ink2) }
+.pills button:hover { color: var(--ink); border-color: var(--line2) }
+.pills button[aria-pressed="true"] { background: var(--ink); color: var(--page); border-color: var(--ink) }
+.candles { height: 430px; position: relative; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: var(--page) }
 @media (max-width: 640px) { .candles { height: 320px } }
-.eqchart { height: 150px; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; margin-top: 10px }
-.cmsg { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); font-size: 13.5px; text-align: center; padding: 16px; pointer-events: none; z-index: 2 }
-.ckey { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 11.5px; color: var(--muted); margin-top: 8px }
-.ckey i { display: inline-block; width: 14px; height: 0; border-top: 2px solid; vertical-align: middle; margin-right: 5px }
-.ckey i.dash { border-top-style: dashed }
-.dgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 10px; margin-top: 12px }
-.dgrid > div { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; font-size: 12.5px; display: grid; gap: 3px; background: rgba(255, 255, 255, .02) }
-.lesson { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 10px; align-items: baseline; font-size: 12.5px; padding: 7px 10px;
-  border-radius: 10px; background: rgba(255, 255, 255, .03); margin-top: 6px }
-.tag { font: 500 11px var(--mono); padding: 2px 8px; border-radius: 999px; white-space: nowrap }
-.tag.avoid { background: var(--loss-soft); color: var(--loss) } .tag.good { background: var(--gain-soft); color: var(--gain) } .tag.watch { background: rgba(148, 163, 184, .12); color: var(--muted) }
+.eqchart { height: 130px; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; margin-top: 8px; background: var(--page) }
+.cmsg { position: absolute; inset: 0; display: grid; place-items: center; color: var(--ink3); font-size: 12.5px; text-align: center; padding: 16px; pointer-events: none; z-index: 2 }
+.ckey { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 11px; color: var(--ink3); margin-top: 6px }
+.ckey i { display: inline-block; width: 14px; height: 0; border-top: 2px solid; vertical-align: middle; margin-right: 5px } .ckey i.dash { border-top-style: dashed }
+.dgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 8px; margin-top: 10px }
+.dgrid > div { border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; font-size: 12px; display: grid; gap: 2px; background: var(--s2) }
+.lesson { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 10px; align-items: baseline; font-size: 12px; padding: 6px 0; border-bottom: 1px solid var(--line) }
+.vd { font: 500 10px var(--mono); padding: 1px 6px; border-radius: 3px; border: 1px solid var(--line2) }
+.vd.avoid { color: var(--dn-t); border-color: rgba(220, 60, 61, .4) } .vd.good { color: var(--up-t); border-color: rgba(10, 172, 35, .4) } .vd.watch { color: var(--ink2) }
+h3 { margin: 14px 0 4px; font: 600 11px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink3) }
 
-/* ---------- tabulky a seznamy ---------- */
-.tablewrap { overflow-x: auto; margin: 0 -4px }
-table { width: 100%; border-collapse: collapse; font-size: 13px }
-th, td { padding: 9px 10px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap }
-th:first-child, td:first-child, .l { text-align: left }
-th { font: 500 10.5px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--dim); position: sticky; top: 0 }
-td { font-family: var(--mono); font-variant-numeric: tabular-nums }
-td.t { font-family: var(--body); white-space: normal; min-width: 200px; color: var(--muted); text-align: left }
-tbody tr { transition: background .2s } tbody tr:hover { background: rgba(124, 140, 255, .06) }
-tbody tr:last-child td { border-bottom: 0 }
-.dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--c); margin-right: 7px; box-shadow: 0 0 8px var(--c) }
-.empty { color: var(--muted); font-size: 13.5px; padding: 14px 0 }
-.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 20px }
-.feed { display: grid; max-height: 460px; overflow-y: auto; padding-right: 4px }
-.ev { display: grid; grid-template-columns: 50px 1fr; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 13px }
-.ev span { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden }
-.ev time { font: 11.5px var(--mono); color: var(--dim); padding-top: 2px }
-.ev.win span { color: #c8ffe6 } .ev.lossy span { color: #ffd0d8 }
-.radar-row { display: grid; grid-template-columns: 70px 1fr 40px; gap: 10px; align-items: center; padding: 6px 0 }
-.radar-bar { height: 6px; border-radius: 99px; background: linear-gradient(90deg, #7c8cff, #22d3ee); box-shadow: 0 0 10px rgba(34, 211, 238, .5) }
-.src { display: flex; flex-wrap: wrap; gap: 4px; grid-column: 1 / -1 }
-.src span { font-size: 10.5px; color: var(--muted); background: rgba(148, 163, 184, .08); border-radius: 5px; padding: 1px 6px }
-.lt-best { color: #ffd76a }
-.evalg { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px }
-.evalc { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; display: grid; gap: 3px; font-size: 12px }
-.evalc b { font-family: var(--display); font-size: 15px }
-.ok { color: var(--gain) } .no { color: var(--dim) }
-footer { font-size: 12px; color: var(--dim); text-align: center; padding-top: 6px }
+/* ---------- feed, radar, karty ---------- */
+.feed { max-height: 420px; overflow-y: auto; margin-right: -6px; padding-right: 6px; scrollbar-width: thin; scrollbar-color: var(--line2) transparent }
+.ev { display: grid; grid-template-columns: 44px 3px minmax(0, 1fr); gap: 9px; padding: 6px 0; border-bottom: 1px solid var(--line); font-size: 12px; align-items: start }
+.ev time { font: 11px var(--mono); color: var(--ink3); padding-top: 1px } .ev i { align-self: stretch; border-radius: 2px; background: var(--line2) }
+.ev.win i { background: var(--up) } .ev.lossy i { background: var(--dn) }
+.ev span { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; color: var(--ink2) }
+.ev.news { grid-template-columns: 84px minmax(0, 1fr) } .ev.news span { color: var(--ink) }
+.rr { display: grid; grid-template-columns: 66px minmax(0, 1fr) 34px; gap: 10px; align-items: center; padding: 5px 0; border-bottom: 1px solid var(--line) }
+.rr .b { height: 4px; border-radius: 2px; background: var(--c1) } .rr .src { grid-column: 2 / -1; font: 10px var(--mono); color: var(--ink3) }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 8px }
+.idea { border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; background: var(--s2); position: relative; overflow: hidden; animation: rise .5s both; animation-delay: calc(var(--i, 0) * 40ms) }
+.idea::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: var(--ink3) }
+.idea.příležitost::before { background: var(--up) } .idea.opatrnost::before { background: var(--dn) } .idea.trh::before { background: var(--c1) }
+.idea .k { font: 500 10px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink3) }
+.idea b { display: block; margin: 3px 0 4px; font-size: 13px; font-weight: 600 } .idea p { margin: 0; font-size: 12px; color: var(--ink2) }
+.idea .r { margin-top: 6px; font-size: 11.5px; color: var(--ink3) }
+.evalg { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px }
+.evalc { border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; display: grid; gap: 2px; font-size: 11.5px; background: var(--s2) }
+.evalc b { font-size: 12.5px; display: flex; justify-content: space-between } .ok { color: var(--up-t) } .no { color: var(--ink3) }
 
-/* ---------- toasty (nové obchody) ---------- */
-.toasts { position: fixed; right: 16px; bottom: 16px; z-index: 50; display: grid; gap: 8px; max-width: min(380px, calc(100vw - 32px)) }
-.toast { background: var(--panel-solid); border: 1px solid var(--line2); border-left: 3px solid var(--accent); border-radius: 12px; padding: 10px 14px;
-  font-size: 13px; box-shadow: 0 18px 40px -14px rgba(0, 0, 0, .9); animation: tin .5s cubic-bezier(.2, .8, .2, 1.2), tout .5s ease 6.5s forwards }
-.toast.win { border-left-color: var(--gain) } .toast.lossy { border-left-color: var(--loss) }
-@keyframes tin { from { opacity: 0; transform: translateY(20px) scale(.96) } }
-@keyframes tout { to { opacity: 0; transform: translateX(30px) } }
-canvas.fx { position: fixed; inset: 0; pointer-events: none; z-index: 60 }
+/* ---------- výzkum: mapa trhu, makro ---------- */
+.heat { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 3px }
+.heat .g { grid-column: 1 / -1; font: 500 10px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink3); padding: 8px 0 3px }
+.heat .g:first-child { padding-top: 0 }
+.tile { border-radius: 4px; padding: 7px 8px 5px; position: relative; overflow: hidden; min-height: 74px; animation: rise .45s both; animation-delay: calc(var(--i, 0) * 12ms) }
+.tile:hover { filter: brightness(1.18) }
+.tile .s { font: 600 12px var(--mono); color: #fff } .tile .n { font-size: 10px; color: rgba(255, 255, 255, .7); white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.tile .v { font: 500 12px var(--mono); color: #fff; position: absolute; right: 8px; top: 7px }
+.tile svg { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 26px; opacity: .55 }
+.mac { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: 8px }
+.mac > div { border: 1px solid var(--line); border-radius: 6px; padding: 9px 10px 6px; background: var(--s2) }
+.mac .k { font-size: 11px; color: var(--ink2); min-height: 30px } .mac .v { font: 500 20px var(--sans); letter-spacing: -.02em; margin: 2px 0 0 }
+.mac .d { font: 11px var(--mono); color: var(--ink3) }
 
-/* ---------- stránky: Stíny / Ostatní boti / Výzkum ---------- */
-.pages { margin: 0 0 18px; font-size: 14px }
-.pages button { padding: 8px 16px; font-size: 14px }
-.rgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px }
-.idea { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; background: rgba(148, 163, 184, .04); border-left: 3px solid #8b98ad }
-.idea.příležitost { border-left-color: #22e39b } .idea.opatrnost { border-left-color: #ff5470 } .idea.trh { border-left-color: #7c8cff }
-.idea b { display: block; margin-bottom: 4px } .idea .k { font: 600 10.5px var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted) }
-.idea p { margin: 4px 0 0; font-size: 13px } .idea .r { color: var(--muted); font-size: 12px }
-.research-note { color: var(--muted); font-size: 12.5px; margin: -4px 0 14px }
+footer { max-width: 1480px; margin: 0 auto; padding: 0 16px 28px; font: 11px var(--mono); color: var(--ink3); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap }
+.toasts { position: fixed; right: 14px; bottom: 14px; z-index: 50; display: grid; gap: 6px; max-width: min(360px, calc(100vw - 28px)) }
+.toast { background: var(--s3); border: 1px solid var(--line2); border-left: 2px solid var(--ink2); border-radius: 6px; padding: 8px 12px; font-size: 12px;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, .6); animation: tin .4s cubic-bezier(.2, .8, .2, 1.1), tout .4s ease 6.6s forwards }
+.toast.win { border-left-color: var(--up) } .toast.lossy { border-left-color: var(--dn) }
+@keyframes tin { from { opacity: 0; transform: translateX(24px) } } @keyframes tout { to { opacity: 0; transform: translateX(24px) } }
 @media (prefers-reduced-motion: reduce) {
-  .aurora i, .ticker .track, .live-dot, .status.work i { animation: none }
-  .spark .ln { animation: none; stroke-dashoffset: 0 } .reveal { opacity: 1; transform: none; transition: none }
-  .toast { animation: none } .ticker { white-space: normal } .ticker .dup { display: none }
+  *, *::before { animation: none !important; transition: none !important }
+  .tape { white-space: normal; height: auto } .tape .dup { display: none }
 }
 </style>
 </head>
 <body>
-<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
-<div class="grid-bg" aria-hidden="true"></div>
-<div class="wrap">
-  <div class="ticker" aria-label="Zprávy a trendy"><div class="track" id="ticker">Načítám…</div></div>
-
-  <header>
-    <div class="brand">
-      <div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#05070c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-5 4 4 8-9"/><path d="M15 7h5v5"/></svg></div>
-      <div><h1>Kolonie</h1><div class="sub">tým obchodních botů · papírový účet Alpaca</div></div>
-    </div>
+<div class="top">
+  <div class="bar">
+    <div class="brand"><div class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#0b0c0e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/></svg></div><span>KOLONIE</span></div>
+    <nav class="pages" id="pages" role="group" aria-label="Stránka">
+      <button type="button" data-p="stin">Stíny <kbd>1</kbd></button><button type="button" data-p="other">Ostatní boti <kbd>2</kbd></button><button type="button" data-p="portfolio">Portfolio <kbd>3</kbd></button><button type="button" data-p="research">Výzkum <kbd>4</kbd></button>
+      <span class="ind" id="pageInd" aria-hidden="true"></span>
+    </nav>
     <div class="chips" id="chips"></div>
-  </header>
-  <div id="banner" class="banner" hidden></div>
-  <nav class="tabs pages" id="pages" role="group" aria-label="Stránka">
-    <button type="button" data-p="stin">🥷 Stíny</button><button type="button" data-p="other">🤖 Ostatní boti</button><button type="button" data-p="portfolio">💼 Portfolio</button><button type="button" data-p="research">🔎 Výzkum</button>
-  </nav>
-  <div id="pagePortfolio" hidden>
-    <section class="card reveal in">
-      <div class="card-h"><h2><span class="ic">💼</span>Společné portfolio</h2><span class="hint" id="pfstate"></span></div>
-      <div class="research-note">Cíl: vydělat podobně jako trh, ale s menšími propady. Obchodovat začne samo, až projde dlouhodobým testem (pravidlo 7).</div>
-      <div class="rgrid" id="pfcards"></div>
-    </section>
-    <section class="card reveal in">
-      <div class="card-h"><h2><span class="ic">⚖️</span>Portfolio vs. jen držet S&amp;P 500</h2><span class="hint">dlouhodobý test na historii</span></div>
-      <div class="tablewrap" id="pfcompare"></div>
-    </section>
   </div>
-  <div id="pageResearch" hidden>
-    <section class="card reveal in">
-      <div class="card-h"><h2><span class="ic">💡</span>Body k zamyšlení</h2><span class="hint" id="rinfo"></span></div>
-      <div class="research-note">Fakta a signály z dat, ne investiční doporučení. Žádný bot podle toho neobchoduje - rozhoduješ ty.</div>
-      <div class="rgrid" id="rideas"></div>
-    </section>
-    <section class="card reveal in">
-      <div class="card-h"><h2><span class="ic">🌍</span>Trhy, sektory, bezpečné přístavy a krypto</h2><span class="hint">seřazeno podle síly (průměr 3/6/12 měsíců)</span></div>
-      <div class="tablewrap" id="rmarkets"></div>
-    </section>
-    <section class="card reveal in">
-      <div class="card-h"><h2><span class="ic">🏦</span>Ekonomika USA</h2><span class="hint">zdroj: FRED (centrální databáze USA)</span></div>
-      <div class="tablewrap" id="rmacro"></div>
-    </section>
-    <section class="card reveal in">
-      <div class="card-h"><h2><span class="ic">🏢</span>Velké firmy</h2><span class="hint">seřazeno podle růstu za 6 měsíců</span></div>
-      <div class="tablewrap" id="rstocks"></div>
-    </section>
-    <section class="card reveal in">
-      <div class="card-h"><h2><span class="ic">📰</span>Zprávy z ekonomiky</h2><span class="hint">CNBC · MarketWatch · Yahoo Finance</span></div>
-      <div class="feed" id="rnews"></div>
-    </section>
-  </div>
-  <div id="pageBots">
+  <div class="tape" aria-label="Pozice, trendy a zprávy"><div class="track" id="ticker">Načítám…</div></div>
+</div>
+<div id="banner" class="banner" hidden></div>
 
-  <section class="card hero reveal" aria-label="Přehled kolonie">
-    <div>
-      <div class="lbl" id="heroLbl">Hodnota kolonie</div>
-      <div class="big num" id="total">–</div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><span class="delta" id="totalDelta"></span><span class="hint" id="totalSub"></span></div>
-      <div class="hero-stats" id="heroStats"></div>
-      <div class="vs" id="vs"></div>
-    </div>
-    <div class="hero-chart">
-      <div class="card-h" style="margin-bottom:6px"><span class="hint" id="heroHint">Zisk kolonie v čase</span>
-        <div class="tabs" id="heroRange" role="group" aria-label="Období"></div></div>
-      <div id="heroChart"></div>
-    </div>
-  </section>
-
-  <div class="kpis" id="kpis"></div>
-
-  <div class="groups">
-    <section class="group active reveal" aria-label="Aktivní boti">
-      <div class="group-h"><h2><span class="ic">⚡</span>Aktivní obchodníci</h2><span class="gsum" id="gsumActive"></span></div>
-      <div class="hint" style="margin:-6px 0 12px">Hodně obchodů a velký obrat peněz za posledních 14 dní.</div>
-      <div class="bots" id="botsActive"></div>
+<div class="wrap">
+  <!-- ================================================================ PORTFOLIO -->
+  <div class="page" id="pagePortfolio" hidden>
+    <section class="p s8">
+      <div class="ph"><h2>Společné portfolio</h2><span class="sub" id="pfstate"></span></div>
+      <div class="cards" id="pfcards"></div>
     </section>
-    <section class="group calm reveal" aria-label="Klidní boti">
-      <div class="group-h"><h2><span class="ic">🧘</span>Klidní a dlouhodobí</h2><span class="gsum" id="gsumCalm"></span></div>
-      <div class="hint" style="margin:-6px 0 12px">Málo nebo žádné obchody - čekají na signál nebo drží dlouhodobě.</div>
-      <div class="bots" id="botsCalm"></div>
+    <section class="p s4">
+      <div class="ph"><h2>Rozložení peněz</h2><span class="sub" id="pfweek"></span></div>
+      <div id="pfalloc"></div>
+    </section>
+    <section class="p s6">
+      <div class="ph"><h2>Výnos vs. propad</h2><span class="sub">dlouhodobý test · nahoře vlevo je nejlíp</span></div>
+      <div id="pfscatter"></div>
+    </section>
+    <section class="p s6">
+      <div class="ph"><h2>Rok po roku</h2><div class="legend" id="pfyearsLegend"></div></div>
+      <div id="pfyears"></div>
+    </section>
+    <section class="p">
+      <div class="ph"><h2>Portfolio vs. jen držet S&amp;P 500</h2><span class="sub">dlouhodobý test na historii (s poplatky a skluzem)</span></div>
+      <div class="tw" id="pfcompare"></div>
     </section>
   </div>
 
-  <div class="charts">
-    <section class="card reveal">
-      <div class="card-h"><h2><span class="ic">📈</span>Výkon botů</h2><div class="legend" id="legend"></div></div>
-      <div class="lw" id="perfChart"></div>
-      <div class="hint" style="margin-top:6px">Změna peněz v % od narození bota (srovnatelné i pro nové boty). Kliknutím na jméno bota skryješ.</div>
+  <!-- ================================================================ VÝZKUM -->
+  <div class="page" id="pageResearch" hidden>
+    <section class="p">
+      <div class="ph"><h2>Body k zamyšlení</h2><span class="sub" id="rinfo"></span></div>
+      <div class="cards" id="rideas"></div>
+      <div class="note">Fakta a signály z dat, ne investiční doporučení. Žádný bot podle nich neobchoduje - rozhoduješ ty.</div>
     </section>
-    <div class="stack">
-      <section class="card reveal">
-        <div class="card-h"><h2><span class="ic">🏆</span>Žebříček</h2><span class="hint">výnos od startu</span></div>
-        <div class="race" id="race"></div>
-      </section>
-      <section class="card reveal">
-        <div class="card-h"><h2><span class="ic">🍩</span>Kde jsou peníze</h2><span class="hint" id="donutHint"></span></div>
-        <div class="donut-wrap"><svg class="donut" id="donut" viewBox="0 0 120 120" width="170" height="170" role="img" aria-label="Rozložení peněz"></svg><div class="dl" id="donutLegend"></div></div>
-      </section>
-    </div>
+    <section class="p">
+      <div class="ph"><h2>Mapa trhů</h2><div class="seg" id="rperiod" role="group" aria-label="Období"></div></div>
+      <div class="heat" id="rheat"></div>
+      <div class="note">Barva = růst/pokles za zvolené období (šedá = beze změny). Čára = posledního půl roku.</div>
+    </section>
+    <section class="p s6">
+      <div class="ph"><h2>Síla sektorů</h2><span class="sub">průměrný růst za 3, 6 a 12 měsíců</span></div>
+      <div id="rsectors"></div>
+    </section>
+    <section class="p s6">
+      <div class="ph"><h2>Ekonomika USA</h2><span class="sub">FRED · poslední 3 roky</span></div>
+      <div class="mac" id="rmacro"></div>
+    </section>
+    <section class="p s8">
+      <div class="ph"><h2>Velké firmy</h2><span class="sub">seřazeno podle růstu za 6 měsíců</span></div>
+      <div class="tw" id="rstocks" style="max-height:520px;overflow-y:auto"></div>
+    </section>
+    <section class="p s4">
+      <div class="ph"><h2>Zprávy z ekonomiky</h2><span class="sub">CNBC · MarketWatch · Yahoo</span></div>
+      <div class="feed" id="rnews" style="max-height:520px"></div>
+    </section>
+    <section class="p">
+      <div class="ph"><h2>Všechny trhy</h2><span class="sub">tabulka k mapě</span></div>
+      <div class="tw" id="rmarkets"></div>
+    </section>
   </div>
 
-  <div class="two">
-    <section class="card reveal">
-      <div class="card-h"><h2><span class="ic">📊</span>Rozdělení obchodů</h2><span class="hint" id="histoHint"></span></div>
-      <svg class="histo" id="histo" viewBox="0 0 600 170" preserveAspectRatio="none" role="img" aria-label="Rozdělení výsledků obchodů"></svg>
-      <div class="hint" style="display:flex;justify-content:space-between"><span>← ztráty</span><span>výsledek obchodu v %</span><span>zisky →</span></div>
+  <!-- ================================================================ BOTI (Stíny / Ostatní / aktivní portfolio) -->
+  <div class="page" id="pageBots">
+    <section class="p s8 hero" aria-label="Přehled">
+      <div>
+        <div class="lbl" id="heroLbl">Hodnota kolonie</div>
+        <div class="fig" id="total">–</div>
+        <div class="delta" id="totalDelta"></div>
+        <div class="kv" id="heroStats"></div>
+        <div class="vs" id="vs"></div>
+      </div>
+      <div>
+        <div class="ph" style="margin-bottom:4px"><h2 id="heroHint">Zisk v čase</h2><div class="seg" id="heroRange" role="group" aria-label="Období"></div></div>
+        <div class="chartbox"><div id="heroChart"></div><div class="lwtip" id="heroTip"></div></div>
+        <div class="chartbox"><span class="ddlbl">PROPAD OD VRCHOLU</span><div id="ddChart"></div></div>
+      </div>
     </section>
-    <section class="card reveal">
-      <div class="card-h"><h2><span class="ic">🗓️</span>Den po dni</h2><span class="hint" id="heatHint"></span></div>
-      <svg class="histo" id="heat" viewBox="0 0 600 170" preserveAspectRatio="none" role="img" aria-label="Zisk kolonie po dnech"></svg>
-      <div class="hint">Zisk nebo ztráta celé kolonie za každý den (posledních 30 dní).</div>
+    <section class="p s4">
+      <div class="ph"><h2>Riziko vs. výnos</h2><span class="sub">každá tečka = bot</span></div>
+      <div id="scatter"></div>
+      <div class="note">Vodorovně největší propad, svisle výnos. Velikost = počet obchodů.</div>
     </section>
-  </div>
 
-  <section class="card reveal" id="detail" aria-label="Detail bota">
-    <div class="card-h"><h2 id="dtitle"><span class="ic">🔍</span>Detail bota</h2><div class="tabs" id="dbots" role="group" aria-label="Vyber bota"></div></div>
-    <div class="detail-top"><div class="say" id="dsay"></div><div class="pills" id="dtf" role="group" aria-label="Délka svíčky"></div></div>
-    <div class="pills" id="dsyms" role="group" aria-label="Co ukázat v grafu"></div>
-    <div class="candles" id="candles"><div class="cmsg" id="cmsg">Načítám graf…</div></div>
-    <div class="ckey" id="ckey"></div>
-    <div class="eqchart" id="eqchart"></div>
-    <div class="dgrid" id="dpos"></div>
-    <div id="dlessons" style="margin-top:14px"></div>
-    <div class="tablewrap" id="dtrades" style="margin-top:12px"></div>
-  </section>
+    <section class="p">
+      <div class="ph"><h2>Boti</h2><span class="sub" id="gsum"></span></div>
+      <div class="tw" id="bots"></div>
+    </section>
 
-  <section class="card reveal">
-    <div class="card-h"><h2><span class="ic">💼</span>Otevřené pozice</h2><span class="hint" id="poscount"></span></div>
-    <div class="tablewrap" id="positions"></div>
-  </section>
+    <section class="p s8">
+      <div class="ph"><h2>Výkon od narození</h2><div class="legend" id="legend"></div></div>
+      <div class="chartbox"><div class="lw" id="perfChart"></div><div class="lwtip" id="perfTip"></div></div>
+    </section>
+    <section class="p s4">
+      <div class="ph"><h2>Kde jsou peníze</h2><span class="sub" id="donutHint"></span></div>
+      <div id="alloc"></div>
+      <div class="tm" id="treemap"></div>
+      <div class="note">Dlaždice = otevřená pozice (velikost = kolik v ní je, barva = zisk/ztráta).</div>
+    </section>
 
-  <div class="two">
-    <section class="card reveal">
-      <div class="card-h"><h2><span class="ic">⚡</span>Živě: co se děje</h2><span class="hint">nejnovější nahoře</span></div>
+    <section class="p s5">
+      <div class="ph"><h2>Den po dni</h2><span class="sub" id="heatHint"></span></div>
+      <div id="daily"></div>
+    </section>
+    <section class="p s4">
+      <div class="ph"><h2>Výsledky obchodů</h2><span class="sub" id="histoHint"></span></div>
+      <div id="histo"></div>
+    </section>
+    <section class="p s3">
+      <div class="ph"><h2>Kdy se obchoduje</h2><span class="sub">den × hodina (Praha)</span></div>
+      <div id="clock"></div>
+    </section>
+
+    <section class="p" id="detail" aria-label="Detail bota">
+      <div class="ph"><h2 id="dtitle">Detail bota</h2><div class="pills" id="dbots" role="group" aria-label="Vyber bota" style="margin:0"></div></div>
+      <div class="dhead"><div class="say" id="dsay"></div><div class="pills" id="dtf" role="group" aria-label="Délka svíčky" style="margin:0"></div></div>
+      <div class="pills" id="dsyms" role="group" aria-label="Co ukázat v grafu"></div>
+      <div class="candles" id="candles"><div class="cmsg" id="cmsg">Načítám graf…</div></div>
+      <div class="ckey" id="ckey"></div>
+      <div class="eqchart" id="eqchart"></div>
+      <div class="dgrid" id="dpos"></div>
+      <div id="dlessons"></div>
+      <div class="tw" id="dtrades" style="margin-top:8px;max-height:360px;overflow-y:auto"></div>
+    </section>
+
+    <section class="p">
+      <div class="ph"><h2>Otevřené pozice</h2><span class="sub" id="poscount"></span></div>
+      <div class="tw" id="positions"></div>
+    </section>
+
+    <section class="p s6">
+      <div class="ph"><h2>Živě</h2><span class="sub">nejnovější nahoře</span></div>
       <div class="feed" id="events"></div>
     </section>
-    <section class="card reveal">
-      <div class="card-h"><h2><span class="ic">🛰️</span>Radar trendů</h2><span class="hint" id="radarinfo"></span></div>
+    <section class="p s6">
+      <div class="ph"><h2>Radar trendů</h2><span class="sub" id="radarinfo"></span></div>
       <div id="radar"></div>
-      <div class="card-h" style="margin:16px 0 8px"><h2 style="font-size:15px"><span class="ic">🌍</span>Ve světě</h2></div>
+      <h3>Ve světě</h3>
       <div class="feed" id="world" style="max-height:220px"></div>
     </section>
+
+    <section class="p" id="ltSection" data-only="other">
+      <div class="ph"><h2>Dlouhodobý test na historii</h2><span class="sub" id="ltinfo"></span></div>
+      <div class="tw" id="longtest"></div>
+    </section>
+    <section class="p">
+      <div class="ph"><h2>Obchody</h2><div class="pills" id="tradetabs" role="group" aria-label="Filtr podle bota" style="margin:0"></div></div>
+      <div class="tw" id="trades" style="max-height:560px;overflow-y:auto"></div>
+    </section>
+    <section class="p">
+      <div class="ph"><h2>Hodnocení pro reálné peníze</h2><span class="sub" id="evalinfo"></span></div>
+      <div class="evalg" id="eval"></div>
+    </section>
   </div>
-
-  <section class="card reveal" id="ltSection" data-only="other">
-    <div class="card-h"><h2><span class="ic">🧪</span>Dlouhodobý test na historii</h2><span class="hint" id="ltinfo"></span></div>
-    <div class="tablewrap" id="longtest"></div>
-  </section>
-
-  <section class="card reveal">
-    <div class="card-h"><h2><span class="ic">🧾</span>Obchody</h2><div class="tabs" id="tradetabs" role="group" aria-label="Filtr podle bota"></div></div>
-    <div class="tablewrap" id="trades"></div>
-  </section>
-
-  <section class="card reveal">
-    <div class="card-h"><h2><span class="ic">🎯</span>Hodnocení pro reálné peníze</h2><span class="hint" id="evalinfo"></span></div>
-    <div class="evalg" id="eval"></div>
-  </section>
-
-  </div>
-  <footer>Obnovuje se každých 15 s · jen pro čtení (ovládání přes Telegram) · papírové obchody, žádné finanční poradenství</footer>
 </div>
+<footer><span>Obnovuje se každých 15 s · jen pro čtení · papírové obchody, žádné finanční poradenství</span><span id="clockNow"></span></footer>
+<div id="tip" role="tooltip"></div>
 <div class="toasts" id="toasts" aria-live="polite"></div>
 
 <script src="lightweight-charts.js"></script>
 <script>
-const PAL = { Orbit: "#60a5fa", Trendy: "#2dd4bf", Vlna: "#fb923c", "Šeptač": "#f472b6", "Medvěd": "#d6a26b", "Kapitán": "#38bdf8",
-  Kompas: "#a78bfa", Lev: "#facc15", Sokol: "#34d399", "Spořič": "#cbd5e1", "Degen II": "#c084fc", Degen: "#c084fc", "Stín": "#818cf8",
-  "Věštec": "#4ade80", Memec: "#ec4899", Lovec: "#a3e635" };
-const ICON = { Orbit: "🛰️", Trendy: "🌊", Vlna: "🏄", "Šeptač": "🤫", "Medvěd": "🐻", "Kapitán": "⚓", Kompas: "🧭", Lev: "🦁",
-  Sokol: "🦅", "Spořič": "🐷", "Degen II": "🎰", "Stín": "🥷", "Věštec": "🔮" };
+"use strict";
+// ---------------------------------------------------------------- barvy: entita má pevný slot (barva se nemění s pořadím)
+const SLOT = ["#338ced", "#e76624", "#00a888", "#d28e05", "#e24d8b"];
+const BOT_SLOT = { "Stín": 0, "Stín Opatrný": 1, "Stín Rychlý": 2, "Stín Velký": 3, Kompas: 0, Lev: 1, Sokol: 2, "Spořič": 3, "Degen II": 4, Portfolio: 0 };
+const BENCH = { "S&P 500": "#c9ccd1", Bitcoin: "#7d828a" };
+const UP = "#0aac23", DN = "#dc3c3d", MID = "#383a3f";
 const ASSET = { stock: "akcie a ETF", crypto: "krypto", meme: "meme coiny", degen: "nové coiny · simulace", dexmeme: "DEX · simulace",
   short: "sázky na pokles · simulace", predict: "Polymarket · simulace" };
-const ASSET_COL = { stock: "#60a5fa", crypto: "#fb923c", meme: "#f472b6", degen: "#c084fc", dexmeme: "#a3e635", short: "#818cf8", predict: "#4ade80", cash: "#334155" };
+const ASSET_ORDER = ["stock", "crypto", "short", "degen", "dexmeme", "meme", "predict"];
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const $ = id => document.getElementById(id);
-const col = n => PAL[n] || "#94a3b8";
+const col = n => BENCH[n] || (BOT_SLOT[n] != null ? SLOT[BOT_SLOT[n]] : "#8a8f98");
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const usd = (x, d = 2) => x == null || !isFinite(x) ? "–" : (x < 0 ? "−$" : "$") + Math.abs(x).toLocaleString("cs-CZ", { minimumFractionDigits: d, maximumFractionDigits: d });
 const sgn = (x, d = 1) => x == null || !isFinite(x) ? "–" : (x >= 0 ? "+" : "−") + Math.abs(x * 100).toFixed(d) + " %";
-const susd = (x, d = 2) => (x >= 0 ? "+" : "−") + "$" + Math.abs(x).toFixed(d);
+const susd = (x, d = 2) => x == null || !isFinite(x) ? "–" : (x >= 0 ? "+" : "−") + "$" + Math.abs(x).toFixed(d);
 const price = p => p == null ? "–" : p >= 1000 ? p.toLocaleString("cs-CZ", { maximumFractionDigits: 0 }) : p >= 1 ? p.toFixed(2) : p.toPrecision(3);
 const tm = iso => new Date(iso).toLocaleString("cs-CZ", { day: "numeric", month: "numeric", hour: "2-digit", minute: "2-digit" });
 const hhmm = iso => new Date(iso).toLocaleTimeString("cs-CZ", { hour: "2-digit", minute: "2-digit" });
-const cls = x => x >= 0 ? "pos" : "neg";
-let page = "stin", RAW = null;
-try { page = localStorage.getItem("page") || "stin"; } catch (e) {}
+const cls = x => x >= 0 ? "up" : "dn";
+const mono = n => { const s = n.startsWith("Stín ") ? "S" + n.split(" ")[1][0] : n === "Degen II" ? "D2" : n.slice(0, 2); return s; };
+// diverging zelená ↔ šedá ↔ červená (střed = "nic"); intenzita podle |v|/m
+function divColor(v, m) {
+  const k = Math.max(-1, Math.min(1, v / (m || 1))), a = Math.abs(k), hex = k >= 0 ? [10, 172, 35] : [220, 60, 61], mid = [56, 58, 63];
+  const mix = mid.map((c, i) => Math.round(c + (hex[i] - c) * Math.pow(a, .75)));
+  return `rgb(${mix.join(",")})`;
+}
+
+let page = "stin", RAW = null, S = null, painted = false, prevEq = {}, seenEv = null, tradeFilter = "Vše", hidden = new Set(), heroRange = "all", rPeriod = "r1m";
+let heroChart = null, ddChart = null, perfChart = null;
+try { page = localStorage.getItem("page") || "stin"; tradeFilter = localStorage.getItem("tf") || "Vše"; hidden = new Set(JSON.parse(localStorage.getItem("hid") || "[]"));
+  heroRange = localStorage.getItem("hr") || "all"; rPeriod = localStorage.getItem("rp") || "r1m"; } catch (e) {}
 const fam = b => b.family || (String(b.name).startsWith("Stín") ? "stin" : "other");
-let painted = false, S = null, prevEq = {}, seenEv = null, tradeFilter = "Vše", hidden = new Set(), heroRange = "all", heroChart = null, perfChart = null;
-try { tradeFilter = localStorage.getItem("tf") || "Vše"; hidden = new Set(JSON.parse(localStorage.getItem("hid") || "[]")); heroRange = localStorage.getItem("hr") || "all"; } catch (e) {}
 
 function ago(iso) {
   const s = (Date.now() - new Date(iso)) / 1000;
@@ -465,333 +455,609 @@ function ago(iso) {
   if (s < 5400) return `před ${Math.round(s / 60)} min`;
   return tm(iso);
 }
-
-// plynulé "dopočítání" čísla
-function countTo(el, to, fmt, dur = 1100) {
+function countTo(el, to, fmt, dur = 900) {
   const from = parseFloat(el.dataset.v ?? to); el.dataset.v = to;
-  if (reduce || from === to) { el.textContent = fmt(to); return; }
+  if (reduce || from === to) { el.innerHTML = fmt(to); return; }
   const t0 = performance.now();
   const step = t => { const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
-    el.textContent = fmt(from + (to - from) * e); if (k < 1) requestAnimationFrame(step); };
+    el.innerHTML = fmt(from + (to - from) * e); if (k < 1) requestAnimationFrame(step); };
   requestAnimationFrame(step);
 }
+const bigUsd = v => { const s = usd(v); const i = s.lastIndexOf(","); return i > 0 ? s.slice(0, i) + `<span class="c">${s.slice(i)}</span>` : s; };
 
-// ---------------------------------------------------------------- souhrnná křivka zisku kolonie (součet P&L botů po hodinách)
+// ---------------------------------------------------------------- tooltip (jeden pro všechny SVG grafy; hodnota tučně, popisky pod ní)
+const TIP = $("tip");
+function tipText(el) { return el && el.getAttribute && el.getAttribute("data-tip"); }
+document.addEventListener("pointermove", e => {
+  const el = e.target.closest ? e.target.closest("[data-tip]") : null, t = tipText(el);
+  if (!t) { TIP.classList.remove("on"); return; }
+  const [v, ...rest] = t.split("\n");
+  TIP.replaceChildren();
+  const b = document.createElement("b"); b.textContent = v; TIP.appendChild(b);
+  for (const r of rest) { const s = document.createElement("span"); s.textContent = r; TIP.appendChild(s); }
+  const W = TIP.offsetWidth, H = TIP.offsetHeight;
+  let x = e.clientX + 14, y = e.clientY + 14;
+  if (x + W > innerWidth - 8) x = e.clientX - W - 14;
+  if (y + H > innerHeight - 8) y = e.clientY - H - 14;
+  TIP.style.left = x + "px"; TIP.style.top = y + "px"; TIP.classList.add("on");
+});
+document.addEventListener("pointerleave", () => TIP.classList.remove("on"));
+const dt = (...lines) => `data-tip="${esc(lines.join("\n"))}"`;
+
+// ---------------------------------------------------------------- SVG pomocníci
+function niceTicks(lo, hi, n = 4) {
+  if (lo === hi) { lo -= 1; hi += 1; }
+  const span = hi - lo, step0 = span / n, mag = Math.pow(10, Math.floor(Math.log10(step0))), err = step0 / mag;
+  const step = (err >= 7.5 ? 10 : err >= 3.5 ? 5 : err >= 1.5 ? 2 : 1) * mag;
+  const out = [];
+  for (let v = Math.ceil(lo / step) * step; v <= hi + step * 1e-9; v += step) out.push(+v.toFixed(10));
+  return out;
+}
+const anim = () => !reduce && !painted;
+function spark(vals, w, h, color, base, fill = true) {
+  if (!vals || vals.length < 2) return `<svg width="${w}" height="${h}" class="ch"><line x1="0" x2="${w}" y1="${h / 2}" y2="${h / 2}" class="grid"/></svg>`;
+  const lo = Math.min(...vals, base ?? Infinity), hi = Math.max(...vals, base ?? -Infinity), r = (hi - lo) || 1;
+  const x = i => i / (vals.length - 1) * w, y = v => h - 2 - (v - lo) / r * (h - 4);
+  const d = vals.map((v, i) => (i ? "L" : "M") + x(i).toFixed(1) + "," + y(v).toFixed(1)).join("");
+  return `<svg width="${w}" height="${h}" class="ch" aria-hidden="true">${base != null ? `<line x1="0" x2="${w}" y1="${y(base).toFixed(1)}" y2="${y(base).toFixed(1)}" class="grid"/>` : ""}
+    ${fill ? `<path d="${d}L${w},${h}L0,${h}Z" fill="${color}" opacity=".1"/>` : ""}
+    <path d="${d}" fill="none" stroke="${color}" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" ${anim() ? `class="draw" style="--len:${w * 3}"` : ""}/>
+    <circle cx="${x(vals.length - 1).toFixed(1)}" cy="${y(vals[vals.length - 1]).toFixed(1)}" r="2.5" fill="${color}"/></svg>`;
+}
+const width = el => Math.max(200, el.clientWidth || 300);
+
+// vertikální sloupce kolem nuly (zisk po dnech) - hover na každém sloupci
+function divBars(el, items, { h = 190, fmt = v => susd(v, 0), every = 1 } = {}) {
+  const W = width(el), padL = 44, padB = 20, padT = 8, ih = h - padB - padT, iw = W - padL;
+  if (!items.length) { el.innerHTML = `<div class="empty">Zatím nic.</div>`; return; }
+  const m = Math.max(1e-9, ...items.map(d => Math.abs(d.v)));
+  const ticks = niceTicks(-m, m, 4).filter(t => Math.abs(t) <= m * 1.05);
+  const lo = Math.min(...ticks, -m), hi = Math.max(...ticks, m), y = v => padT + (hi - v) / (hi - lo) * ih;
+  const bw = iw / items.length, w = Math.min(24, Math.max(2, bw - 2));
+  let s = ticks.map(t => `<line x1="${padL}" x2="${W}" y1="${y(t)}" y2="${y(t)}" class="${t === 0 ? "base" : "grid"}"/><text x="${padL - 6}" y="${y(t) + 3}" text-anchor="end">${fmt(t)}</text>`).join("");
+  items.forEach((d, i) => {
+    const x = padL + i * bw + (bw - w) / 2, y0 = y(0), y1 = y(d.v), top = Math.min(y0, y1), hh = Math.max(1, Math.abs(y1 - y0)), r = Math.min(3, w / 2, hh);
+    const path = d.v >= 0 ? `M${x},${y0}V${top + r}Q${x},${top} ${x + r},${top}H${x + w - r}Q${x + w},${top} ${x + w},${top + r}V${y0}Z`
+                          : `M${x},${y0}V${top + hh - r}Q${x},${top + hh} ${x + r},${top + hh}H${x + w - r}Q${x + w},${top + hh} ${x + w},${top + hh - r}V${y0}Z`;
+    s += `<g ${dt(fmt(d.v), d.label)}><rect class="hit" x="${padL + i * bw}" y="${padT}" width="${bw}" height="${ih}"/>
+      <path class="mk ${anim() ? "grow" + (d.v < 0 ? " neg" : "") : ""}" style="animation-delay:${i * 18}ms" d="${path}" fill="${d.v >= 0 ? UP : DN}"/></g>`;
+    if (i % every === 0 && d.x) s += `<text x="${padL + i * bw + bw / 2}" y="${h - 5}" text-anchor="middle">${esc(d.x)}</text>`;
+  });
+  el.innerHTML = `<svg class="ch" width="${W}" height="${h}">${s}</svg>`;
+}
+
+// histogram (výsledky obchodů): sloupce od nuly, barva podle znaménka koše
+function histo(el, bins, { h = 190 } = {}) {
+  const W = width(el), padL = 28, padB = 20, padT = 14, ih = h - padB - padT, iw = W - padL;
+  const m = Math.max(1, ...bins.map(b => b.n)), ticks = niceTicks(0, m, 3), top = Math.max(m, ...ticks), y = v => padT + (top - v) / top * ih;
+  const bw = iw / bins.length, w = Math.min(24, bw - 3);
+  let s = ticks.map(t => `<line x1="${padL}" x2="${W}" y1="${y(t)}" y2="${y(t)}" class="${t === 0 ? "base" : "grid"}"/><text x="${padL - 6}" y="${y(t) + 3}" text-anchor="end">${t}</text>`).join("");
+  const zi = bins.findIndex(b => b.lo >= 0);
+  if (zi > 0) s += `<line x1="${padL + zi * bw}" x2="${padL + zi * bw}" y1="${padT - 6}" y2="${h - padB}" stroke="var(--axis)" stroke-dasharray="2 3"/>`;
+  bins.forEach((b, i) => {
+    const x = padL + i * bw + (bw - w) / 2, hh = b.n ? Math.max(2, y(0) - y(b.n)) : 0, r = Math.min(3, w / 2, hh);
+    const tp = y(0) - hh;
+    s += `<g ${dt(b.n + " obchodů", b.label)}><rect class="hit" x="${padL + i * bw}" y="${padT}" width="${bw}" height="${ih}"/>`;
+    if (hh) s += `<path class="mk ${anim() ? "grow" : ""}" style="animation-delay:${i * 30}ms" d="M${x},${y(0)}V${tp + r}Q${x},${tp} ${x + r},${tp}H${x + w - r}Q${x + w},${tp} ${x + w},${tp + r}V${y(0)}Z" fill="${b.hi <= 0 ? DN : UP}"/>`;
+    if (b.n) s += `<text x="${x + w / 2}" y="${tp - 4}" text-anchor="middle" class="lab">${b.n}</text>`;
+    s += `</g><text x="${padL + i * bw + bw / 2}" y="${h - 5}" text-anchor="middle">${b.x}</text>`;
+  });
+  el.innerHTML = `<svg class="ch" width="${W}" height="${h}">${s}</svg>`;
+}
+
+// bodový graf: x = propad, y = výnos; tečky s 24px zásahovou plochou, popisky přímo u teček
+function scatter(el, pts, { h = 260, xfmt = v => Math.round(v * 100) + " %", yfmt = v => sgn(v, 0), xlab = "největší propad →", ylab = "výnos ↑", ref } = {}) {
+  const W = width(el), padL = 46, padR = 14, padB = 30, padT = 12, iw = W - padL - padR, ih = h - padT - padB;
+  if (!pts.length) { el.innerHTML = `<div class="empty">Zatím nic k zobrazení.</div>`; return; }
+  const xs = pts.map(p => p.x), ys = pts.map(p => p.y);
+  const xt = niceTicks(0, Math.max(.02, ...xs) * 1.1, 4), yt = niceTicks(Math.min(0, ...ys), Math.max(.01, ...ys), 4);
+  const x0 = xt[0], x1 = Math.max(xt[xt.length - 1], ...xs.map(v => v * 1.04)), y0 = Math.min(yt[0], ...ys), y1 = Math.max(yt[yt.length - 1], ...ys);
+  const X = v => padL + (v - x0) / ((x1 - x0) || 1) * iw, Y = v => padT + (y1 - v) / ((y1 - y0) || 1) * ih;
+  let s = yt.map(t => `<line x1="${padL}" x2="${W - padR}" y1="${Y(t)}" y2="${Y(t)}" class="${Math.abs(t) < 1e-12 ? "base" : "grid"}"/><text x="${padL - 6}" y="${Y(t) + 3}" text-anchor="end">${yfmt(t)}</text>`).join("");
+  s += xt.map(t => `<text x="${X(t)}" y="${h - 14}" text-anchor="middle">${xfmt(t)}</text>`).join("");
+  s += `<line x1="${padL}" x2="${padL}" y1="${padT}" y2="${h - padB}" class="base"/>`;
+  s += `<text x="${W - padR}" y="${h - 1}" text-anchor="end">${xlab}</text><text x="${padL + 4}" y="${padT + 9}">${ylab}</text>`;
+  if (ref) s += `<line x1="${X(ref.x)}" x2="${X(ref.x)}" y1="${padT}" y2="${h - padB}" stroke="var(--axis)" stroke-dasharray="2 3"/><text x="${X(ref.x) + 4}" y="${h - padB - 6}" class="lab">${esc(ref.label)}</text>`;
+  const rmax = Math.max(1, ...pts.map(p => p.size || 1));
+  pts.slice().sort((a, z) => (z.size || 1) - (a.size || 1)).forEach((p, i) => {
+    const r = 4 + Math.sqrt((p.size || 1) / rmax) * 7, cx = X(p.x), cy = Y(p.y), left = cx > W - padR - 90;
+    s += `<g ${dt(yfmt(p.y) + " · propad " + xfmt(p.x), p.label, ...(p.extra || []))}><circle class="hit" cx="${cx}" cy="${cy}" r="${Math.max(12, r + 4)}"/>
+      <circle class="mk ${anim() ? "pop" : ""}" style="animation-delay:${i * 60}ms" cx="${cx}" cy="${cy}" r="${r}" fill="${p.color}" fill-opacity="${p.dim ? .35 : .9}" stroke="var(--s1)" stroke-width="2"/></g>
+      <text x="${left ? cx - r - 5 : cx + r + 5}" y="${cy + 3}" text-anchor="${left ? "end" : "start"}" class="${p.hl ? "labs" : "lab"}">${esc(p.label)}</text>`;
+  });
+  el.innerHTML = `<svg class="ch" width="${W}" height="${h}">${s}</svg>`;
+}
+
+// skupinové sloupce (rok po roku): skupina = rok, sloupec = série; legenda je vedle nadpisu
+function groupBars(el, groups, series, { h = 260, fmt = v => sgn(v, 0) } = {}) {
+  const W = width(el), padL = 44, padB = 22, padT = 10, iw = W - padL, ih = h - padB - padT;
+  const vals = groups.flatMap(g => series.map(s => g.v[s.name])).filter(v => v != null);
+  if (!vals.length) { el.innerHTML = `<div class="empty">Dlouhodobý test ještě nedoběhl.</div>`; return; }
+  const yt = niceTicks(Math.min(0, ...vals), Math.max(0, ...vals), 4), lo = Math.min(yt[0], ...vals), hi = Math.max(yt[yt.length - 1], ...vals);
+  const Y = v => padT + (hi - v) / ((hi - lo) || 1) * ih, gw = iw / groups.length, bw = Math.min(20, (gw - 12) / series.length - 2);
+  let s = yt.map(t => `<line x1="${padL}" x2="${W}" y1="${Y(t)}" y2="${Y(t)}" class="${t === 0 ? "base" : "grid"}"/><text x="${padL - 6}" y="${Y(t) + 3}" text-anchor="end">${fmt(t)}</text>`).join("");
+  groups.forEach((g, gi) => {
+    const x0 = padL + gi * gw + (gw - series.length * (bw + 2)) / 2;
+    series.forEach((se, si) => {
+      const v = g.v[se.name]; if (v == null) return;
+      const x = x0 + si * (bw + 2), y0 = Y(0), y1 = Y(v), top = Math.min(y0, y1), hh = Math.max(1, Math.abs(y1 - y0)), r = Math.min(3, bw / 2, hh);
+      const d = v >= 0 ? `M${x},${y0}V${top + r}Q${x},${top} ${x + r},${top}H${x + bw - r}Q${x + bw},${top} ${x + bw},${top + r}V${y0}Z`
+                       : `M${x},${y0}V${top + hh - r}Q${x},${top + hh} ${x + r},${top + hh}H${x + bw - r}Q${x + bw},${top + hh} ${x + bw},${top + hh - r}V${y0}Z`;
+      s += `<g ${dt(fmt(v), se.name + " · " + g.label)}><rect class="hit" x="${x - 1}" y="${padT}" width="${bw + 2}" height="${ih}"/><path class="mk ${anim() ? "grow" + (v < 0 ? " neg" : "") : ""}" style="animation-delay:${(gi * series.length + si) * 25}ms" d="${d}" fill="${se.color}"/></g>`;
+    });
+    s += `<text x="${padL + gi * gw + gw / 2}" y="${h - 5}" text-anchor="middle">${esc(g.label)}</text>`;
+  });
+  el.innerHTML = `<svg class="ch" width="${W}" height="${h}">${s}</svg>`;
+}
+
+// vodorovné sloupce kolem nuly (síla sektorů), hodnota na konci sloupce
+function hbars(el, items, { fmt = v => sgn(v, 0), row = 22 } = {}) {
+  const W = width(el), padL = 176, padR = 54, iw = W - padL - padR, h = items.length * row + 6;
+  const short = t => t.length > 24 ? t.slice(0, 23) + "…" : t;
+  const m = Math.max(.01, ...items.map(d => Math.abs(d.v))), X = v => padL + iw / 2 + v / m * iw / 2;
+  let s = `<line x1="${X(0)}" x2="${X(0)}" y1="0" y2="${h}" class="base"/>`;
+  items.forEach((d, i) => {
+    const y = i * row + 4, bh = Math.min(14, row - 6), x0 = X(0), x1 = X(d.v), x = Math.min(x0, x1), w = Math.max(1, Math.abs(x1 - x0)), r = Math.min(3, w / 2);
+    const p = d.v >= 0 ? `M${x},${y}H${x + w - r}Q${x + w},${y} ${x + w},${y + r}V${y + bh - r}Q${x + w},${y + bh} ${x + w - r},${y + bh}H${x}Z`
+                       : `M${x + w},${y}H${x + r}Q${x},${y} ${x},${y + r}V${y + bh - r}Q${x},${y + bh} ${x + r},${y + bh}H${x + w}Z`;
+    s += `<g ${dt(fmt(d.v), d.label, ...(d.extra || []))}><rect class="hit" x="0" y="${y - 3}" width="${W}" height="${row}"/>
+      <text x="${padL - 8}" y="${y + bh - 3}" text-anchor="end" class="lab">${esc(short(d.label))}</text>
+      <path class="mk ${anim() ? "growx" + (d.v < 0 ? " neg" : "") : ""}" style="animation-delay:${i * 35}ms" d="${p}" fill="${d.color || (d.v >= 0 ? UP : DN)}"/>
+      <text x="${d.v >= 0 ? x + w + 6 : x - 6}" y="${y + bh - 3}" text-anchor="${d.v >= 0 ? "start" : "end"}" class="labs">${fmt(d.v)}</text></g>`;
+  });
+  el.innerHTML = `<svg class="ch" width="${W}" height="${h}">${s}</svg>`;
+}
+
+// tall segmented bar (celek -> části), hodnota v bloku jen když se vejde
+function segbar(el, parts, fmt) {
+  const tot = parts.reduce((a, p) => a + p.v, 0) || 1;
+  el.innerHTML = `<div class="segbar">${parts.map(p => `<div style="flex-grow:${painted || reduce ? p.v : 0.0001};background:${p.color}${p.dark ? ";color:#0b0c0e" : ""}" data-f="${p.v}" ${dt(fmt(p.v) + " · " + Math.round(p.v / tot * 100) + " %", p.label)}>${p.v / tot > .12 ? Math.round(p.v / tot * 100) + " %" : ""}</div>`).join("")}</div>
+    <div class="seglegend">${parts.map(p => `<span style="--k:${p.color}"><i></i>${esc(p.label)} <span class="num dim">${fmt(p.v)}</span></span>`).join("")}</div>`;
+  if (!painted && !reduce) requestAnimationFrame(() => setTimeout(() => el.querySelectorAll(".segbar > div").forEach(d => d.style.flexGrow = d.dataset.f), 40));
+}
+
+// treemap (squarify) - pozice podle velikosti, barva podle zisku
+function treemap(el, items) {
+  const W = el.clientWidth || 300, H = el.clientHeight || 230;
+  if (!items.length) { el.innerHTML = `<div class="empty" style="padding-top:90px">Teď nikdo nic nedrží.</div>`; return; }
+  const tot = items.reduce((a, d) => a + d.v, 0), data = items.slice().sort((a, z) => z.v - a.v).map(d => ({ ...d, a: d.v / tot * W * H }));
+  const out = [];
+  let x = 0, y = 0, w = W, h = H, row = [];
+  const worst = (r, side) => { const s = r.reduce((a, d) => a + d.a, 0), mx = Math.max(...r.map(d => d.a)), mn = Math.min(...r.map(d => d.a));
+    return Math.max(side * side * mx / (s * s), (s * s) / (side * side * mn)); };
+  const lay = r => { const s = r.reduce((a, d) => a + d.a, 0);
+    if (w >= h) { const cw = s / h; let yy = y; for (const d of r) { const ch = d.a / cw; out.push({ ...d, x, y: yy, w: cw, h: ch }); yy += ch; } x += cw; w -= cw; }
+    else { const rh = s / w; let xx = x; for (const d of r) { const cw = d.a / rh; out.push({ ...d, x: xx, y, w: cw, h: rh }); xx += cw; } y += rh; h -= rh; } };
+  for (const d of data) { const side = Math.min(w, h);
+    if (!row.length || worst([...row, d], side) <= worst(row, side)) row.push(d); else { lay(row); row = [d]; } }
+  if (row.length) lay(row);
+  const m = Math.max(.02, ...items.map(d => Math.abs(d.p)));
+  el.innerHTML = out.map((d, i) => `<div style="left:${d.x + 1}px;top:${d.y + 1}px;width:${Math.max(0, d.w - 2)}px;height:${Math.max(0, d.h - 2)}px;background:${divColor(d.p, m)};animation-delay:${i * 40}ms"
+      ${dt(sgn(d.p) + " · " + usd(d.v, 0), d.label + " · " + d.bot, d.why || "")}>${d.w > 54 && d.h > 30 ? `<b>${esc(d.label.length > 12 ? d.label.slice(0, 11) + "…" : d.label)}</b><span>${sgn(d.p)}</span>${d.h > 54 ? `<small>${esc(d.bot)}</small>` : ""}` : ""}</div>`).join("");
+}
+
+// heatmapa den × hodina (sekvenční jedna barva, světlá = málo)
+function clockHeat(el, trades) {
+  const W = width(el), days = ["po", "út", "st", "čt", "pá", "so", "ne"], padL = 22, padT = 4, padB = 16;
+  const cw = (W - padL) / 24, chh = Math.max(10, Math.min(18, cw)), h = padT + 7 * chh + padB;
+  const g = Array.from({ length: 7 }, () => Array(24).fill(0));
+  for (const t of trades) { const d = new Date(t.closed); g[(d.getDay() + 6) % 7][d.getHours()]++; }
+  const m = Math.max(1, ...g.flat());
+  let s = days.map((d, i) => `<text x="0" y="${padT + i * chh + chh / 2 + 3}">${d}</text>`).join("");
+  g.forEach((row, di) => row.forEach((n, hr) => {
+    const a = n ? .18 + .82 * n / m : 0;
+    s += `<rect x="${padL + hr * cw + 1}" y="${padT + di * chh + 1}" width="${cw - 2}" height="${chh - 2}" rx="2" fill="${n ? `rgba(51,140,237,${a.toFixed(2)})` : "var(--s3)"}" ${dt(n + " obchodů", days[di] + " " + hr + ":00–" + (hr + 1) + ":00")}/>`;
+  }));
+  [0, 6, 12, 18, 23].forEach(hr => s += `<text x="${padL + hr * cw + cw / 2}" y="${h - 3}" text-anchor="middle">${hr}</text>`);
+  el.innerHTML = trades.length ? `<svg class="ch" width="${W}" height="${h}">${s}</svg>` : `<div class="empty">Zatím žádné obchody.</div>`;
+}
+
+// ---------------------------------------------------------------- data: křivka zisku stránky (součet botů po hodinách)
 function colonyCurve() {
   const pts = new Map();
-  for (const b of S.bots) {
-    const c = (b.curve || []).map(([t, v]) => [Math.floor(new Date(t).getTime() / 3600e3) * 3600, v - b.start]);
-    for (const [t] of c) pts.set(t, 0);
-  }
-  const times = [...pts.keys()].sort((a, z) => a - z);
-  const out = times.map(t => [t, 0]);
-  for (const b of S.bots) {
-    const c = (b.curve || []).map(([t, v]) => [Math.floor(new Date(t).getTime() / 3600e3) * 3600, v - b.start]);
-    let j = 0, last = 0;
-    for (let i = 0; i < times.length; i++) {
-      while (j < c.length && c[j][0] <= times[i]) { last = c[j][1]; j++; }
-      out[i][1] += j ? last : 0;
-    }
-  }
+  const curves = S.bots.map(b => (b.curve || []).map(([t, v]) => [Math.floor(new Date(t).getTime() / 3600e3) * 3600, v - b.start]));
+  for (const c of curves) for (const [t] of c) pts.set(t, 0);
+  const times = [...pts.keys()].sort((a, z) => a - z), out = times.map(t => [t, 0]);
+  for (const c of curves) { let j = 0, last = 0;
+    for (let i = 0; i < times.length; i++) { while (j < c.length && c[j][0] <= times[i]) { last = c[j][1]; j++; } out[i][1] += j ? last : 0; } }
   return out;
 }
 
+// ---------------------------------------------------------------- hlavička a páska
 function renderHeader() {
-  const stale = (Date.now() - new Date(S.generated)) / 1000 > 180 && !S.sample;
-  const mood = { risk_on: ["chuť riskovat", "good", "☀️"], neutral: ["neutrální trh", "", "⛅"], risk_off: ["strach na trhu", "bad", "🌧️"] }[S.mood] || [S.mood, "", "⛅"];
-  const fg = S.radar && S.radar.fear_greed;
-  const d = S.days_running || 0;
+  const D = RAW || {};
+  const stale = (Date.now() - new Date(D.generated)) / 1000 > 180 && !D.sample;
+  const mood = { risk_on: ["chuť riskovat", "good"], neutral: ["neutrální trh", ""], risk_off: ["strach na trhu", "bad"] }[D.mood] || [D.mood || "?", ""];
+  const fg = D.radar && D.radar.fear_greed;
   $("chips").innerHTML = [
-    `<span class="chip ${stale ? "bad" : "good"}"><i class="live-dot ${stale ? "stale" : ""}"></i>${stale ? "bez spojení" : "živě"} · ${ago(S.generated)}</span>`,
-    S.mode === "live" ? `<span class="chip bad">SKUTEČNÉ PENÍZE</span>` : `<span class="chip">papír</span>`,
-    `<span class="chip ${mood[1]}">${mood[2]} ${mood[0]}</span>`,
-    fg && fg.value ? `<span class="chip">Fear & Greed ${fg.value}</span>` : "",
-    `<span class="chip">den ${Math.floor(d) + 1}</span>`,
-    S.paused ? `<span class="chip warn">⏸ pozastaveno</span>` : ""].join("");
+    `<span class="chip ${stale ? "bad" : "good"}"><i class="dot-live ${stale ? "stale" : ""}"></i>${stale ? "bez spojení" : "živě"} · ${ago(D.generated)}</span>`,
+    D.mode === "live" ? `<span class="chip bad">SKUTEČNÉ PENÍZE</span>` : `<span class="chip">PAPÍR</span>`,
+    `<span class="chip ${mood[1]}">${mood[0]}</span>`,
+    fg && fg.value ? `<span class="chip opt">F&amp;G ${fg.value}</span>` : "",
+    `<span class="chip opt">den ${Math.floor(D.days_running || 0) + 1}</span>`,
+    D.paused ? `<span class="chip warn">pozastaveno</span>` : ""].join("");
   $("banner").hidden = !stale;
   if (stale) $("banner").textContent = "Kolonie se přes 3 minuty neozvala - zkontroluj server (journalctl -u colony -f).";
-  const hot = ((S.radar && S.radar.hot) || []).slice(0, 8).map(h => `<span>🔥 <b>${esc(h.symbol)}</b> ${h.score.toFixed(1)}</span>`).join("");
-  const pos = S.bots.flatMap(b => b.positions.map(p => `<span><b>${esc(p.symbol)}</b> <span class="${cls(p.pnl)}">${sgn(p.pnl_pct)}</span></span>`)).join("");
-  const news = ((S.radar && S.radar.world) || []).slice(0, 12).map(x => `<span><b>${esc(x.source)}:</b> ${esc(x.title)}</span>`).join("");
-  const line = (pos ? `<span><b>POZICE</b></span>${pos}` : "") + (hot ? `<span><b>V TRENDU</b></span>${hot}` : "") + news || "<span>Čekám na zprávy…</span>";
+  const all = D.bots || [];
+  const pos = all.flatMap(b => b.positions.map(p => `<span><b>${esc(p.symbol)}</b> <span class="${cls(p.pnl)}">${sgn(p.pnl_pct)}</span></span>`)).join("");
+  const mk = ((D.research && D.research.markets) || []).filter(m => ["SPY", "QQQ", "GLD", "TLT", "BTC/USD", "ETH/USD", "UUP", "USO"].includes(m.symbol))
+    .map(m => `<span><b>${esc(m.symbol)}</b> ${price(m.price)} <span class="${cls(m.r1w ?? 0)}">${sgn(m.r1w)}</span></span>`).join("");
+  const hot = ((D.radar && D.radar.hot) || []).slice(0, 6).map(h => `<span><b>${esc(h.symbol)}</b> ${h.score.toFixed(1)}</span>`).join("");
+  const news = ((D.radar && D.radar.world) || []).slice(0, 10).map(x => `<span><i>${esc(x.source)}</i>${esc(x.title)}</span>`).join("");
+  const line = (mk ? `<span><i>TRHY · TÝDEN</i></span>${mk}` : "") + (pos ? `<span><i>POZICE</i></span>${pos}` : "") + (hot ? `<span><i>V TRENDU</i></span>${hot}` : "") + news || "<span>Čekám na zprávy…</span>";
   $("ticker").innerHTML = line + `<span class="dup" aria-hidden="true">${line}</span>`;
 }
 
+// ---------------------------------------------------------------- hero: hodnota, srovnání s trhem, křivka zisku + propad
+function chartTheme(extra = {}) {
+  return { layout: { background: { type: "solid", color: "transparent" }, textColor: "#6c717a", fontFamily: "IBM Plex Mono, monospace", fontSize: 10 },
+    grid: { vertLines: { visible: false }, horzLines: { color: "#26282d" } },
+    rightPriceScale: { borderVisible: false }, timeScale: { borderVisible: false, timeVisible: true },
+    crosshair: { mode: 0, vertLine: { color: "#6c717a", width: 1, style: 0, labelBackgroundColor: "#33363c" }, horzLine: { color: "#474a51", style: 2, labelBackgroundColor: "#33363c" } },
+    autoSize: true, localization: { locale: "cs-CZ" }, ...extra };
+}
 function renderHero() {
-  const eq = S.bots.reduce((a, b) => a + b.equity, 0), st = S.bots.reduce((a, b) => a + b.start, 0);
-  countTo($("total"), eq, v => usd(v));
-  const r = eq / st - 1;
-  $("totalDelta").className = "delta " + cls(r);
-  $("totalDelta").innerHTML = `${r >= 0 ? "▲" : "▼"} ${susd(eq - st)} · ${sgn(r, 2)}`;
-  $("totalSub").textContent = `z ${usd(st, 0)} · ${S.bots.length} botů`;
-  const curve = colonyCurve();
-  const nowPnl = curve.length ? curve[curve.length - 1][1] : 0;
-  const dayAgo = curve.filter(p => p[0] <= curve[curve.length - 1]?.[0] - 86400).pop();
-  const today = dayAgo ? nowPnl - dayAgo[1] : 0;
-  const peak = Math.max(0, ...curve.map(p => p[1]));
-  const trades = S.trades || [], wins = trades.filter(t => t.pnl > 0).length;
-  const hs = [["Za 24 hodin", `<span class="${cls(today)}">${susd(today)}</span>`],
-    ["Vrchol zisku", usd(peak)],
-    ["Obchodů celkem", `${trades.length} <span class="muted" style="font-size:12px">· ${trades.length ? Math.round(wins / trades.length * 100) : 0} % výher</span>`],
-    ["V pozicích", `${S.bots.reduce((a, b) => a + b.positions.length, 0)} <span class="muted" style="font-size:12px">· ${usd(S.bots.reduce((a, b) => a + (b.invested || 0), 0), 0)}</span>`]];
-  $("heroStats").innerHTML = hs.map(([k, v]) => `<div class="hs"><div class="k">${k}</div><div class="v">${v}</div></div>`).join("");
-  // srovnání s trhem
-  const b = S.bench || {}, rows = [["Kolonie", r, "#7c8cff"]];
+  const eq = S.bots.reduce((a, b) => a + b.equity, 0), st = S.bots.reduce((a, b) => a + b.start, 0), r = eq / st - 1;
+  countTo($("total"), eq, bigUsd);
+  $("totalDelta").innerHTML = `<span class="pill ${cls(r)}">${r >= 0 ? "▲" : "▼"} ${susd(eq - st)}</span><span class="${cls(r)}">${sgn(r, 2)}</span><span class="dim">z ${usd(st, 0)} · ${S.bots.length} ${S.bots.length === 1 ? "bot" : S.bots.length < 5 ? "boti" : "botů"}</span>`;
+  const curve = colonyCurve(), nowPnl = curve.length ? curve[curve.length - 1][1] : 0;
+  const dayAgo = curve.filter(p => p[0] <= (curve[curve.length - 1]?.[0] ?? 0) - 86400).pop(), today = dayAgo ? nowPnl - dayAgo[1] : 0;
+  const trades = S.trades || [], wins = trades.filter(t => t.pnl > 0), gp = wins.reduce((a, t) => a + t.pnl, 0), gl = -trades.filter(t => t.pnl <= 0).reduce((a, t) => a + t.pnl, 0);
+  let peak = -Infinity, dd = 0; for (const [, v] of curve) { peak = Math.max(peak, st + v); dd = Math.max(dd, 1 - (st + v) / peak); }
+  const kv = [["Za 24 hodin", `<span class="${cls(today)}">${susd(today)}</span>`],
+    ["Největší propad", `<span class="${dd > 0.001 ? "dn" : ""}">${dd > 0.0005 ? "−" + (dd * 100).toFixed(1) + " %" : "0 %"}</span>`],
+    ["Obchodů · výher", `${trades.length} <span class="dim">· ${trades.length ? Math.round(wins.length / trades.length * 100) : 0} %</span>`],
+    ["Profit factor", gl > 0 ? (gp / gl).toFixed(2) : gp > 0 ? "∞" : "–"],
+    ["V pozicích", `${S.bots.reduce((a, b) => a + b.positions.length, 0)} <span class="dim">· ${usd(S.bots.reduce((a, b) => a + (b.invested || 0), 0), 0)}</span>`],
+    ["Poplatky + nájem", usd(S.bots.reduce((a, b) => a + (b.fees || 0) + (b.rent || 0), 0))]];
+  $("heroStats").innerHTML = kv.map(([k, v]) => `<div><div class="k">${k}</div><div class="v">${v}</div></div>`).join("");
+  const b = RAW.bench || {}, rows = [[S.bots.length > 1 ? "Boti" : (S.bots[0] || {}).name || "Boti", r, "var(--ink)"]];
   if (b.start && b.now) {
-    if (b.start.SPY && b.now.SPY) rows.push(["S&P 500", b.now.SPY / b.start.SPY - 1, "#94a3b8"]);
-    if (b.start["BTC/USD"] && b.now["BTC/USD"]) rows.push(["Bitcoin", b.now["BTC/USD"] / b.start["BTC/USD"] - 1, "#fb923c"]);
+    if (b.start.SPY && b.now.SPY) rows.push(["S&P 500", b.now.SPY / b.start.SPY - 1, BENCH["S&P 500"]]);
+    if (b.start["BTC/USD"] && b.now["BTC/USD"]) rows.push(["Bitcoin", b.now["BTC/USD"] / b.start["BTC/USD"] - 1, BENCH.Bitcoin]);
   }
   const m = Math.max(0.02, ...rows.map(x => Math.abs(x[1])));
-  $("vs").innerHTML = `<div class="lbl" style="margin-bottom:2px">${rows.length > 1 ? "Kolonie vs. trh od startu" : "Srovnání s trhem se načte do hodiny"}</div>` +
+  $("vs").innerHTML = `<div class="lbl">${rows.length > 1 ? "vs. jen držet od startu kolonie" : "srovnání s trhem se načte do hodiny"}</div>` +
     rows.map(([n, v, c]) => { const w = Math.abs(v) / m * 50;
-      return `<div class="vs-row"><span>${n}</span><div class="vs-track"><i style="left:${v >= 0 ? 50 : 50 - w}%;width:${w}%;background:${c};box-shadow:0 0 12px ${c}"></i></div><span class="num ${cls(v)}" style="text-align:right">${sgn(v)}</span></div>`; }).join("");
-  // graf
-  const ranges = [["1d", "24 h", 1], ["7d", "7 dní", 7], ["all", "vše", 1e9]];
+      return `<div class="vsr" ${dt(sgn(v, 2), n + " od startu kolonie")}><span>${esc(n)}</span><div class="t"><i style="left:${v >= 0 ? 50 : 50 - w}%;width:${w}%;background:${c}"></i></div><span class="num ${cls(v)}">${sgn(v)}</span></div>`; }).join("");
+  const ranges = [["1d", "24H", 1], ["7d", "7D", 7], ["all", "VŠE", 1e9]];
   $("heroRange").innerHTML = ranges.map(([k, l]) => `<button type="button" aria-pressed="${k === heroRange}" data-k="${k}">${l}</button>`).join("");
   $("heroRange").querySelectorAll("button").forEach(x => x.onclick = () => { heroRange = x.dataset.k; try { localStorage.setItem("hr", heroRange); } catch (e) {} renderHero(); });
+  $("heroHint").textContent = "Zisk v čase";
   if (!window.LightweightCharts) return;
-  const days = ranges.find(x => x[0] === heroRange)[2];
-  const last = curve.length ? curve[curve.length - 1][0] : 0;
-  const data = curve.filter(p => p[0] >= last - days * 86400).map(([t, v]) => ({ time: t + TZ, value: +v.toFixed(2) }));
+  const days = ranges.find(x => x[0] === heroRange)[2], last = curve.length ? curve[curve.length - 1][0] : 0;
+  const cut = curve.filter(p => p[0] >= last - days * 86400);
+  const data = cut.map(([t, v]) => ({ time: t + TZ, value: +v.toFixed(2) }));
   if (heroChart) { heroChart.remove(); heroChart = null; }
-  heroChart = LightweightCharts.createChart($("heroChart"), { ...theme(), handleScroll: false, handleScale: false,
-    rightPriceScale: { borderVisible: false }, timeScale: { borderVisible: false, timeVisible: true } });
-  const s = heroChart.addBaselineSeries({ baseValue: { type: "price", price: 0 }, lineWidth: 2,
-    topLineColor: "#22e39b", topFillColor1: "rgba(34,227,155,.38)", topFillColor2: "rgba(34,227,155,.02)",
-    bottomLineColor: "#ff5470", bottomFillColor1: "rgba(255,84,112,.02)", bottomFillColor2: "rgba(255,84,112,.35)",
+  if (ddChart) { ddChart.remove(); ddChart = null; }
+  heroChart = LightweightCharts.createChart($("heroChart"), chartTheme({ handleScroll: false, handleScale: false }));
+  const s = heroChart.addBaselineSeries({ baseValue: { type: "price", price: 0 }, lineWidth: 2, priceLineVisible: false,
+    topLineColor: UP, topFillColor1: "rgba(10,172,35,.22)", topFillColor2: "rgba(10,172,35,.02)",
+    bottomLineColor: DN, bottomFillColor1: "rgba(220,60,61,.02)", bottomFillColor2: "rgba(220,60,61,.22)",
     priceFormat: { type: "custom", formatter: v => susd(v, 0) } });
   s.setData(data);
   heroChart.timeScale().fitContent();
+  // propad od vrcholu (underwater) - sdílí časovou osu
+  let pk = -Infinity;
+  const dd2 = cut.map(([t, v]) => { pk = Math.max(pk, st + v); return { time: t + TZ, value: +(((st + v) / pk - 1) * 100).toFixed(3) }; });
+  ddChart = LightweightCharts.createChart($("ddChart"), chartTheme({ handleScroll: false, handleScale: false, timeScale: { visible: false, borderVisible: false },
+    grid: { vertLines: { visible: false }, horzLines: { visible: false } } }));
+  const ds = ddChart.addAreaSeries({ lineColor: DN, lineWidth: 1, topColor: "rgba(220,60,61,.05)", bottomColor: "rgba(220,60,61,.35)", priceLineVisible: false,
+    priceFormat: { type: "custom", formatter: v => v.toFixed(1) + " %" } });
+  ds.setData(dd2); ddChart.timeScale().fitContent();
+  const tip = $("heroTip");
+  heroChart.subscribeCrosshairMove(p => {
+    if (!p.time || !p.point || p.point.x < 0) { tip.style.display = "none"; return; }
+    const v = p.seriesData.get(s), d = dd2.find(x => x.time === p.time);
+    if (!v) { tip.style.display = "none"; return; }
+    tip.innerHTML = `<div class="h">${new Date((p.time - TZ) * 1000).toLocaleString("cs-CZ", { day: "numeric", month: "numeric", hour: "2-digit", minute: "2-digit" })}</div>
+      <div class="r" style="--k:${v.value >= 0 ? UP : DN}"><i></i><span>zisk</span><b class="num">${susd(v.value)}</b></div>
+      ${d ? `<div class="r" style="--k:${DN}"><i></i><span>propad</span><b class="num">${d.value.toFixed(2)} %</b></div>` : ""}`;
+    tip.style.display = "block";
+    const box = $("heroChart").clientWidth; tip.style.left = Math.min(box - tip.offsetWidth - 4, p.point.x + 14) + "px"; tip.style.top = "8px";
+  });
 }
 
-function renderKpis() {
-  const B = S.bots, sorted = B.slice().sort((a, z) => z.return - a.return), best = sorted[0], worst = sorted[sorted.length - 1];
-  const fees = B.reduce((a, b) => a + b.fees + b.rent, 0), turn = B.reduce((a, b) => a + (b.turnover || 0), 0);
-  const realized = B.reduce((a, b) => a + (b.realized || 0), 0);
-  const k = [
-    ["🥇", "Nejlepší bot", `${ICON[best.name] || ""} ${esc(best.name)}`, `<span class="pos">${sgn(best.return)}</span> · ${best.trades} obch.`, "rgba(255,215,106,.25)"],
-    ["🧊", "Nejslabší bot", `${ICON[worst.name] || ""} ${esc(worst.name)}`, `<span class="${cls(worst.return)}">${sgn(worst.return)}</span> · ${worst.trades} obch.`, "rgba(255,84,112,.22)"],
-    ["💵", "Uzavřený zisk", `<span class="${cls(realized)}">${susd(realized)}</span>`, "z prodaných obchodů", "rgba(34,227,155,.22)"],
-    ["🔁", "Obrat", usd(turn, 0), "kolik peněz boti protočili", "rgba(34,211,238,.22)"],
-    ["🧾", "Poplatky a nájem", usd(fees), "zaplaceno zatím", "rgba(124,140,255,.25)"]];
-  $("kpis").innerHTML = k.map(([i, a, v, s, g], j) => `<div class="card kpi reveal in" style="--glow:${g}"><span class="k">${i} ${a}</span><span class="v ${j < 2 ? "name" : ""}">${v}</span><span class="s">${s}</span></div>`).join("");
-}
-
-function spark(curve, c, start) {
-  if (!curve || curve.length < 2) return `<svg class="spark" viewBox="0 0 200 54"><line x1="0" x2="200" y1="27" y2="27" stroke="rgba(148,163,184,.25)" stroke-dasharray="3 4"/></svg>`;
-  const v = curve.map(p => p[1]), lo = Math.min(...v, start * .99), hi = Math.max(...v, start * 1.01);   // ±1 % minimum, ať drobný nájem nevypadá jako pád
-  const x = i => 200 * i / (v.length - 1), y = val => 50 - 46 * (val - lo) / ((hi - lo) || 1);
-  const d = v.map((val, i) => (i ? "L" : "M") + x(i).toFixed(1) + " " + y(val).toFixed(1)).join("");
-  const id = "g" + Math.random().toString(36).slice(2, 8);
-  return `<svg class="spark" viewBox="0 0 200 54" preserveAspectRatio="none" aria-hidden="true">
-    <defs><linearGradient id="${id}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${c}" stop-opacity=".45"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></linearGradient></defs>
-    <line x1="0" x2="200" y1="${y(start)}" y2="${y(start)}" stroke="rgba(148,163,184,.3)" stroke-dasharray="3 4" vector-effect="non-scaling-stroke"/>
-    <path d="${d}L200 54L0 54Z" fill="url(#${id})"/>
-    <path class="${painted ? "" : "ln"}" pathLength="1" d="${d}" fill="none" stroke="${c}" stroke-width="2" vector-effect="non-scaling-stroke" style="filter:drop-shadow(0 0 4px ${c})"/>
-    <circle cx="${x(v.length - 1)}" cy="${y(v[v.length - 1])}" r="3" fill="${c}"/></svg>`;
-}
-
+// ---------------------------------------------------------------- tabulka botů (hustá, klik = detail)
 function botStatus(b) {
-  if (b.status === "INJURED") return ["hurt", "zraněný, do zítřka stojí"];
-  if (b.waiting) return ["rest", "čeká na klíč ke Groku"];
-  if (b.benched) return ["rest", "odpočívá (laboratoř)"];
-  if (S.paused) return ["rest", "pozastaveno"];
-  if (b.positions.length) return ["work", `drží ${b.positions.length} ${b.positions.length === 1 ? "pozici" : b.positions.length < 5 ? "pozice" : "pozic"}`];
+  if (b.status === "INJURED") return ["hurt", "zraněný"];
+  if (b.waiting) return ["rest", "čeká na klíč"];
+  if (b.benched) return ["rest", "odpočívá"];
+  if (RAW.paused) return ["rest", "pozastaveno"];
+  if (b.positions.length) return ["work", `drží ${b.positions.length}`];
   return ["idle", "čeká na signál"];
 }
-
-function botCard(b, rank) {
-  const R = S.rules, lo = R.death, hi = R.start + (R.start - R.death) * 2, c = col(b.name);
+function renderBots() {
+  const L = S.bots.slice().sort((a, z) => z.return - a.return), R = RAW.rules || {}, lo = R.death || 800, hi = (R.start || 1000) + ((R.start || 1000) - lo) * 2;
+  const m = Math.max(.01, ...L.map(b => Math.abs(b.return)));
+  const eq = L.reduce((a, b) => a + b.equity, 0), st = L.reduce((a, b) => a + b.start, 0);
+  $("gsum").innerHTML = `${L.length} · ${usd(eq, 0)} · <span class="${cls(eq - st)}">${sgn(eq / st - 1, 2)}</span> · klikni na řádek pro detail`;
   const pct = v => Math.max(0, Math.min(100, (v - lo) / (hi - lo) * 100));
-  const pf = b.profit_factor == null ? "∞" : b.profit_factor.toFixed(2);
-  const [sc, st] = botStatus(b);
-  const prev = prevEq[b.name], fl = prev == null || Math.abs(prev - b.equity) < 0.005 ? "" : b.equity > prev ? "flash-up" : "flash-down";
-  return `<article class="card bot reveal${painted ? " in" : ""}" style="--c:${c}" data-bot="${esc(b.name)}" tabindex="0" role="button" aria-label="Detail bota ${esc(b.name)}">
-    <div class="bot-h"><div class="avatar" aria-hidden="true">${ICON[b.name] || "🤖"}</div>
-      <div><div class="bot-name">${esc(b.name)}</div><div class="bot-sub">${ASSET[b.asset_class] || ""}</div></div>
-      <span class="rank ${rank === 1 ? "g1" : ""}">#${rank}</span></div>
-    <div class="bot-eq"><span class="v ${fl}">${usd(b.equity)}</span><span class="badge ${cls(b.return)}">${sgn(b.return, 2)}</span></div>
-    ${spark(b.curve, c, b.start)}
-    <div class="life" title="Od smrti ($${R.death}) po $${hi}; čárka = start"><i style="width:${pct(b.equity)}%"></i><b style="left:${pct(R.start)}%"></b></div>
-    <div class="mini">
-      <div><span class="k">Obchody</span><span class="v">${b.trades}</span></div>
-      <div><span class="k">Výhry</span><span class="v">${b.trades ? Math.round(b.win_rate * 100) + " %" : "–"}</span></div>
-      <div><span class="k">PF</span><span class="v">${b.trades ? pf : "–"}</span></div>
-      <div><span class="k">Obrat 14 d</span><span class="v">${usd(b.turnover_14d || 0, 0)}</span></div>
-    </div>
-    <div class="bot-foot"><span class="status ${sc}"><i></i>${st}</span><span>propad ${(b.max_drawdown * 100).toFixed(1)} %</span></div>
-  </article>`;
-}
-
-function renderGroups() {
-  const all = S.bots.slice().sort((a, z) => z.return - a.return), rank = new Map(all.map((b, i) => [b.name, i + 1]));
-  for (const [g, el, sum] of [["active", "botsActive", "gsumActive"], ["calm", "botsCalm", "gsumCalm"]]) {
-    const L = all.filter(b => (b.group || "calm") === g);
-    const eq = L.reduce((a, b) => a + b.equity, 0), st = L.reduce((a, b) => a + b.start, 0);
-    $(sum).innerHTML = L.length ? `${L.length} botů · ${usd(eq, 0)} · <span class="${cls(eq - st)}">${sgn(eq / st - 1, 2)}</span>` : "";
-    $(el).innerHTML = L.length ? L.map(b => botCard(b, rank.get(b.name))).join("") : `<div class="empty">Tady teď nikdo není.</div>`;
-  }
+  $("bots").innerHTML = L.length ? `<table><thead><tr><th class="l">#</th><th class="l">Bot</th><th>Peníze</th><th>Výnos</th><th class="l">Průběh</th><th>Obch.</th><th>Výhry</th><th>PF</th><th>Propad</th><th>14 d</th><th class="l">Život</th><th class="l">Stav</th></tr></thead><tbody>` +
+    L.map((b, i) => { const c = col(b.name), w = Math.abs(b.return) / m * 50, [sc, stt] = botStatus(b), pf = b.profit_factor == null ? "∞" : b.profit_factor.toFixed(2);
+      const prev = prevEq[b.name], fl = prev == null || Math.abs(prev - b.equity) < 0.005 ? "" : b.equity > prev ? "flash-up" : "flash-dn";
+      const vals = (b.curve || []).map(p => p[1]), left = Math.max(0, Math.round(b.days_left || 0));
+      return `<tr class="click ${b.name === dBot ? "sel" : ""}" data-bot="${esc(b.name)}" tabindex="0" style="--k:${c}">
+        <td class="l dim">${i + 1}</td>
+        <td class="l"><div class="who"><span class="mono2">${esc(mono(b.name))}</span><div><b>${esc(b.name)}</b><small>${esc(ASSET[b.asset_class] || "")}</small></div></div></td>
+        <td class="${fl}">${usd(b.equity)}</td>
+        <td><span class="dbar"><i style="left:${b.return >= 0 ? 50 : 50 - w}%;width:${Math.max(1, w)}%;background:${b.return >= 0 ? UP : DN}"></i></span> <span class="${cls(b.return)}" style="display:inline-block;min-width:60px">${sgn(b.return, 2)}</span></td>
+        <td class="l">${spark(vals.length > 160 ? vals.filter((_, k) => k % Math.ceil(vals.length / 160) === 0).concat(vals[vals.length - 1]) : vals, 130, 26, c, b.start)}</td>
+        <td>${b.trades}</td><td>${b.trades ? Math.round(b.win_rate * 100) + " %" : "–"}</td><td>${b.trades ? pf : "–"}</td>
+        <td class="${b.max_drawdown > .05 ? "dn" : ""}">${b.max_drawdown > 0.0005 ? "−" + (b.max_drawdown * 100).toFixed(1) + " %" : "0 %"}</td>
+        <td class="dim">${b.trades_14d || 0}</td>
+        <td class="l" ${dt(usd(b.equity) + " · zbývá " + left + " dní na zisk", "smrt pod " + usd(lo, 0) + ", čárka = start " + usd(R.start || 1000, 0))}><span class="life"><i style="width:${pct(b.equity)}%;background:${b.equity >= b.start ? UP : b.equity < lo + (b.start - lo) * .4 ? DN : "var(--ink2)"}"></i><b style="left:${pct(b.start)}%"></b></span> <span class="dim" style="font-size:11px">${left} d</span></td>
+        <td class="l"><span class="st ${sc}"><i></i>${stt}</span>${b.simulated ? ' <span class="tag sim">SIM</span>' : ""}</td></tr>`; }).join("") + `</tbody></table>` : `<div class="empty">Na téhle stránce zatím žádní boti nejsou.</div>`;
   for (const b of S.bots) prevEq[b.name] = b.equity;
-  document.querySelectorAll(".bot").forEach(el => {
+  $("bots").querySelectorAll("tr.click").forEach(el => {
     const go = () => { selectBot(el.dataset.bot); $("detail").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" }); };
     el.onclick = go; el.onkeydown = e => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), go());
-    if (!reduce && matchMedia("(pointer:fine)").matches) {
-      el.onmousemove = e => { const r = el.getBoundingClientRect(), px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
-        el.style.setProperty("--mx", px * 100 + "%"); el.style.setProperty("--my", py * 100 + "%");
-        el.style.transform = `perspective(900px) rotateX(${(.5 - py) * 5}deg) rotateY(${(px - .5) * 6}deg) translateY(-2px)`; };
-      el.onmouseleave = () => { el.style.transform = ""; };
-    }
   });
-  observe();
 }
 
-function renderRace() {
-  const L = S.bots.slice().sort((a, z) => z.return - a.return), m = Math.max(0.01, ...L.map(b => Math.abs(b.return)));
-  $("race").innerHTML = L.map((b, i) => { const w = Math.abs(b.return) / m * 50, c = col(b.name);
-    return `<div class="race-row" style="--c:${c}"><span class="pl">${i < 3 ? ["🥇", "🥈", "🥉"][i] : i + 1}</span><span>${esc(b.name)}</span>
-      <div class="race-bar"><i style="left:${b.return >= 0 ? 50 : 50 - w}%;width:${Math.max(.6, w)}%;background:linear-gradient(90deg,${c}aa,${c})"></i></div>
-      <span class="num ${cls(b.return)}" style="text-align:right">${sgn(b.return, 2)}</span></div>`; }).join("");
+function renderScatter() {
+  const pts = S.bots.map(b => ({ x: b.max_drawdown || 0, y: b.return, size: Math.max(1, b.trades), label: b.name, color: col(b.name),
+    extra: [`${b.trades} obchodů · ${usd(b.equity)}`] }));
+  scatter($("scatter"), pts, { h: 300 });
 }
 
+// ---------------------------------------------------------------- výkon (Lightweight, % od narození) s tooltipem všech sérií
 function renderPerf() {
-  $("legend").innerHTML = S.bots.map(b => `<button type="button" data-n="${esc(b.name)}" aria-pressed="${!hidden.has(b.name)}" style="--c:${col(b.name)}"><i></i>${esc(b.name)}</button>`).join("");
+  $("legend").innerHTML = S.bots.map(b => `<button type="button" data-n="${esc(b.name)}" aria-pressed="${!hidden.has(b.name)}" style="--k:${col(b.name)}"><i></i>${esc(b.name)}</button>`).join("");
   $("legend").querySelectorAll("button").forEach(x => x.onclick = () => { const n = x.dataset.n; hidden.has(n) ? hidden.delete(n) : hidden.add(n);
     try { localStorage.setItem("hid", JSON.stringify([...hidden])); } catch (e) {} renderPerf(); });
   if (!window.LightweightCharts) return;
   if (perfChart) { perfChart.remove(); perfChart = null; }
-  perfChart = LightweightCharts.createChart($("perfChart"), { ...theme(), rightPriceScale: { borderVisible: false }, timeScale: { borderVisible: false, timeVisible: true } });
+  perfChart = LightweightCharts.createChart($("perfChart"), chartTheme());
+  const ser = [];
   let first = true;
   for (const b of S.bots) {
     if (hidden.has(b.name) || !b.curve || b.curve.length < 2) continue;
-    const s = perfChart.addLineSeries({ color: col(b.name), lineWidth: 2, priceLineVisible: false, lastValueVisible: Math.abs(b.return) >= .005, title: Math.abs(b.return) >= .005 ? b.name : "",
-      priceFormat: { type: "custom", formatter: v => (v >= 0 ? "+" : "") + v.toFixed(1) + " %" } });
+    const s = perfChart.addLineSeries({ color: col(b.name), lineWidth: 2, priceLineVisible: false, lastValueVisible: true, crosshairMarkerRadius: 4,
+      crosshairMarkerBorderColor: "#131416", priceFormat: { type: "custom", formatter: v => (v >= 0 ? "+" : "") + v.toFixed(2) + " %" } });
     const seen = new Set(), pts = [];
     for (const [t, v] of b.curve) { const tt = toT(t); if (!seen.has(tt)) { seen.add(tt); pts.push({ time: tt, value: +((v / b.start - 1) * 100).toFixed(3) }); } }
-    pts.sort((a, z) => a.time - z.time); s.setData(pts);
-    if (first) { s.createPriceLine({ price: 0, color: "rgba(148,163,184,.45)", lineStyle: 2, lineWidth: 1, axisLabelVisible: false }); first = false; }
+    pts.sort((a, z) => a.time - z.time); s.setData(pts); ser.push([b.name, s]);
+    if (first) { s.createPriceLine({ price: 0, color: "#474a51", lineStyle: 0, lineWidth: 1, axisLabelVisible: false }); first = false; }
   }
   perfChart.timeScale().fitContent();
+  const tip = $("perfTip");
+  perfChart.subscribeCrosshairMove(p => {
+    if (!p.time || !p.point || p.point.x < 0) { tip.style.display = "none"; return; }
+    const rows = ser.map(([n, s]) => [n, p.seriesData.get(s)]).filter(([, v]) => v).sort((a, z) => z[1].value - a[1].value);
+    if (!rows.length) { tip.style.display = "none"; return; }
+    tip.innerHTML = `<div class="h">${new Date((p.time - TZ) * 1000).toLocaleString("cs-CZ", { day: "numeric", month: "numeric", hour: "2-digit", minute: "2-digit" })}</div>` +
+      rows.map(([n, v]) => `<div class="r" style="--k:${col(n)}"><i></i><span>${esc(n)}</span><b class="num ${cls(v.value)}">${(v.value >= 0 ? "+" : "") + v.value.toFixed(2)} %</b></div>`).join("");
+    tip.style.display = "block";
+    const box = $("perfChart").clientWidth, tw = tip.offsetWidth;
+    tip.style.left = (p.point.x + tw + 24 > box ? p.point.x - tw - 14 : p.point.x + 14) + "px"; tip.style.top = Math.max(4, p.point.y - 20) + "px";
+  });
 }
 
-function renderDonut() {
-  const parts = {};
-  let cash = 0;
+// ---------------------------------------------------------------- kde jsou peníze: segmentovaný pruh + treemap pozic
+function renderAlloc() {
+  const parts = {}; let cash = 0;
   for (const b of S.bots) { cash += Math.max(0, b.cash); parts[b.asset_class] = (parts[b.asset_class] || 0) + (b.invested || 0); }
-  const rows = Object.entries(parts).filter(([, v]) => v > 0.5).sort((a, z) => z[1] - a[1]);
-  rows.push(["cash", cash]);
-  const tot = rows.reduce((a, [, v]) => a + v, 0) || 1, R = 46, C = 2 * Math.PI * R;
-  let off = 0;
-  const segs = rows.map(([k, v]) => { const len = v / tot * C, s = `<circle class="seg" cx="60" cy="60" r="${R}" fill="none" stroke="${ASSET_COL[k] || "#64748b"}" stroke-width="14"
-      stroke-dasharray="${reduce || painted ? len : 0} ${C}" data-len="${len}" stroke-dashoffset="${-off}" transform="rotate(-90 60 60)" style="filter:drop-shadow(0 0 5px ${ASSET_COL[k] || "#64748b"}66)"/>`; off += len; return s; }).join("");
-  const inv = tot - cash;
-  $("donut").innerHTML = `<circle cx="60" cy="60" r="${R}" fill="none" stroke="rgba(148,163,184,.08)" stroke-width="14"/>${segs}
-    <text x="60" y="56" text-anchor="middle" style="font:600 15px var(--mono);fill:var(--ink)">${Math.round(inv / tot * 100)} %</text>
-    <text x="60" y="72" text-anchor="middle" style="font:500 8.5px var(--body);fill:var(--muted)">investováno</text>`;
-  requestAnimationFrame(() => setTimeout(() => $("donut").querySelectorAll(".seg").forEach(c => c.setAttribute("stroke-dasharray", `${c.dataset.len} ${C}`)), 60));
-  $("donutHint").textContent = usd(tot, 0) + " celkem";
-  $("donutLegend").innerHTML = rows.map(([k, v]) => `<div><i style="background:${ASSET_COL[k] || "#64748b"}"></i><span>${k === "cash" ? "hotovost" : ASSET[k] || k}</span><span class="num muted">${usd(v, 0)}</span></div>`).join("");
+  const P = ASSET_ORDER.filter(k => parts[k] > .5).map((k, i) => ({ label: ASSET[k] || k, v: parts[k], color: SLOT[i % SLOT.length], dark: SLOT[i % SLOT.length] === "#d28e05" }));
+  P.push({ label: "hotovost", v: cash, color: "#474a51" });
+  const tot = P.reduce((a, p) => a + p.v, 0);
+  $("donutHint").textContent = `${usd(tot, 0)} · investováno ${tot ? Math.round((tot - cash) / tot * 100) : 0} %`;
+  segbar($("alloc"), P, v => usd(v, 0));
+  const items = S.bots.flatMap(b => b.positions.map(p => ({ label: p.question ? p.question.slice(0, 30) : p.symbol, bot: b.name, v: Math.max(1, p.qty * (p.last || p.entry)), p: p.pnl_pct || 0, why: p.reason })));
+  treemap($("treemap"), items);
 }
 
-function renderHisto() {
-  const T = S.trades || [];
-  $("histoHint").textContent = T.length ? `${T.length} obchodů · průměr ${sgn(T.reduce((a, t) => a + t.ret, 0) / T.length)}` : "";
-  if (!T.length) { $("histo").innerHTML = `<text x="300" y="90" text-anchor="middle" style="fill:var(--muted);font:13px var(--body)">Zatím žádné uzavřené obchody</text>`; return; }
-  const edges = [-Infinity, -0.15, -0.1, -0.06, -0.03, -0.01, 0, 0.01, 0.03, 0.06, 0.1, 0.15, Infinity];
-  const lab = ["<−15", "−15", "−10", "−6", "−3", "−1", "+0", "+1", "+3", "+6", "+10", ">15"];
-  const n = edges.length - 1, cnt = Array(n).fill(0);
-  for (const t of T) for (let i = 0; i < n; i++) if (t.ret >= edges[i] && t.ret < edges[i + 1]) { cnt[i]++; break; }
-  const m = Math.max(...cnt), w = 600 / n;
-  $("histo").innerHTML = cnt.map((c, i) => { const h = c / m * 118, neg = edges[i + 1] <= 0, colr = neg ? "#ff5470" : "#22e39b";
-    return `<g><rect x="${i * w + 5}" y="${150 - h}" width="${w - 10}" height="${h}" rx="5" fill="${colr}" opacity=".85" style="filter:drop-shadow(0 0 6px ${colr}88)">
-      ${reduce || painted ? "" : `<animate attributeName="height" from="0" to="${h}" dur=".9s" fill="freeze"/><animate attributeName="y" from="150" to="${150 - h}" dur=".9s" fill="freeze"/>`}</rect>
-      ${c ? `<text x="${i * w + w / 2}" y="${144 - h}" text-anchor="middle" style="font:500 11px var(--mono);fill:var(--ink)">${c}</text>` : ""}
-      <text x="${i * w + w / 2}" y="166" text-anchor="middle" style="font:10px var(--mono);fill:var(--muted)">${lab[i]}</text></g>`; }).join("");
-}
-
-function renderHeat() {
+// ---------------------------------------------------------------- den po dni, výsledky obchodů, hodiny
+function renderDaily() {
   const curve = colonyCurve(), byDay = new Map();
   for (const [t, v] of curve) byDay.set(new Date(t * 1000).toLocaleDateString("sv-SE"), v);
   const days = [...byDay.keys()].sort();
-  if (!days.length) { $("heat").innerHTML = ""; return; }
-  const diffs = days.map((d, i) => [d, byDay.get(d) - (i ? byDay.get(days[i - 1]) : 0)]).slice(-30);
-  const m = Math.max(1, ...diffs.map(([, v]) => Math.abs(v))), n = diffs.length, w = 600 / Math.max(n, 10), mid = 78;
-  $("heat").innerHTML = `<line x1="0" x2="600" y1="${mid}" y2="${mid}" stroke="rgba(148,163,184,.25)"/>` + diffs.map(([d, v], i) => {
-    const h = Math.abs(v) / m * 62, c = v >= 0 ? "#22e39b" : "#ff5470", y = v >= 0 ? mid - h : mid, x = i * w + w * .18;
-    return `<g><title>${new Date(d).toLocaleDateString("cs-CZ")}: ${susd(v)}</title><rect x="${x}" y="${y}" width="${w * .64}" height="${Math.max(1.5, h)}" rx="4" fill="${c}" opacity=".9" style="filter:drop-shadow(0 0 6px ${c}88)">
-      ${reduce || painted ? "" : `<animate attributeName="height" from="0" to="${Math.max(1.5, h)}" dur=".8s" fill="freeze"/>${v >= 0 ? `<animate attributeName="y" from="${mid}" to="${y}" dur=".8s" fill="freeze"/>` : ""}`}</rect>
-      ${n <= 16 || i % 2 === n % 2 ? `<text x="${x + w * .32}" y="166" text-anchor="middle" style="font:10px var(--mono);fill:var(--muted)">${+d.slice(8)}.</text>` : ""}</g>`; }).join("");
-  const good = diffs.filter(([, v]) => v > 0).length, best = diffs.reduce((a, z) => z[1] > a[1] ? z : a, diffs[0]);
-  $("heatHint").textContent = `${good} z ${diffs.length} dní v plusu · nejlepší ${new Date(best[0]).toLocaleDateString("cs-CZ", { day: "numeric", month: "numeric" })} ${susd(best[1], 0)}`;
+  const diffs = days.map((d, i) => [d, byDay.get(d) - (i ? byDay.get(days[i - 1]) : 0)]).slice(-35);
+  if (!diffs.length) { $("daily").innerHTML = `<div class="empty">Zatím žádná data.</div>`; $("heatHint").textContent = ""; return; }
+  const good = diffs.filter(([, v]) => v > 0).length, best = diffs.reduce((a, z) => z[1] > a[1] ? z : a, diffs[0]), worst = diffs.reduce((a, z) => z[1] < a[1] ? z : a, diffs[0]);
+  $("heatHint").textContent = `${good}/${diffs.length} dní v plusu · nejlepší ${susd(best[1], 0)} · nejhorší ${susd(worst[1], 0)}`;
+  const n = diffs.length;
+  divBars($("daily"), diffs.map(([d, v]) => ({ v, label: new Date(d).toLocaleDateString("cs-CZ", { weekday: "short", day: "numeric", month: "numeric" }), x: +d.slice(8) + "." })),
+    { h: 200, every: n > 20 ? 4 : n > 10 ? 2 : 1, fmt: v => v === 0 ? "$0" : susd(v, Math.abs(v) < 10 ? 1 : 0) });
 }
+function renderHisto() {
+  const T = S.trades || [];
+  $("histoHint").textContent = T.length ? `${T.length} obchodů · průměr ${sgn(T.reduce((a, t) => a + t.ret, 0) / T.length)}` : "";
+  if (!T.length) { $("histo").innerHTML = `<div class="empty">Zatím žádné uzavřené obchody.</div>`; return; }
+  const edges = [-Infinity, -0.15, -0.1, -0.06, -0.03, -0.01, 0, 0.01, 0.03, 0.06, 0.1, 0.15, Infinity];
+  const lab = ["<−15", "−15", "−10", "−6", "−3", "−1", "0", "+1", "+3", "+6", "+10", ">15"];
+  const bins = lab.map((x, i) => ({ x, lo: edges[i], hi: edges[i + 1], n: 0,
+    label: (isFinite(edges[i]) ? (edges[i] * 100).toFixed(0) : "−∞") + " až " + (isFinite(edges[i + 1]) ? (edges[i + 1] * 100).toFixed(0) : "∞") + " %" }));
+  for (const t of T) for (const b of bins) if (t.ret >= b.lo && t.ret < b.hi) { b.n++; break; }
+  histo($("histo"), bins, { h: 200 });
+}
+function renderClock() { clockHeat($("clock"), S.trades || []); }
 
+// ---------------------------------------------------------------- pozice, události, radar, test, obchody, hodnocení
 function renderPositions() {
   const rows = S.bots.flatMap(b => b.positions.map(p => ({ ...p, bot: b.name })));
-  $("poscount").textContent = rows.length ? `${rows.length} otevřených` : "";
-  $("positions").innerHTML = rows.length ? `<table><thead><tr><th>Bot</th><th class="l">Symbol</th><th>Nákup</th><th>Teď</th><th>Zisk</th><th>Stop</th><th class="l">Od</th><th class="l">Proč</th></tr></thead><tbody>` +
-    rows.map(p => `<tr><td style="--c:${col(p.bot)}"><span class="dot"></span>${esc(p.bot)}</td>
-      <td class="l">${p.url ? `<a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.question ? p.side + ": " + p.question.slice(0, 48) : p.symbol)}</a>` : esc(p.symbol)}${p.side === "short" ? ' <span class="tag avoid">short</span>' : ""}</td>
-      <td>${price(p.chart_entry)}</td><td>${price(p.side === "short" ? 2 * p.chart_entry - p.last : p.last)}</td>
-      <td class="${cls(p.pnl)}">${susd(p.pnl)} (${sgn(p.pnl_pct)})</td><td>${p.chart_stop && p.chart_stop > p.chart_entry * .05 ? price(p.chart_stop) : "–"}</td><td class="l">${tm(p.opened)}</td>
-      <td class="t">${esc(p.reason)}</td></tr>`).join("") + `</tbody></table>` : `<div class="empty">Teď nikdo nic nedrží - boti čekají na signál.</div>`;
+  $("poscount").textContent = rows.length ? `${rows.length} otevřených · ${susd(rows.reduce((a, p) => a + p.pnl, 0))}` : "";
+  $("positions").innerHTML = rows.length ? `<table><thead><tr><th class="l">Bot</th><th class="l">Symbol</th><th>Vstup</th><th>Teď</th><th>Zisk</th><th class="l">Vzdálenost ke stopu</th><th class="l">Od</th><th class="l">Proč</th></tr></thead><tbody>` +
+    rows.map(p => { const now = p.side === "short" ? 2 * p.chart_entry - p.last : p.last, stop = p.chart_stop && p.chart_stop > p.chart_entry * .05 ? p.chart_stop : null;
+      const dist = stop ? Math.abs(now - stop) / now : null;
+      return `<tr><td class="l"><span class="key" style="--k:${col(p.bot)}"></span>${esc(p.bot)}</td>
+      <td class="l">${p.url ? `<a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.question ? p.side + ": " + p.question.slice(0, 48) : p.symbol)}</a>` : `<b>${esc(p.symbol)}</b>`}${p.side === "short" ? ' <span class="tag short">SHORT</span>' : ""}</td>
+      <td>${price(p.chart_entry)}</td><td>${price(now)}</td>
+      <td class="${cls(p.pnl)}">${susd(p.pnl)} <span class="dim">(${sgn(p.pnl_pct)})</span></td>
+      <td class="l">${stop ? `<span class="life" style="width:80px" ${dt(price(stop), "stop · " + (dist * 100).toFixed(1) + " % od ceny")}><i style="width:${Math.min(100, dist / .15 * 100)}%;background:${dist < .02 ? DN : "var(--ink2)"}"></i></span> <span class="dim">${(dist * 100).toFixed(1)} %</span>` : '<span class="dim">–</span>'}</td>
+      <td class="l dim">${tm(p.opened)}</td><td class="t">${esc(p.reason)}</td></tr>`; }).join("") + `</tbody></table>` : `<div class="empty">Teď nikdo nic nedrží - boti čekají na signál.</div>`;
 }
-
+const KNOWN = ["Stín Opatrný", "Stín Rychlý", "Stín Velký", "Stín", "Kompas", "Lev", "Sokol", "Spořič", "Degen II", "Degen", "Portfolio", "Orbit", "Trendy", "Vlna", "Medvěd", "Memec", "Lovec", "Šeptač", "Kapitán", "Věštec"];
+function evBot(m) { return KNOWN.slice().sort((a, z) => z.length - a.length).find(n => m.includes(n)) || null; }
 function evClass(m) { return /✅|vydělal|\+\d/.test(m) && !/🔻|💀/.test(m) ? "win" : /🔻|💀|stop-loss/.test(m) ? "lossy" : ""; }
-
 function renderEvents() {
-  const ev = (S.events || []).slice().reverse();
-  $("events").innerHTML = ev.length ? ev.map(([t, m]) => `<div class="ev ${evClass(m)}"><time title="${esc(tm(t))}">${hhmm(t)}</time><span title="${esc(m)}">${esc(m)}</span></div>`).join("") : `<div class="empty">Zatím ticho.</div>`;
-  // toasty jen pro nové události od minulého načtení
-  const keys = new Set((S.events || []).map(([t, m]) => t + m));
-  if (seenEv) {
-    const fresh = (S.events || []).filter(([t, m]) => !seenEv.has(t + m)).slice(-4);
-    for (const [, m] of fresh) toast(m);
-    if (fresh.some(([, m]) => evClass(m) === "win" && /UZAVŘEL|PRODAL|uzavřel|prodal/.test(m))) confetti();
-  }
+  const names = new Set(S.bots.map(b => b.name));
+  const mine = m => { const who = evBot(m); return !who || names.has(who); };      // obecné zprávy (nálada, souhrn) na všech stránkách
+  const ev = (RAW.events || []).filter(([, m]) => mine(m)).slice().reverse();
+  $("events").innerHTML = ev.length ? ev.map(([t, m]) => `<div class="ev ${evClass(m)}"><time title="${esc(tm(t))}">${hhmm(t)}</time><i></i><span title="${esc(m)}">${esc(m.replace(/^[^\p{L}\p{N}$+−-]+/u, ""))}</span></div>`).join("") : `<div class="empty">Zatím ticho.</div>`;
+  const keys = new Set((RAW.events || []).map(([t, m]) => t + m));
+  if (seenEv) for (const [, m] of (RAW.events || []).filter(([t, m]) => !seenEv.has(t + m)).slice(-4)) toast(m);
   seenEv = keys;
 }
-
 function renderRadar() {
-  const R = S.radar || {}, hot = R.hot || [];
+  const R = RAW.radar || {}, hot = R.hot || [];
   $("radarinfo").textContent = R.updated ? ago(R.updated) : "čeká na první sken";
   const m = Math.max(1, ...hot.map(h => h.score));
-  $("radar").innerHTML = hot.length ? hot.slice(0, 10).map(h => `<div class="radar-row"><b class="num" style="font-size:13px">${esc(h.symbol)}</b>
-      <div><div class="radar-bar" style="width:${(h.score / m * 100).toFixed(0)}%"></div></div><span class="num muted" style="text-align:right">${h.score.toFixed(1)}</span>
-      <div class="src">${(h.sources || []).map(s => `<span>${esc(s)}</span>`).join("")}</div></div>`).join("") : `<div class="empty">Radar zatím nic nenašel.</div>`;
+  $("radar").innerHTML = hot.length ? hot.slice(0, 8).map(h => `<div class="rr" ${dt(h.score.toFixed(1) + " bodů", h.symbol, (h.sources || []).join(", "))}><b class="num">${esc(h.symbol)}</b>
+      <div><div class="b" style="width:${(h.score / m * 100).toFixed(0)}%"></div></div><span class="num dim" style="text-align:right">${h.score.toFixed(1)}</span>
+      <div class="src">${esc((h.sources || []).join(" · "))}</div></div>`).join("") : `<div class="empty">Radar zatím nic nenašel.</div>`;
   const w = R.world || [];
-  $("world").innerHTML = w.length ? w.slice(0, 20).map(x => `<div class="ev"><time>${esc((x.source || "").slice(0, 8))}</time><span>${x.url ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a>` : esc(x.title)}</span></div>`).join("") : `<div class="empty">Zprávy se načtou do 10 minut.</div>`;
+  $("world").innerHTML = w.length ? w.slice(0, 20).map(x => `<div class="ev news"><time>${esc((x.source || "").slice(0, 12))}</time><span>${x.url ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a>` : esc(x.title)}</span></div>`).join("") : `<div class="empty">Zprávy se načtou do 10 minut.</div>`;
 }
-
 function renderLongtest() {
-  const L = S.longtest || {}, names = Object.keys(L);
-  $("ltSection").hidden = !names.length;
+  const L = RAW.longtest || {}, names = Object.keys(L);
+  $("ltSection").hidden = page !== "other" || !names.length;
   if (!names.length) return;
   const years = [...new Set(names.flatMap(n => Object.keys(L[n].years || {})))].sort();
-  const best = names.reduce((a, n) => L[n].cagr > (L[a]?.cagr ?? -1) ? n : a, names[0]);
-  $("ltinfo").textContent = "přehrání ~6 let denní historie · srovnání s držením S&P 500";
+  const allY = names.flatMap(n => years.map(y => (L[n].years || {})[y]).filter(v => v != null)), my = Math.max(.05, ...allY.map(Math.abs));
+  $("ltinfo").textContent = "přehrání ~6 let denní historie · barva buňky = rok v plusu/mínusu";
   $("longtest").innerHTML = `<table><thead><tr><th class="l">Bot</th><th>Ročně</th><th>Celkem</th><th>Max. propad</th><th>Sharpe</th><th>Obchody</th>${years.map(y => `<th>${y}</th>`).join("")}</tr></thead><tbody>` +
-    names.map(n => { const r = L[n], bench = n === "S&P 500";
-      return `<tr${bench ? ' style="background:rgba(148,163,184,.06)"' : ""}><td class="l" style="--c:${bench ? "#94a3b8" : col(n)}"><span class="dot"></span>${esc(n)}${n === best ? ' <span class="lt-best">★</span>' : ""}${bench ? ' <span class="muted">(jen držet)</span>' : ""}</td>
-        <td class="${cls(r.cagr)}">${sgn(r.cagr)}</td><td class="${cls(r.return)}">${sgn(r.return, 0)}</td><td>${(r.max_dd * 100).toFixed(1)} %</td><td>${(r.sharpe ?? 0).toFixed(2)}</td>
-        <td>${bench ? "–" : r.trades ?? "–"}</td>${years.map(y => { const v = (r.years || {})[y]; return `<td class="${v == null ? "" : cls(v)}">${v == null ? "–" : sgn(v, 0)}</td>`; }).join("")}</tr>`; }).join("") + `</tbody></table>`;
+    names.map(n => { const r = L[n], bench = n in BENCH;
+      return `<tr${bench ? ' style="background:var(--s2)"' : ""}><td class="l"><span class="key" style="--k:${col(n)}"></span>${esc(n)}${bench ? ' <span class="dim">jen držet</span>' : ""}</td>
+        <td class="${cls(r.cagr)}">${sgn(r.cagr)}</td><td class="${cls(r.return)}">${sgn(r.return, 0)}</td><td class="dn">−${(r.max_dd * 100).toFixed(1)} %</td><td>${(r.sharpe ?? 0).toFixed(2)}</td>
+        <td class="dim">${bench ? "–" : r.trades ?? "–"}</td>${years.map(y => { const v = (r.years || {})[y];
+          return v == null ? "<td class='dim'>–</td>" : `<td style="background:${divColor(v, my)};color:#fff" ${dt(sgn(v, 1), n + " · " + y)}>${sgn(v, 0)}</td>`; }).join("")}</tr>`; }).join("") + `</tbody></table>`;
 }
-
 function renderTrades() {
   const names = ["Vše", ...S.bots.filter(b => b.trades).map(b => b.name)];
   if (!names.includes(tradeFilter)) tradeFilter = "Vše";
   $("tradetabs").innerHTML = names.map(n => `<button type="button" aria-pressed="${n === tradeFilter}" data-n="${esc(n)}">${esc(n)}</button>`).join("");
   $("tradetabs").querySelectorAll("button").forEach(b => b.onclick = () => { tradeFilter = b.dataset.n; try { localStorage.setItem("tf", tradeFilter); } catch (e) {} renderTrades(); });
-  const rows = (S.trades || []).filter(t => tradeFilter === "Vše" || t.bot === tradeFilter).slice().reverse().slice(0, 80);
-  $("trades").innerHTML = rows.length ? `<table><thead><tr><th class="l">Zavřeno</th><th class="l">Bot</th><th class="l">Symbol</th><th>Vstup</th><th>Výstup</th><th>Zisk</th><th class="l">Proč prodal</th></tr></thead><tbody>` +
-    rows.map(t => `<tr><td class="l">${tm(t.closed)}</td><td class="l" style="--c:${col(t.bot)}"><span class="dot"></span>${esc(t.bot)}</td>
-      <td class="l">${esc(t.symbol)}${t.side === "short" ? ' <span class="tag avoid">short</span>' : ""}</td><td>${price(t.p0 || t.entry)}</td><td>${price(t.p0 ? 2 * t.p0 - t.exit : t.exit)}</td>
-      <td class="${cls(t.pnl)}">${susd(t.pnl)} (${sgn(t.ret)})</td><td class="t">${esc(t.why)}</td></tr>`).join("") + `</tbody></table>` : `<div class="empty">Zatím žádné uzavřené obchody.</div>`;
+  const rows = (S.trades || []).filter(t => tradeFilter === "Vše" || t.bot === tradeFilter).slice().reverse().slice(0, 120);
+  let cum = 0; const cumMap = new Map();
+  for (const t of (S.trades || []).filter(t => tradeFilter === "Vše" || t.bot === tradeFilter)) { cum += t.pnl; cumMap.set(t, cum); }
+  $("trades").innerHTML = rows.length ? `<table><thead><tr><th class="l">Zavřeno</th><th class="l">Bot</th><th class="l">Symbol</th><th>Vstup</th><th>Výstup</th><th>Zisk</th><th>Celkem</th><th class="l">Držel</th><th class="l">Proč prodal</th></tr></thead><tbody>` +
+    rows.map(t => { const held = (new Date(t.closed) - new Date(t.opened)) / 3600e3;
+      return `<tr><td class="l dim">${tm(t.closed)}</td><td class="l"><span class="key" style="--k:${col(t.bot)}"></span>${esc(t.bot)}</td>
+      <td class="l"><b>${esc(t.symbol)}</b>${t.side === "short" ? ' <span class="tag short">SHORT</span>' : ""}</td><td>${price(t.p0 || t.entry)}</td><td>${price(t.p0 ? 2 * t.p0 - t.exit : t.exit)}</td>
+      <td class="${cls(t.pnl)}">${susd(t.pnl)} <span class="dim">(${sgn(t.ret)})</span></td><td class="${cls(cumMap.get(t) ?? 0)}">${susd(cumMap.get(t) ?? 0, 0)}</td>
+      <td class="l dim">${held < 48 ? held.toFixed(held < 10 ? 1 : 0) + " h" : (held / 24).toFixed(0) + " d"}</td><td class="t">${esc(t.why)}</td></tr>`; }).join("") + `</tbody></table>` : `<div class="empty">Zatím žádné uzavřené obchody.</div>`;
+}
+function renderEval() {
+  $("evalinfo").textContent = "simulace na reálné peníze nejdou nikdy";
+  $("eval").innerHTML = (S.eval || []).map(e => `<div class="evalc"><b><span><span class="key" style="--k:${col(e.bot)}"></span>${esc(e.bot)}</span><span class="${e.ok ? "ok" : "no"}">${e.ok ? "PROŠEL" : "NE"}</span></b>
+    ${e.checks.map(([n, ok]) => `<span class="${ok ? "ok" : "no"}">${ok ? "✓" : "✗"} ${esc(n)}</span>`).join("")}</div>`).join("") || `<div class="empty">Nic k hodnocení.</div>`;
 }
 
-function renderEval() {
-  const d = S.days_running || 0;
-  $("evalinfo").textContent = "simulace (Stín, Degen II, Věštec) na reálné peníze nejdou nikdy";
-  $("eval").innerHTML = (S.eval || []).map(e => `<div class="evalc"><b style="color:${col(e.bot)}">${esc(e.bot)} ${e.ok ? "✅" : "❌"}</b>
-    ${e.checks.map(([n, ok]) => `<span class="${ok ? "ok" : "no"}">${ok ? "✓" : "✗"} ${esc(n)}</span>`).join("")}</div>`).join("");
+// ---------------------------------------------------------------- stránky
+function pageData(raw) {
+  // Stíny / Ostatní boti / Portfolio: stejný pohled, jen s boty té stránky (součty, grafy i obchody se počítají jen z nich)
+  if (page === "research") return raw;
+  const bots = (raw.bots || []).filter(b => fam(b) === page);
+  const names = new Set(bots.map(b => b.name));
+  return { ...raw, bots, trades: (raw.trades || []).filter(t => names.has(t.bot)), eval: (raw.eval || []).filter(e => names.has(e.bot)) };
+}
+function setPage(p) {
+  if (p === page) return;
+  page = p; try { localStorage.setItem("page", p); } catch (e) {}
+  tradeFilter = "Vše"; dBot = null; painted = false;
+  if (RAW) { S = pageData(RAW); render(); }
+  scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+}
+function renderPages() {
+  $("pages").querySelectorAll("button").forEach(b => { b.setAttribute("aria-pressed", b.dataset.p === page); b.onclick = () => setPage(b.dataset.p); });
+  const act = $("pages").querySelector(`[data-p="${page}"]`), ind = $("pageInd");
+  if (act) { ind.style.left = act.offsetLeft + 10 + "px"; ind.style.width = act.offsetWidth - 20 + "px"; }
+  $("pageResearch").hidden = page !== "research";
+  $("pagePortfolio").hidden = page !== "portfolio";
+  $("pageBots").hidden = page === "research" || (page === "portfolio" && !(S && S.bots && S.bots.length));
+  document.querySelectorAll("[data-only]").forEach(el => el.hidden = el.dataset.only !== page);
+  document.querySelectorAll(".page:not([hidden]) > .p").forEach((el, i) => el.style.setProperty("--i", i));
+  $("heroLbl").textContent = { stin: "Hodnota Stínů", portfolio: "Hodnota portfolia" }[page] || "Hodnota ostatních botů";
+}
+document.addEventListener("keydown", e => {
+  if (e.target.closest("input,textarea") || e.metaKey || e.ctrlKey || e.altKey) return;
+  const p = { 1: "stin", 2: "other", 3: "portfolio", 4: "research" }[e.key];
+  if (p) setPage(p);
+});
+
+// ---------------------------------------------------------------- PORTFOLIO
+function renderPortfolio() {
+  const P = RAW.portfolio || {}, L = RAW.longtest || {};
+  $("pfstate").textContent = P.active ? "obchoduje na papíře" : P.passed === false ? "neprošlo testem - neobchoduje" : P.passed ? "prošlo testem - zapojí se do hodiny" : "čeká na dlouhodobý test";
+  const parts = [["jádro 50 %", "Celý americký trh (ITOT), když roste. Jinak krátké státní dluhopisy (SHV)."],
+    ["rotace 30 %", "3 nejsilnější ETF (akcie, technologie, svět, zlato, dluhopisy, nemovitosti, suroviny), jen když rostou."],
+    ["pojistka 20 %", "Zlato (IAU) a střední dluhopisy (VGIT), každé jen ve vlastním růstovém trendu."],
+    ["brzda", "Když trh divoce kolísá, akcie se zmenší až na polovinu a peníze jdou do bezpečných dluhopisů."]];
+  $("pfcards").innerHTML = `<div class="idea ${P.passed ? "příležitost" : P.passed === false ? "opatrnost" : "trh"}" style="grid-column:1/-1"><span class="k">pravidlo 7 · cíl: jako trh, ale s menšími propady</span>
+      <b>${esc(P.verdict || "čeká na dlouhodobý test")}</b><p class="r">Test běží na serveru jednou denně (asi 6 let historie, s poplatky a skluzem). Obchodovat začne samo, až projde.</p></div>` +
+    parts.map(([k, v], i) => `<div class="idea trh" style="--i:${i + 1}"><span class="k">${esc(k)}</span><p style="margin-top:4px">${esc(v)}</p></div>`).join("");
+  const T = Object.entries(P.targets || {}).sort((a, z) => z[1] - a[1]);
+  $("pfweek").textContent = P.week ? "týden " + P.week + (P.scale < 1 ? ` · brzda ${Math.round(P.scale * 100)} %` : "") : "";
+  const group = s => s === "ITOT" ? 0 : s === "SHV" ? 4 : ["IAU", "VGIT"].includes(s) ? 2 : 1;
+  $("pfalloc").innerHTML = T.length ? "" : `<div class="empty">Rozložení se spočítá po prvním týdenním přepočtu (až portfolio začne obchodovat).</div>`;
+  if (T.length) {
+    segbar($("pfalloc"), T.map(([s, w], i) => ({ label: s, v: w, color: SLOT[i % SLOT.length], dark: SLOT[i % SLOT.length] === "#d28e05" })), v => Math.round(v * 100) + " %");
+    const ROLE = { ITOT: "jádro · celý trh USA", SHV: "bezpečí · krátké dluhopisy", IAU: "zlato", VGIT: "střední dluhopisy", VGT: "technologie", IEFA: "vyspělý svět",
+      IEMG: "rozvíjející se trhy", VGLT: "dlouhé dluhopisy", XLRE: "nemovitosti", PDBC: "suroviny" };
+    $("pfalloc").insertAdjacentHTML("beforeend", `<table style="margin-top:12px"><thead><tr><th class="l">ETF</th><th class="l">Co to je</th><th>Cíl</th></tr></thead><tbody>` +
+      T.map(([s, w], i) => `<tr><td class="l"><span class="key" style="--k:${SLOT[i % SLOT.length]}"></span><b>${esc(s)}</b></td><td class="l mut">${esc(ROLE[s] || "")}</td><td>${Math.round(w * 100)} %</td></tr>`).join("") + `</tbody></table>`);
+  }
+  const names = ["Portfolio", "S&P 500", "Kompas", "Sokol", "Spořič", "Lev-50", "Želva", "Bitcoin"].filter(n => L[n]);
+  const pcol = n => n === "Portfolio" ? "#338ced" : n in BENCH ? BENCH[n] : "#6c717a";
+  const spx = L["S&P 500"];
+  scatter($("pfscatter"), names.map(n => ({ x: L[n].max_dd, y: L[n].return, size: 1, label: n, color: pcol(n), hl: n === "Portfolio" || n === "S&P 500", dim: !(n === "Portfolio" || n in BENCH),
+    extra: [`ročně ${sgn(L[n].cagr)} · Sharpe ${(L[n].sharpe ?? 0).toFixed(2)}`] })), { h: 300, ref: spx ? { x: spx.max_dd, label: "propad S&P 500" } : null });
+  const ser = ["Portfolio", "S&P 500"].filter(n => L[n]).map(n => ({ name: n, color: pcol(n) }));
+  $("pfyearsLegend").innerHTML = ser.map(s => `<button type="button" style="--k:${s.color}"><i class="sq"></i>${esc(s.name)}</button>`).join("");
+  const yrs = [...new Set(ser.flatMap(s => Object.keys(L[s.name].years || {})))].sort();
+  groupBars($("pfyears"), yrs.map(y => ({ label: y, v: Object.fromEntries(ser.map(s => [s.name, (L[s.name].years || {})[y]])) })), ser, { h: 300 });
+  const rows = names;
+  $("pfcompare").innerHTML = rows.length ? `<table><thead><tr><th class="l">Kdo</th><th>Ročně</th><th>Celkem</th><th class="l">Největší propad</th><th>Sharpe</th></tr></thead><tbody>` +
+    rows.map(n => { const r = L[n], mdd = Math.max(...rows.map(k => L[k].max_dd));
+      return `<tr${n === "Portfolio" ? ' class="sel"' : ""}><td class="l"><span class="key" style="--k:${pcol(n)}"></span>${n === "Portfolio" ? "<b>Portfolio</b>" : esc(n)}${n in BENCH ? ' <span class="dim">jen držet</span>' : ""}</td>
+      <td class="${cls(r.cagr)}">${sgn(r.cagr)}</td><td class="${cls(r.return)}">${sgn(r.return, 0)}</td>
+      <td class="l"><span class="life" style="width:120px"><i style="width:${r.max_dd / mdd * 100}%;background:${DN}"></i></span> <span class="dn">−${(r.max_dd * 100).toFixed(0)} %</span></td><td>${r.sharpe ?? "–"}</td></tr>`; }).join("") + `</tbody></table>` +
+    (L.Portfolio ? "" : `<div class="empty">Portfolio v testu ještě není - spočítá se při nejbližším běhu laboratoře (do 6 h).</div>`) : `<div class="empty">Dlouhodobý test se zatím nenačetl.</div>`;
+}
+
+// ---------------------------------------------------------------- VÝZKUM
+const R_GROUP = { trhy: "Akciové trhy", sektory: "Sektory USA", "přístavy": "Bezpečné přístavy a suroviny", krypto: "Krypto" };
+const PERIODS = [["r1w", "TÝDEN"], ["r1m", "MĚSÍC"], ["r3m", "3M"], ["r12m", "ROK"]];
+function renderResearch() {
+  const R = RAW.research || {};
+  $("rinfo").textContent = R.generated ? "aktualizováno " + ago(R.generated) + (R.errors && R.errors.length ? ` · ${R.errors.length} zdrojů nedostupných` : "") : "první přehled se počítá (do pár minut po startu)…";
+  $("rideas").innerHTML = (R.ideas || []).map((i, k) => `<div class="idea ${esc(i.kind)}" style="--i:${k}"><span class="k">${esc(i.kind)}</span><b>${esc(i.title)}</b><p>${esc(i.why)}</p><p class="r">Riziko: ${esc(i.risk)}</p></div>`).join("") || `<div class="empty">Zatím žádná data.</div>`;
+  $("rperiod").innerHTML = PERIODS.map(([k, l]) => `<button type="button" aria-pressed="${k === rPeriod}" data-k="${k}">${l}</button>`).join("");
+  $("rperiod").querySelectorAll("button").forEach(b => b.onclick = () => { rPeriod = b.dataset.k; try { localStorage.setItem("rp", rPeriod); } catch (e) {} renderResearch(); });
+  const M = R.markets || [];
+  const scale = { r1w: .05, r1m: .1, r3m: .2, r12m: .4 }[rPeriod];
+  let html = "", i = 0;
+  for (const g of Object.keys(R_GROUP)) {
+    const L = M.filter(m => m.group === g).sort((a, z) => (z[rPeriod] ?? -9) - (a[rPeriod] ?? -9));
+    if (!L.length) continue;
+    html += `<div class="g">${R_GROUP[g]}</div>` + L.map(m => { const v = m[rPeriod];
+      return `<div class="tile" style="background:${v == null ? "var(--s3)" : divColor(v, scale)};--i:${i++}" ${dt(sgn(v), m.symbol + " · " + m.name, "cena " + price(m.price) + " · " + (m.above200 ? "nad" : "pod") + " 200denním průměrem", "od maxima " + sgn(m.from_high))}>
+        <div class="s">${esc(m.symbol)}</div><div class="v">${sgn(v)}</div><div class="n">${esc(m.name)}</div>${spark(m.spark, 140, 26, "#ffffff", 1, false)}</div>`; }).join("");
+  }
+  $("rheat").innerHTML = html || `<div class="empty">Ceny se načítají…</div>`;
+  const sec = M.filter(m => m.group === "sektory" && m.momentum != null).sort((a, z) => z.momentum - a.momentum);
+  if (sec.length) hbars($("rsectors"), sec.map(m => ({ label: m.name, v: m.momentum, extra: [m.symbol + " · " + (m.above200 ? "nad" : "pod") + " 200denním průměrem", "3M " + sgn(m.r3m) + " · 6M " + sgn(m.r6m) + " · 12M " + sgn(m.r12m)] })), { row: 24 });
+  else $("rsectors").innerHTML = `<div class="empty">Sektory se načítají…</div>`;
+  const MA = Object.entries(R.macro || {});
+  $("rmacro").innerHTML = MA.length ? MA.map(([id, m]) => { const h = (m.hist || []).map(x => x[1]), ch = m.y1 != null ? m.value - m.y1 : null;
+    return `<div ${dt(m.value + " " + m.unit, m.name, "ke dni " + m.date, m.y1 != null ? "před rokem " + m.y1 : "")}><div class="k">${esc(m.name)}</div>
+      <div class="v">${m.value}<span class="dim" style="font-size:12px;margin-left:3px">${esc(m.unit)}</span></div>
+      <div class="d">${ch == null ? "" : (ch >= 0 ? "▲ " : "▼ ") + Math.abs(ch).toFixed(2) + " za rok"}</div>${spark(h, 180, 34, "#338ced", null, true)}</div>`; }).join("") : `<div class="empty">Ekonomická data se načítají…</div>`;
+  const ST = R.stocks || [], m6 = Math.max(.05, ...ST.map(s => Math.abs(s.r6m || 0)));
+  $("rstocks").innerHTML = ST.length ? `<table><thead><tr><th class="l">Firma</th><th>Cena</th><th>Měsíc</th><th>6 měsíců</th><th>12 měs.</th><th class="l">Půl roku</th><th>Trend</th><th>RSI 14</th><th>Od maxima</th></tr></thead><tbody>` +
+    ST.map(s => { const w = Math.abs(s.r6m || 0) / m6 * 50;
+      return `<tr><td class="l"><b>${esc(s.symbol)}</b></td><td>${price(s.price)}</td><td class="${cls(s.r1m ?? 0)}">${sgn(s.r1m)}</td>
+      <td><span class="dbar"><i style="left:${(s.r6m || 0) >= 0 ? 50 : 50 - w}%;width:${Math.max(1, w)}%;background:${(s.r6m || 0) >= 0 ? UP : DN}"></i></span> <span class="${cls(s.r6m ?? 0)}" style="display:inline-block;min-width:54px">${sgn(s.r6m, 0)}</span></td>
+      <td class="${cls(s.r12m ?? 0)}">${sgn(s.r12m, 0)}</td><td class="l">${spark(s.spark, 110, 22, (s.r6m || 0) >= 0 ? UP : DN, 1, false)}</td>
+      <td class="${s.above200 ? "up" : "dn"}">${s.above200 == null ? "–" : s.above200 ? "▲ nad" : "▼ pod"}</td>
+      <td class="${s.rsi14 > 70 ? "dn" : s.rsi14 < 30 ? "up" : ""}">${s.rsi14 == null ? "–" : s.rsi14.toFixed(0)}</td><td class="dim">${sgn(s.from_high, 0)}</td></tr>`; }).join("") + `</tbody></table>` : `<div class="empty">Firmy se načítají…</div>`;
+  $("rnews").innerHTML = (R.news || []).map(n => `<div class="ev news"><time>${n.time ? tm(n.time) : esc(n.source)}</time><span><span class="dim">${esc(n.source)} · </span>${n.url ? `<a href="${esc(n.url)}" target="_blank" rel="noopener">${esc(n.title)}</a>` : esc(n.title)}</span></div>`).join("") || `<div class="empty">Zprávy se načítají…</div>`;
+  const MM = M.slice().sort((a, z) => (z.momentum ?? -9) - (a.momentum ?? -9));
+  $("rmarkets").innerHTML = MM.length ? `<table><thead><tr><th class="l">Co</th><th class="l">Skupina</th><th>Cena</th><th>Týden</th><th>Měsíc</th><th>3 měs.</th><th>12 měs.</th><th>Trend</th><th>Od maxima</th></tr></thead><tbody>` +
+    MM.map(m => `<tr><td class="l"><b>${esc(m.symbol)}</b> <span class="mut">${esc(m.name)}</span></td><td class="l dim">${esc(R_GROUP[m.group] || m.group)}</td><td>${price(m.price)}</td>` +
+      ["r1w", "r1m", "r3m", "r12m"].map(k => `<td class="${m[k] == null ? "" : cls(m[k])}">${sgn(m[k])}</td>`).join("") +
+      `<td class="${m.above200 ? "up" : "dn"}">${m.above200 == null ? "–" : m.above200 ? "▲ nad" : "▼ pod"}</td><td class="dim">${sgn(m.from_high)}</td></tr>`).join("") + `</tbody></table>` : `<div class="empty">Ceny se načítají…</div>`;
 }
 
 // ---------------------------------------------------------------- efekty
@@ -800,62 +1066,35 @@ function toast(m) {
   el.className = "toast " + evClass(m); el.textContent = m.length > 160 ? m.slice(0, 157) + "…" : m;
   $("toasts").appendChild(el); setTimeout(() => el.remove(), 7200);
 }
-
-function confetti() {
-  if (reduce) return;
-  const cv = document.createElement("canvas"); cv.className = "fx"; document.body.appendChild(cv);
-  const ctx = cv.getContext("2d"), W = cv.width = innerWidth, H = cv.height = innerHeight;
-  const cols = ["#22e39b", "#7c8cff", "#22d3ee", "#facc15", "#f472b6"];
-  const P = Array.from({ length: 140 }, () => ({ x: W * (.3 + Math.random() * .4), y: H * .35, vx: (Math.random() - .5) * 14, vy: -Math.random() * 14 - 4,
-    s: 4 + Math.random() * 5, r: Math.random() * 6, vr: (Math.random() - .5) * .3, c: cols[Math.floor(Math.random() * cols.length)] }));
-  const t0 = performance.now();
-  (function f(t) { ctx.clearRect(0, 0, W, H);
-    for (const p of P) { p.vy += .35; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.r += p.vr;
-      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.fillStyle = p.c; ctx.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); ctx.restore(); }
-    if (t - t0 < 2600) requestAnimationFrame(f); else cv.remove(); })(t0);
-}
-
-let io = null;
-function observe() {
-  if (reduce || !("IntersectionObserver" in window)) { document.querySelectorAll(".reveal").forEach(e => e.classList.add("in")); return; }
-  io = io || new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -40px 0px" });
-  document.querySelectorAll(".reveal:not(.in)").forEach(e => io.observe(e));
-}
+setInterval(() => { $("clockNow").textContent = new Date().toLocaleString("cs-CZ", { weekday: "short", day: "numeric", month: "numeric", hour: "2-digit", minute: "2-digit", second: "2-digit" }) + " Praha"; }, 1000);
 
 // ---------------------------------------------------------------- detail bota (svíčky, obchody, peníze)
 let dBot = null, dSym = null, dTf = null, dKey = "", dAt = 0, cChart = null, eChart = null;
 try { dBot = localStorage.getItem("dbot"); } catch (e) {}
-const TF_LABEL = { "5": "5 min", "15": "15 min", "60": "1 h", "240": "4 h", "1440": "1 den" };
+const TF_LABEL = { "5": "5M", "15": "15M", "60": "1H", "240": "4H", "1440": "1D" };
 const TZ = -new Date().getTimezoneOffset() * 60;
 const toT = iso => Math.floor(new Date(iso).getTime() / 1000) + TZ;
 const LINE_NAMES = { ema20: "EMA 20", ema50: "EMA 50", ema200: "EMA 200", vwap: "VWAP", or_high: "ranní maximum", or_low: "ranní minimum",
   hh: "průrazová hranice", ll: "spodní hranice", hh2h: "2h maximum", hh72: "3denní maximum", sma200: "200denní průměr", sma5: "5denní průměr" };
 
-function theme() {
-  return { layout: { background: { type: "solid", color: "transparent" }, textColor: "#8b98ad", fontFamily: "JetBrains Mono, monospace", fontSize: 11 },
-    grid: { vertLines: { color: "rgba(148,163,184,.06)" }, horzLines: { color: "rgba(148,163,184,.06)" } },
-    rightPriceScale: { borderColor: "rgba(148,163,184,.15)" }, timeScale: { borderColor: "rgba(148,163,184,.15)", timeVisible: true },
-    crosshair: { mode: 0, vertLine: { color: "rgba(124,140,255,.5)", labelBackgroundColor: "#3b4cff" }, horzLine: { color: "rgba(124,140,255,.5)", labelBackgroundColor: "#3b4cff" } },
-    autoSize: true, localization: { locale: "cs-CZ" } };
-}
-
-function selectBot(n) { dBot = n; dSym = null; dTf = null; try { localStorage.setItem("dbot", n); } catch (e) {} renderDetail(true); }
+function selectBot(n) { dBot = n; dSym = null; dTf = null; try { localStorage.setItem("dbot", n); } catch (e) {}
+  document.querySelectorAll("#bots tr.click").forEach(r => r.classList.toggle("sel", r.dataset.bot === n)); renderDetail(true); }
 function cmsg(t) { const m = $("cmsg"); m.textContent = t || ""; m.hidden = !t; }
 
 function renderDetail(force) {
+  if (!S.bots.length) return;
   const b = S.bots.find(x => x.name === dBot) || S.bots[0];
   dBot = b.name;
   const c = col(b.name);
-  $("detail").style.setProperty("--c", c);
-  $("dtitle").innerHTML = `<span class="ic" style="background:${c}33">${ICON[b.name] || "🔍"}</span>Detail: ${esc(b.name)}`;
+  $("detail").style.setProperty("--k", c);
+  $("dtitle").innerHTML = `Detail · <span style="color:var(--ink)">${esc(b.name)}</span>`;
   $("dbots").innerHTML = S.bots.map(x => `<button type="button" aria-pressed="${x.name === b.name}" data-n="${esc(x.name)}">${esc(x.name)}</button>`).join("");
   $("dbots").querySelectorAll("button").forEach(el => el.onclick = () => selectBot(el.dataset.n));
-  const ev = (S.events || []).slice().reverse().find(([, m]) => m.includes(b.name) && !/^(📊|🧪|📋)/u.test(m));
-  $("dsay").innerHTML = `<b>${esc(botStatus(b)[1])}</b>${ev ? ` · <span class="muted">${esc(ev[1].replace(/^[^\p{L}\p{N}$]+/u, "").slice(0, 140))}</span>` : ""}<br><span class="muted">${esc(b.desc)}</span>`;
+  const ev = (RAW.events || []).slice().reverse().find(([, m]) => evBot(m) === b.name && !/^(📊|🧪|📋)/u.test(m));
+  $("dsay").innerHTML = `<b>${esc(botStatus(b)[1])}</b> · ${usd(b.equity)} <span class="${cls(b.return)}">${sgn(b.return, 2)}</span>${ev ? `<br>${esc(ev[1].replace(/^[^\p{L}\p{N}$]+/u, "").slice(0, 160))}` : ""}<br><span class="dim">${esc(b.desc)}</span>`;
   const syms = b.symbols || [];
   if (!dSym || !syms.includes(dSym)) dSym = (b.positions[0] && b.positions[0].symbol) || syms[0] || null;
-  const isLine = b.asset_class === "predict";
-  const tfs = isLine ? [] : ["5", "15", "60", "1440"];
+  const isLine = b.asset_class === "predict", tfs = isLine ? [] : ["5", "15", "60", "1440"];
   if (!dTf || !tfs.includes(dTf)) dTf = tfs.includes(String(b.minutes)) ? String(b.minutes) : (b.minutes >= 1440 ? "1440" : "60");
   $("dtf").innerHTML = tfs.length ? `<span class="lbl">svíčka</span>` + tfs.map(t => `<button type="button" aria-pressed="${t === dTf}" data-t="${t}">${TF_LABEL[t]}</button>`).join("") : "";
   $("dtf").querySelectorAll("button").forEach(el => el.onclick = () => { dTf = el.dataset.t; renderDetail(true); });
@@ -865,16 +1104,16 @@ function renderDetail(force) {
   $("dpos").innerHTML = b.positions.map(p => `<div><b>${esc(p.question || p.symbol)}</b>
       <span class="num">${p.side === "short" ? "short od" : "nákup"} ${price(p.chart_entry)} → ${price(p.side === "short" ? 2 * p.chart_entry - p.last : p.last)}</span>
       <span class="num ${cls(p.pnl)}">${susd(p.pnl)} (${sgn(p.pnl_pct)})</span>
-      <span class="muted" style="font-size:11.5px">${p.chart_stop ? "stop " + price(p.chart_stop) : ""}${p.chart_target ? " · cíl " + price(p.chart_target) : ""} · ${esc(p.reason)}</span></div>`).join("");
+      <span class="dim" style="font-size:11px">${p.chart_stop ? "stop " + price(p.chart_stop) : ""}${p.chart_target ? " · cíl " + price(p.chart_target) : ""} · ${esc(p.reason)}</span></div>`).join("");
   const L = b.lessons || [], K = b.kronika || {};
-  const kline = K.signals ? `<div class="hint" style="margin:4px 0">📜 Viděl <b>${K.signals}</b> signálů, koupil <b>${K.taken}</b>` +
+  const kline = K.signals ? `<div class="note" style="margin:2px 0 4px">Viděl <b>${K.signals}</b> signálů, koupil <b>${K.taken}</b>` +
     (K.missed_resolved ? `; z ${K.missed_resolved} nekoupených by <b>${K.missed_would_win}</b> vyhrálo (průměr ${sgn(K.missed_avg || 0)})` : "") + `</div>` : "";
-  $("dlessons").innerHTML = (L.length || kline) ? `<h2 style="font-size:15px"><span class="ic">🧠</span>Co se naučil</h2>` + kline + L.map(l => `<div class="lesson"><span>když <b>${esc(l.when)}</b></span>
-      <span class="num ${cls(l.avg)}">${l.n}× · ${sgn(l.avg)}</span><span class="tag ${l.verdict === "vyhýbá se" ? "avoid" : l.verdict === "daří se" ? "good" : "watch"}">${esc(l.verdict)}</span></div>`).join("") : "";
+  $("dlessons").innerHTML = (L.length || kline) ? `<h3>Co se naučil</h3>` + kline + L.map(l => `<div class="lesson"><span>když <b>${esc(l.when)}</b></span>
+      <span class="num ${cls(l.avg)}">${l.n}× · ${sgn(l.avg)}</span><span class="vd ${l.verdict === "vyhýbá se" ? "avoid" : l.verdict === "daří se" ? "good" : "watch"}">${esc(l.verdict)}</span></div>`).join("") : "";
   const tr = (b.bot_trades || []).slice().reverse();
-  $("dtrades").innerHTML = tr.length ? `<table><thead><tr><th class="l">Otevřeno</th><th class="l">Zavřeno</th><th class="l">Symbol</th><th>Vstup</th><th>Výstup</th><th>Zisk</th><th class="l">Proč</th></tr></thead><tbody>` +
-    tr.map(t => `<tr><td class="l">${tm(t.opened)}</td><td class="l">${tm(t.closed)}</td><td class="l">${esc(t.symbol)}</td><td>${price(t.p0 || t.entry)}</td><td>${price(t.p0 ? 2 * t.p0 - t.exit : t.exit)}</td>
-      <td class="${cls(t.pnl)}">${susd(t.pnl)} (${sgn(t.ret)})</td><td class="t">${esc(t.reason)} → ${esc(t.why)}</td></tr>`).join("") + `</tbody></table>` : `<div class="empty">${esc(b.name)} zatím nemá uzavřený obchod.</div>`;
+  $("dtrades").innerHTML = tr.length ? `<h3>Obchody</h3><table><thead><tr><th class="l">Otevřeno</th><th class="l">Zavřeno</th><th class="l">Symbol</th><th>Vstup</th><th>Výstup</th><th>Zisk</th><th class="l">Proč</th></tr></thead><tbody>` +
+    tr.map(t => `<tr><td class="l dim">${tm(t.opened)}</td><td class="l dim">${tm(t.closed)}</td><td class="l"><b>${esc(t.symbol)}</b></td><td>${price(t.p0 || t.entry)}</td><td>${price(t.p0 ? 2 * t.p0 - t.exit : t.exit)}</td>
+      <td class="${cls(t.pnl)}">${susd(t.pnl)} <span class="dim">(${sgn(t.ret)})</span></td><td class="t">${esc(t.reason)} → ${esc(t.why)}</td></tr>`).join("") + `</tbody></table>` : `<div class="empty">${esc(b.name)} zatím nemá uzavřený obchod.</div>`;
   drawEquity(b);
   const key = [b.name, dSym, dTf].join("|");
   if (force || key !== dKey || Date.now() - dAt > 60000) loadCandles(b, key);
@@ -883,13 +1122,13 @@ function renderDetail(force) {
 function drawEquity(b) {
   if (!window.LightweightCharts) return;
   if (eChart) { eChart.remove(); eChart = null; }
-  eChart = LightweightCharts.createChart($("eqchart"), { ...theme(), handleScroll: false, handleScale: false });
+  eChart = LightweightCharts.createChart($("eqchart"), chartTheme({ handleScroll: false, handleScale: false }));
   const c = col(b.name);
-  const s = eChart.addAreaSeries({ lineColor: c, topColor: c + "66", bottomColor: c + "05", lineWidth: 2 });
+  const s = eChart.addAreaSeries({ lineColor: c, topColor: c + "33", bottomColor: c + "03", lineWidth: 2, priceLineVisible: false });
   const pts = [], seen = new Set();
   for (const [iso, v] of b.curve || []) { const t = toT(iso); if (!seen.has(t)) { seen.add(t); pts.push({ time: t, value: v }); } }
   pts.sort((a, z) => a.time - z.time); s.setData(pts);
-  s.createPriceLine({ price: b.start, color: "rgba(148,163,184,.6)", lineStyle: 2, lineWidth: 1, axisLabelVisible: false, title: "start" });
+  s.createPriceLine({ price: b.start, color: "#474a51", lineStyle: 2, lineWidth: 1, axisLabelVisible: false, title: "start" });
   eChart.timeScale().fitContent();
 }
 
@@ -908,24 +1147,24 @@ async function loadCandles(b, key) {
   if (key !== dKey) return;
   if (!data || data.error || !data.bars || !data.bars.length) { cmsg((data && data.error) || "Pro tenhle symbol nejsou data."); return; }
   cmsg("");
-  cChart = LightweightCharts.createChart($("candles"), theme());
+  cChart = LightweightCharts.createChart($("candles"), chartTheme({ grid: { vertLines: { color: "#1a1b1e" }, horzLines: { color: "#1a1b1e" } } }));
   const bars = data.bars.map(x => ({ ...x, time: x.t + TZ })).sort((a, z) => a.time - z.time);
-  const keyHtml = [], gain = "#22e39b", loss = "#ff5470", ink = "#e6edf7", c = col(b.name);
+  const keyHtml = [], ink = "#eceef1", c = col(b.name);
   let main;
   if (data.kind === "line") {
-    main = cChart.addAreaSeries({ lineColor: c, topColor: c + "55", bottomColor: c + "05", lineWidth: 2, priceFormat: { type: "price", precision: 3, minMove: 0.001 } });
+    main = cChart.addAreaSeries({ lineColor: c, topColor: c + "44", bottomColor: c + "05", lineWidth: 2, priceFormat: { type: "price", precision: 3, minMove: 0.001 } });
     main.setData(bars.map(x => ({ time: x.time, value: x.c })));
   } else {
     const minP = Math.min(...bars.map(x => x.l)), prec = minP < 0.0001 ? 10 : minP < 0.01 ? 7 : minP < 1 ? 5 : 2;
-    main = cChart.addCandlestickSeries({ upColor: gain, downColor: loss, borderVisible: false, wickUpColor: gain, wickDownColor: loss,
+    main = cChart.addCandlestickSeries({ upColor: UP, downColor: DN, borderVisible: false, wickUpColor: UP, wickDownColor: DN,
       priceFormat: { type: "price", precision: prec, minMove: Math.pow(10, -prec) } });
     main.setData(bars.map(x => ({ time: x.time, open: x.o, high: x.h, low: x.l, close: x.c })));
     if (bars.some(x => x.v)) {
       const vol = cChart.addHistogramSeries({ priceFormat: { type: "volume" }, priceScaleId: "", lastValueVisible: false, priceLineVisible: false });
-      vol.priceScale().applyOptions({ scaleMargins: { top: .82, bottom: 0 } });
-      vol.setData(bars.map(x => ({ time: x.time, value: x.v || 0, color: x.c >= x.o ? "rgba(34,227,155,.28)" : "rgba(255,84,112,.28)" })));
+      vol.priceScale().applyOptions({ scaleMargins: { top: .84, bottom: 0 } });
+      vol.setData(bars.map(x => ({ time: x.time, value: x.v || 0, color: x.c >= x.o ? "rgba(10,172,35,.3)" : "rgba(220,60,61,.3)" })));
     }
-    const pal = [c, "#8b98ad", "#ffb547", "#22d3ee"];
+    const pal = [c, "#a3a8b1", "#d28e05", "#00a888"];
     Object.entries(data.lines || {}).forEach(([name, pts], i) => {
       const ls = cChart.addLineSeries({ color: pal[i % pal.length], lineWidth: 1, lineStyle: i > 1 ? 2 : 0, priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false });
       ls.setData(pts.map(([t, v]) => ({ time: t + TZ, value: v })).filter(p => p.time >= bars[0].time));
@@ -937,17 +1176,17 @@ async function loadCandles(b, key) {
   const mk = [];
   for (const t of (b.bot_trades || []).filter(t => t.symbol === dSym)) {
     const short = t.side === "short", a = snap(toT(t.opened)), z = snap(toT(t.closed));
-    if (a) mk.push({ time: a, position: short ? "aboveBar" : "belowBar", color: "#7c8cff", shape: short ? "arrowDown" : "arrowUp", text: short ? "short" : "nákup" });
-    if (z) mk.push({ time: z, position: short ? "belowBar" : "aboveBar", color: t.pnl >= 0 ? gain : loss, shape: short ? "arrowUp" : "arrowDown", text: sgn(t.ret) });
+    if (a) mk.push({ time: a, position: short ? "aboveBar" : "belowBar", color: "#a3a8b1", shape: short ? "arrowDown" : "arrowUp", text: short ? "short" : "nákup" });
+    if (z) mk.push({ time: z, position: short ? "belowBar" : "aboveBar", color: t.pnl >= 0 ? UP : DN, shape: short ? "arrowUp" : "arrowDown", text: sgn(t.ret) });
   }
   const pos = b.positions.find(p => p.symbol === dSym);
   if (pos) {
     const a = snap(toT(pos.opened));
     if (a) mk.push({ time: a, position: pos.side === "short" ? "aboveBar" : "belowBar", color: c, shape: pos.side === "short" ? "arrowDown" : "arrowUp", text: "otevřeno" });
     main.createPriceLine({ price: pos.chart_entry, color: ink, lineStyle: 2, lineWidth: 1, title: "vstup" });
-    if (pos.chart_stop) main.createPriceLine({ price: pos.chart_stop, color: loss, lineStyle: 0, lineWidth: 1, title: "stop" });
-    if (pos.chart_target) main.createPriceLine({ price: pos.chart_target, color: gain, lineStyle: 0, lineWidth: 1, title: "cíl" });
-    keyHtml.push(`<span><i class="dash" style="border-color:${ink}"></i>vstup</span><span><i style="border-color:${loss}"></i>stop</span>` + (pos.chart_target ? `<span><i style="border-color:${gain}"></i>cíl</span>` : ""));
+    if (pos.chart_stop) main.createPriceLine({ price: pos.chart_stop, color: DN, lineStyle: 0, lineWidth: 1, title: "stop" });
+    if (pos.chart_target) main.createPriceLine({ price: pos.chart_target, color: UP, lineStyle: 0, lineWidth: 1, title: "cíl" });
+    keyHtml.push(`<span><i class="dash" style="border-color:${ink}"></i>vstup</span><span><i style="border-color:${DN}"></i>stop</span>` + (pos.chart_target ? `<span><i style="border-color:${UP}"></i>cíl</span>` : ""));
   }
   mk.sort((a, z) => a.time - z.time); main.setMarkers(mk);
   keyHtml.push(`<span>▲▼ nákupy a prodeje (číslo = výsledek)</span><span>grafy: <a href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView</a></span>`);
@@ -955,81 +1194,23 @@ async function loadCandles(b, key) {
   const n = bars.length; cChart.timeScale().setVisibleLogicalRange({ from: Math.max(0, n - 160), to: n + 3 });
 }
 
-// ---------------------------------------------------------------- stránky
-function pageData(raw) {
-  // Stíny / Ostatní boti: stejný dashboard, jen s boty té stránky (součty, grafy i obchody se počítají jen z nich)
-  if (page === "research") return raw;
-  const bots = (raw.bots || []).filter(b => fam(b) === page);
-  const names = new Set(bots.map(b => b.name));
-  return { ...raw, bots, trades: (raw.trades || []).filter(t => names.has(t.bot)), eval: (raw.eval || []).filter(e => names.has(e.bot)) };
-}
-function setPage(p) {
-  page = p; try { localStorage.setItem("page", p); } catch (e) {}
-  tradeFilter = "Vše"; dBot = null;
-  if (RAW) { S = pageData(RAW); render(); }
-}
-function renderPages() {
-  $("pages").querySelectorAll("button").forEach(b => { b.setAttribute("aria-pressed", b.dataset.p === page); b.onclick = () => setPage(b.dataset.p); });
-  $("pageResearch").hidden = page !== "research";
-  $("pagePortfolio").hidden = page !== "portfolio";
-  $("pageBots").hidden = page === "research" || (page === "portfolio" && !(S && S.bots && S.bots.length));
-  document.querySelectorAll("[data-only]").forEach(el => el.hidden = el.dataset.only !== page);
-  $("heroLbl").textContent = { stin: "Hodnota Stínů", portfolio: "Hodnota portfolia" }[page] || "Hodnota ostatních botů";
-}
-const R_GROUP = { trhy: "Akciové trhy", sektory: "Sektor", "přístavy": "Bezpečné přístavy a suroviny", krypto: "Krypto" };
-function trendCell(x) { return x == null ? "<td>–</td>" : `<td class="${x ? "pos" : "neg"}">${x ? "↑ nad" : "↓ pod"}</td>`; }
-function renderPortfolio() {
-  const P = (RAW && RAW.portfolio) || {}, L = (RAW && RAW.longtest) || {};
-  $("pfstate").textContent = P.active ? "obchoduje na papíře" : P.passed === false ? "neprošlo testem - neobchoduje" : "čeká na dlouhodobý test";
-  const T = Object.entries(P.targets || {}).sort((a, z) => z[1] - a[1]);
-  const parts = [["jádro 50 %", "celý americký trh (ITOT), když roste; jinak krátké státní dluhopisy (SHV)"],
-    ["rotace 30 %", "3 nejsilnější ETF (akcie, technologie, svět, zlato, dluhopisy, nemovitosti, suroviny), jen když rostou"],
-    ["pojistka 20 %", "zlato (IAU) a střední dluhopisy (VGIT), každé jen ve vlastním růstovém trendu"],
-    ["brzda", "když trh divoce kolísá, akcie se zmenší (nejvýš na polovinu) a peníze jdou do bezpečných dluhopisů"]];
-  $("pfcards").innerHTML = `<div class="idea ${P.passed ? "příležitost" : P.passed === false ? "opatrnost" : "trh"}"><span class="k">pravidlo 7</span><b>${esc(P.verdict || "čeká na dlouhodobý test")}</b>
-      <p class="r">Test běží na serveru jednou denně (asi 6 let historie, s poplatky a skluzem).</p></div>` +
-    parts.map(([k, v]) => `<div class="idea trh"><span class="k">${esc(k)}</span><p>${esc(v)}</p></div>`).join("") +
-    (T.length ? `<div class="idea trh"><span class="k">rozložení ${esc(P.week || "")}</span><p>${T.map(([s, w]) => `<b style="display:inline">${esc(s)}</b> ${(w * 100).toFixed(0)} %`).join(" · ")}</p>` +
-      (P.scale < 1 ? `<p class="r">⚠️ brzda: akcie jen na ${(P.scale * 100).toFixed(0)} %</p>` : "") + `</div>` : "");
-  const rows = ["Portfolio", "S&P 500", "Kompas", "Sokol", "Spořič", "Bitcoin"].filter(n => L[n]);
-  $("pfcompare").innerHTML = rows.length ? `<table><thead><tr><th class="l">Kdo</th><th>Ročně</th><th>Celkem</th><th>Největší propad</th><th>Sharpe</th></tr></thead><tbody>` +
-    rows.map(n => { const r = L[n]; return `<tr${n === "Portfolio" ? ' style="font-weight:700"' : ""}><td class="l">${esc(n)}${n === "S&P 500" || n === "Bitcoin" ? " <span class=\"muted\">(jen držet)</span>" : ""}</td>
-      <td class="${cls(r.cagr)}">${sgn(r.cagr)}</td><td class="${cls(r.return)}">${sgn(r["return"], 0)}</td><td class="neg">${sgn(-r.max_dd, 0)}</td><td>${r.sharpe ?? "–"}</td></tr>`; }).join("") + `</tbody></table>` +
-    (L.Portfolio ? "" : `<div class="empty">Portfolio v testu ještě není - spočítá se při nejbližším běhu laboratoře (do 6 h).</div>`) : `<div class="empty">Dlouhodobý test se zatím nenačetl.</div>`;
-}
-function renderResearch() {
-  const R = (RAW && RAW.research) || {};
-  $("rinfo").textContent = R.generated ? "aktualizováno " + ago(R.generated) + (R.errors && R.errors.length ? ` · ${R.errors.length} zdrojů nedostupných` : "") : "první přehled se počítá (do pár minut po startu)…";
-  $("rideas").innerHTML = (R.ideas || []).map(i => `<div class="idea ${esc(i.kind)}"><span class="k">${esc(i.kind)}</span><b>${esc(i.title)}</b><p>${esc(i.why)}</p><p class="r">⚠️ ${esc(i.risk)}</p></div>`).join("") || `<div class="empty">Zatím žádná data.</div>`;
-  const M = (R.markets || []).slice().sort((a, z) => (z.momentum ?? -9) - (a.momentum ?? -9));
-  $("rmarkets").innerHTML = M.length ? `<table><thead><tr><th class="l">Co</th><th class="l">Skupina</th><th>Cena</th><th>Týden</th><th>Měsíc</th><th>3 měs.</th><th>12 měs.</th><th>Dlouhý trend</th><th>Od maxima</th></tr></thead><tbody>` +
-    M.map(m => `<tr><td class="l"><b>${esc(m.symbol)}</b> <span class="muted">${esc(m.name)}</span></td><td class="l t">${esc(R_GROUP[m.group] || m.group)}</td><td>${price(m.price)}</td>` +
-      ["r1w", "r1m", "r3m", "r12m"].map(k => `<td class="${m[k] == null ? "" : cls(m[k])}">${sgn(m[k])}</td>`).join("") + trendCell(m.above200) + `<td class="${cls(m.from_high)}">${sgn(m.from_high)}</td></tr>`).join("") + `</tbody></table>` : `<div class="empty">Ceny se načítají…</div>`;
-  const MA = Object.values(R.macro || {});
-  $("rmacro").innerHTML = MA.length ? `<table><thead><tr><th class="l">Ukazatel</th><th>Teď</th><th>Před měsícem</th><th>Před rokem</th><th class="l">Ke dni</th></tr></thead><tbody>` +
-    MA.map(m => `<tr><td class="l">${esc(m.name)}</td><td><b>${m.value}</b> ${esc(m.unit)}</td><td>${m.m1 ?? "–"}</td><td>${m.y1 ?? "–"}</td><td class="l">${esc(m.date)}</td></tr>`).join("") + `</tbody></table>` : `<div class="empty">Ekonomická data se načítají…</div>`;
-  const ST = R.stocks || [];
-  $("rstocks").innerHTML = ST.length ? `<table><thead><tr><th class="l">Firma</th><th>Cena</th><th>Měsíc</th><th>6 měs.</th><th>12 měs.</th><th>Dlouhý trend</th><th>RSI 14</th><th>Od maxima</th></tr></thead><tbody>` +
-    ST.map(m => `<tr><td class="l"><b>${esc(m.symbol)}</b></td><td>${price(m.price)}</td>` + ["r1m", "r6m", "r12m"].map(k => `<td class="${m[k] == null ? "" : cls(m[k])}">${sgn(m[k])}</td>`).join("") +
-      trendCell(m.above200) + `<td>${m.rsi14 == null ? "–" : m.rsi14.toFixed(0)}</td><td class="${cls(m.from_high)}">${sgn(m.from_high)}</td></tr>`).join("") + `</tbody></table>` : `<div class="empty">Firmy se načítají…</div>`;
-  $("rnews").innerHTML = (R.news || []).map(n => `<div class="ev" style="grid-template-columns:96px 1fr"><time>${n.time ? tm(n.time) : ""}</time><span><b>${esc(n.source)}:</b> ${n.url ? `<a href="${esc(n.url)}" target="_blank" rel="noopener">${esc(n.title)}</a>` : esc(n.title)}</span></div>`).join("") || `<div class="empty">Zprávy se načítají…</div>`;
-}
-
 // ---------------------------------------------------------------- hlavní smyčka
 function render() {
   try { renderPages(); } catch (e) { console.error("pages", e); }
-  if (page === "research") { try { renderHeader(); } catch (e) {} try { renderResearch(); } catch (e) { console.error("research", e); } return; }
+  try { renderHeader(); } catch (e) { console.error("header", e); }
+  if (page === "research") { try { renderResearch(); } catch (e) { console.error("research", e); } painted = true; return; }
   if (page === "portfolio") {
     try { renderPortfolio(); } catch (e) { console.error("portfolio", e); }
-    if (!S || !S.bots || !S.bots.length) { try { renderHeader(); } catch (e) {} return; }
+    if (!S || !S.bots || !S.bots.length) { painted = true; return; }
   }
-  if (!S || !S.bots || !S.bots.length) { $("chips").innerHTML = `<span class="chip">Kolonie se rozjíždí…</span>`; return; }
-  const steps = [renderHeader, renderHero, renderKpis, renderGroups, renderRace, renderPerf, renderDonut, renderHisto, renderHeat,
+  if (!S || !S.bots) return;
+  const steps = [renderHero, renderScatter, renderBots, renderPerf, renderAlloc, renderDaily, renderHisto, renderClock,
     renderPositions, renderEvents, renderRadar, renderLongtest, renderTrades, renderEval, () => renderDetail()];
   for (const f of steps) { try { f(); } catch (e) { console.error(f.name, e); } }   // chyba v jedné části nesmí shodit celý dashboard
-  observe();
-  painted = true;                                   // animace "nakreslení" jen při prvním načtení, ne každých 15 s
+  painted = true;                                   // animace jen při prvním vykreslení stránky, ne každých 15 s
 }
+let rz = 0;
+addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => { if (RAW) { const p = painted; painted = true; render(); painted = p; } }, 200); });
 
 async function load() {
   if (window.__SAMPLE__) { RAW = window.__SAMPLE__; S = pageData(RAW); render(); return; }
@@ -1041,7 +1222,7 @@ async function load() {
 }
 load();
 if (!window.__SAMPLE__) setInterval(load, 15000);
-setInterval(() => S && renderHeader(), 10000);
+setInterval(() => RAW && renderHeader(), 10000);
 </script>
 </body>
 </html>
