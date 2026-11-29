@@ -9,6 +9,7 @@ import pandas as pd
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 os.environ.setdefault("STATE_DIR", tempfile.mkdtemp())
 # testy nikdy nesmí volat placené ani skutečné služby
+os.environ["RESEARCH_OFF"] = "1"                          # stránka Výzkum v testech nestahuje FRED ani zprávy
 for _k in ("XAI_API_KEY", "YOUTUBE_API_KEY", "REDDIT_CLIENT_ID", "REDDIT_CLIENT_SECRET", "COINGECKO_API_KEY"):
     os.environ[_k] = ""
 
@@ -837,7 +838,9 @@ def test_live_colony_ticks():
     import json
     from colony.dashboard import _jsonable
     snap = json.loads(json.dumps(c.snapshot(now), default=_jsonable))
-    assert len(snap["bots"]) == 15
+    assert len(snap["bots"]) == 18                    # + 3 klony Stína (29. 11. 2026)
+    assert sorted(b["name"] for b in snap["bots"] if b["family"] == "stin") == ["Stín", "Stín Opatrný", "Stín Rychlý", "Stín Velký"]
+    assert "research" in snap
     assert all("kronika" in b and "lessons" in b for b in snap["bots"])
     assert os.path.exists(os.path.join(config.STATE_DIR, "kronika.txt"))     # hodinový přehled kroniky vznikl
     assert all(isinstance(ok, bool) for e in snap["eval"] for _, ok in e["checks"])
@@ -856,7 +859,8 @@ def test_live_colony_ticks():
     assert "TokCool" in c2.degen.cooldown and "TokOld" not in c2.degen.cooldown, c2.degen.cooldown
     assert "TokL" in c2.lovec.cooldown                # pauza po prodeji přežije restart
     assert [w.name for w in c2.wallets] == ["Orbit", "Trendy", "Memec", "Vlna", "Šeptač", "Medvěd", "Kapitán", "Kompas", "Lev", "Sokol", "Spořič",
-                                          "Degen II", "Lovec", "Stín", "Věštec", "Degen"]
+                                          "Degen II", "Lovec", "Stín", "Stín Opatrný", "Stín Rychlý", "Stín Velký",
+                                          "Věštec", "Degen"]
     assert abs(sum(w.equity() for w in c2.wallets) - sum(w.equity() for w in c.wallets) - 796.78) < 1e-6
     snap2 = c2.snapshot(datetime.now(timezone.utc))
     assert not [b for b in snap2["bots"] if b["name"] == "Degen"]        # mrtví boti v dashboardu nejsou
@@ -1575,6 +1579,134 @@ def test_retired_orbit_sends_no_watch_message():
     assert live.Colony.orbit_watch_msg(c) is None
     c.retired, orbit.wallet.status = {}, "DEAD"
     assert live.Colony.orbit_watch_msg(c) is None
+
+
+def test_shadow_clones_have_own_settings_and_names():
+    """Klony Stína (29. 11. 2026): každý jiné nastavení, vlastní peněženka a hlášky pod svým jménem.
+    Stín Velký obchoduje jen velké coiny - meme coin s krásným signálem ignoruje."""
+    from colony.agents.shadow import SHADOW_CLONES, ShadowCautious, ShadowFast, ShadowBig
+    names = [c.name for c in SHADOW_CLONES]
+    assert names == ["Stín Opatrný", "Stín Rychlý", "Stín Velký"] and len(set(names)) == 3
+    assert ShadowCautious.risk_per_trade < ShadowAgent.risk_per_trade and ShadowCautious.max_positions < ShadowAgent.max_positions
+    assert ShadowFast.max_hold_h < ShadowAgent.max_hold_h and ShadowFast.atr_mult < ShadowAgent.atr_mult
+    assert "BTC/USD" in ShadowBig.only and "BONK/USD" not in ShadowBig.only
+    start = pd.Timestamp("2026-01-01", tz="UTC")
+    n = 24 * 8
+    rng = np.random.default_rng(3)
+    close = 100 * np.exp(np.cumsum(np.r_[np.zeros(80), rng.normal(-0.003, 0.008, n - 80)]))
+    idx = pd.date_range(start, periods=n, freq="60min", tz="UTC")
+    full = pd.DataFrame({"open": close * 1.001, "high": close * 1.004, "low": close * 0.996,
+                         "close": close, "volume": 1000.0}, index=idx)
+
+    class D:
+        upto = 100
+        def bars(self, syms, minutes, start, crypto=False):
+            return {s: full.iloc[:self.upto] for s in syms}
+    d = D()
+    fast, big = ShadowFast(d), ShadowBig(d)
+    assert fast.wallet.name == "Stín Rychlý" and fast.wallet is not big.wallet
+    msgs = []
+    for k in range(100, n):
+        d.upto = k
+        now = (idx[k - 1] + pd.Timedelta(minutes=61)).to_pydatetime()
+        fast.tick(now, "neutral", msgs.append, ["BONK/USD"])
+        big.tick(now, "neutral", msgs.append, ["BONK/USD"])
+    assert fast.wallet.trades and all("Stín Rychlý (simulace)" in m for m in msgs), msgs[:3]
+    assert not big.wallet.trades and not big.wallet.lots          # meme coin Stín Velký nebere
+    assert all(t["closed"] for t in fast.wallet.trades)
+    held = [(datetime.fromisoformat(t["closed"]) - datetime.fromisoformat(t["opened"])).total_seconds() / 3600
+            for t in fast.wallet.trades]
+    assert max(held) <= ShadowFast.max_hold_h + 1, held          # Rychlý drží nejvýš den
+
+
+def test_lab_multiyear_tests_shadow_clones():
+    """Klony jdou do víceletého testu stejným přehráním jako Stín (pravidlo 7 - ať je vidět, jestli je to štěstí)."""
+    import lab
+    from colony.agents.shadow import SHADOW_CLONES
+    for c in SHADOW_CLONES:
+        assert c.name in lab.MULTIYEAR_ONLY and lab.MULTIYEAR_ONLY[c.name][0] is c
+
+
+def _daily(n, drift, seed=1, end="2026-11-27"):
+    rng = np.random.default_rng(seed)
+    idx = pd.date_range(end=pd.Timestamp(end, tz="UTC"), periods=n, freq="D")
+    c = 100 * np.exp(np.cumsum(rng.normal(drift, 0.01, n)))
+    return pd.DataFrame({"open": c, "high": c * 1.01, "low": c * 0.99, "close": c, "volume": 1e6}, index=idx)
+
+
+def test_research_describe_macro_news_and_ideas():
+    from colony import research as R
+    now = datetime(2026, 11, 29, tzinfo=timezone.utc)
+    up, down = R.describe(_daily(400, 0.002), now), R.describe(_daily(400, -0.002, seed=2), now)
+    assert up["above200"] is True and up["r12m"] > 0 and up["momentum"] > 0
+    assert down["above200"] is False and down["r12m"] < 0
+    assert R.describe(_daily(10, 0.0), now) is None                 # málo dat -> nic
+    # FRED: "." = chybějící den, inflace jako meziroční změna indexu
+    csv = "observation_date,CPIAUCSL\n" + "\n".join(f"{2024 + (m // 12)}-{m % 12 + 1:02d}-01,{100 * 1.003 ** m:.4f}" for m in range(30))
+    infl = R.macro_from_csv(csv, "yoy")
+    assert abs(infl["value"] - (1.003 ** 12 - 1) * 100) < 0.05 and infl["y1"] is not None
+    dgs = R.macro_from_csv("DATE,DGS10\n2026-11-25,4.1\n2026-11-26,.\n2026-11-27,4.2\n")
+    assert dgs["value"] == 4.2 and dgs["date"] == "2026-11-27"
+    assert R.macro_from_csv("nesmysl") is None or R.macro_from_csv("nesmysl")["value"] is None
+    rss = "<rss><channel><item><title>Fed holds rates</title><link>https://x/1</link><pubDate>Fri, 27 Nov 2026 14:00:00 GMT</pubDate></item><item><title></title></item></channel></rss>"
+    news = R.parse_rss(rss, "CNBC")
+    assert news == [{"title": "Fed holds rates", "source": "CNBC", "url": "https://x/1", "time": "2026-11-27T14:00:00+00:00"}]
+    assert R.parse_rss("<rozbité", "X") == []
+    markets = [{"symbol": "SPY", "group": "trhy", "name": "S&P 500", **down},
+               {"symbol": "XLE", "group": "sektory", "name": "Energie", **up},
+               {"symbol": "XLK", "group": "sektory", "name": "Technologie", **down}]
+    stocks = [{"symbol": "AAA", **up}, {"symbol": "BBB", **dict(up, rsi2=5.0)}]
+    macro = {"T10Y2Y": {"value": -0.3}, "VIXCLS": {"value": 30.0}}
+    I = R.ideas(markets, stocks, macro)
+    titles = " | ".join(i["title"] for i in I)
+    assert "pod 200denním" in titles and "Energie" in titles and "obrácená" in titles and "strach" in titles, titles
+    assert any("BBB" in i["why"] and i["kind"] == "příležitost" for i in I)
+    assert all(i["kind"] in ("trh", "příležitost", "opatrnost") and i["why"] and i["risk"] for i in I)
+
+
+def test_research_build_survives_dead_sources():
+    """Výzkum nesmí spadnout, když nějaký zdroj nejde - jen to zapíše do chyb. Ukládá JSON i text pro hlášení."""
+    from colony import research as R
+
+    class Data:
+        def bars(self, syms, minutes, start, crypto=False):
+            assert minutes == 1440
+            return {s: _daily(400, 0.001, seed=i) for i, s in enumerate(syms)}
+
+    class Resp:
+        def __init__(self, text): self.text = text
+        def raise_for_status(self): pass
+
+    class Sess:
+        headers = {}
+        def get(self, url, params=None, timeout=None):
+            if "fred" in url:
+                return Resp("DATE,X\n2026-10-01,3.0\n2026-11-01,2.5\n")
+            raise ConnectionError("offline")
+
+    path = os.path.join(tempfile.mkdtemp(), "research.json")
+    r = R.Research(Data(), Sess(), path=path)
+    st = r.build(datetime(2026, 11, 29, tzinfo=timezone.utc))
+    assert {m["symbol"] for m in st["markets"]} >= {"SPY", "XLK", "GLD", "BTC/USD"}
+    assert st["stocks"] and st["stocks"][0]["r6m"] >= st["stocks"][-1]["r6m"]
+    assert st["macro"]["FEDFUNDS"]["value"] == 2.5
+    assert st["news"] == [] and any("zprávy" in e for e in st["errors"]) and st["ideas"]
+    old = os.environ.pop("RESEARCH_OFF", None)
+    try:
+        assert r.maybe_refresh(background=False) and os.path.exists(path)
+        assert "VÝZKUM" in open(os.path.join(os.path.dirname(path), "research.txt")).read()
+        assert not r.maybe_refresh(background=False)                 # podruhé až za 2 h
+        assert R.Research(Data(), Sess(), path=path).snapshot()["markets"]      # po restartu se načte ze souboru
+    finally:
+        if old is not None:
+            os.environ["RESEARCH_OFF"] = old
+
+
+def test_dashboard_has_pages_for_shadows_others_and_research():
+    html = open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "colony", "web", "dashboard.html")).read()
+    for needle in ('data-p="stin"', 'data-p="other"', 'data-p="research"', 'id="pageResearch"', 'id="pageBots"',
+                   "function pageData", "function renderResearch"):
+        assert needle in html, needle
 
 
 if __name__ == "__main__":

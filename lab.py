@@ -19,7 +19,7 @@ import os
 from datetime import datetime, timedelta, timezone
 
 from colony import config, multiyear, shadowtest
-from colony.agents.shadow import ShadowAgent
+from colony.agents.shadow import ShadowAgent, SHADOW_CLONES
 from colony.agents.base import Executor
 from colony.agents.strategies import OrbitAgent, TrendAgent, WaveAgent, BearAgent
 from colony.broker import SimBroker
@@ -59,6 +59,7 @@ MIN_TRADES = 8
 # bot v plusu (listopad 2026) - je to štěstí v propadu, nebo to funguje i jindy?
 MULTIYEAR_ONLY = {
     "Stín": (ShadowAgent, [{"atr_mult": 2.5}, {"atr_mult": 2.0}, {"atr_mult": 3.0, "max_hold_h": 48}]),
+    **{c.name: (c, [{}]) for c in SHADOW_CLONES},          # klony Stína (29. 11. 2026) - každý se svým nastavením
 }
 
 
@@ -127,7 +128,7 @@ def long_test(data_api) -> list[str]:
 def multi_year(data_api, majors, memes, budget_s):
     """Víceletý test (colony/multiyear.py): data po čtvrtletích, postup se ukládá, pokračuje příště."""
     def fetch(cls, params, s, e, cache):
-        if cls is ShadowAgent:                          # Stín: hodinové krypto + S&P 500 na náladu trhu
+        if issubclass(cls, ShadowAgent):                # Stín a klony: hodinové krypto + S&P 500 na náladu trhu
             if "shadow" not in cache:
                 syms = list(dict.fromkeys(list(majors) + list(memes)))
                 frames = data_api.bars(syms, 60, s - timedelta(days=20), e, crypto=True)
@@ -147,8 +148,8 @@ def multi_year(data_api, majors, memes, budget_s):
         return cache[key]
 
     def run_one(cls, params, data, s, e):
-        if cls is ShadowAgent:
-            ag = ShadowAgent(None)
+        if issubclass(cls, ShadowAgent):
+            ag = cls(None)
             for k, v in params.items():
                 setattr(ag, k, v)
             r = score(shadowtest.simulate(ag, data["frames"], data["spy"], s, e, data["universe"]))

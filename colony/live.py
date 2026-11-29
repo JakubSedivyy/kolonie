@@ -14,7 +14,7 @@ from .agents.base import Executor, BarAgent
 from .agents.strategies import (OrbitAgent, TrendAgent, MemeAgent, WaveAgent, WhisperAgent, BearAgent, CaptainAgent,
                                 RotationAgent, LeaderAgent, DipAgent, SaverAgent)
 from .agents.degen import DegenAgent, HunterAgent
-from .agents.shadow import ShadowAgent
+from .agents.shadow import ShadowAgent, SHADOW_CLONES
 from .broker import AlpacaBroker
 from .indicators import ema
 from .market import AlpacaData, AlpacaAssets, DexScreener
@@ -26,6 +26,7 @@ from . import dashboard
 from .wallet import Wallet, utcnow, is_short
 from .memory import Memory, hour_bucket
 from .kronika import Kronika
+from .research import Research
 
 log = logging.getLogger("colony")
 PRAGUE = ZoneInfo("Europe/Prague")
@@ -57,7 +58,13 @@ class Colony:
         self.degen = DegenAgent(self.dex, radar=self.radar)
         self.lovec = HunterAgent(self.dex, radar=self.radar)
         self.stin = ShadowAgent(self.data)
+        self.stiny = [self.stin] + [c(self.data) for c in SHADOW_CLONES]   # Stín + pokusné klony (29. 11. 2026)
         self.oracle = OracleAgent(self.grok)
+        try:                                            # stránka Výzkum: vlastní klient dat (běží ve vlákně)
+            self.research = Research(AlpacaData())
+        except Exception as e:
+            log.warning("výzkum: %s", e)
+            self.research = Research(None)
         self.retired = dict(config.RETIRED)          # boti, kteří mají odejít na hřbitov
         self.lab, self._lab_mtime, self._lab_checked = {}, 0.0, 0.0
         self.memory = Memory(os.path.join(config.STATE_DIR, "memory.json"))
@@ -70,7 +77,7 @@ class Colony:
         self._kronika_hour = ""
         self._skip_told: set = set()
         self.graveyard: list[Wallet] = []          # mrtví boti, kteří už nemají agenta (např. původní Degen)
-        for ag in (self.degen, self.lovec, self.stin):
+        for ag in (self.degen, self.lovec, *self.stiny):
             ag.memory = self.memory
             ag.kronika = self.kronika
         self.mood, self.mood_at = "neutral", None
@@ -98,9 +105,12 @@ class Colony:
         except Exception as e:
             log.warning("save po obchodu: %s", e)
 
+    def all_agents(self) -> list:
+        return self.bar_agents + [self.degen, self.lovec, *self.stiny, self.oracle]
+
     @property
     def wallets(self) -> list[Wallet]:
-        return [a.wallet for a in self.bar_agents] + [self.degen.wallet, self.lovec.wallet, self.stin.wallet, self.oracle.wallet] + self.graveyard
+        return [a.wallet for a in self.bar_agents] + [self.degen.wallet, self.lovec.wallet] + [a.wallet for a in self.stiny] + [self.oracle.wallet] + self.graveyard
 
     def save(self):
         st = {"wallets": {w.name: w.to_dict() for w in self.wallets}, "last_bar": self.last_bar,
@@ -127,7 +137,7 @@ class Colony:
             return
         st = json.load(open(self.state_path))
         names = set()
-        for a in self.bar_agents + [self.degen, self.lovec, self.stin, self.oracle]:
+        for a in self.all_agents():
             names.add(a.name)
             if a.name in st["wallets"]:
                 a.wallet = Wallet.from_dict(st["wallets"][a.name])
@@ -468,7 +478,7 @@ class Colony:
 
     def retire_bots(self, now):
         """Boti ze seznamu config.RETIRED prodají pozice a odejdou na hřbitov (historie zůstane)."""
-        for a in self.bar_agents + [self.degen, self.lovec, self.stin, self.oracle]:
+        for a in self.all_agents():
             why, w = self.retired.get(a.name), a.wallet
             if not why or w.status == "DEAD":
                 continue
@@ -483,7 +493,7 @@ class Colony:
                          f"{st['trades']} obchodů, úspěšnost {st['win_rate']*100:.0f} %.")
 
     def check_survival(self, now):
-        agents = self.bar_agents + [self.degen, self.lovec, self.stin, self.oracle]
+        agents = self.all_agents()
         for a in agents:
             w = a.wallet
             if w.status == "DEAD":
@@ -594,6 +604,10 @@ class Colony:
                 log.info("radar: %s", top)
         except Exception as e:
             log.warning("radar: %s", e)
+        try:
+            self.research.maybe_refresh()
+        except Exception as e:
+            log.warning("výzkum: %s", e)
         for a in self.bar_agents:
             try:
                 self.run_bar_agent(a, now)
@@ -614,9 +628,14 @@ class Colony:
                 log.exception("%s: %s", sim.name, e)
         try:                                           # Stín si sám hlídá hodinové svíčky
             uni = list(dict.fromkeys((self.ctx.get("crypto_majors") or []) + (self.ctx.get("crypto_memes") or [])))
-            self.stin.tick(now, self.mood, self.tg.send, uni, paused=self.paused)
         except Exception as e:
             log.exception("stín: %s", e)
+            uni = []
+        for st in self.stiny:
+            try:
+                st.tick(now, self.mood, self.tg.send, uni, paused=self.paused)
+            except Exception as e:
+                log.exception("%s: %s", st.name, e)
         if int(time.time() // 30) % 20 == 1:           # Věštec každých ~10 minut
             try:
                 self.oracle.tick(now, self.tg.send, paused=self.paused)
@@ -635,7 +654,7 @@ class Colony:
         dashboard.publish(self.snapshot(now))
 
     def snapshot(self, now):
-        agents = self.bar_agents + [self.degen, self.lovec, self.stin, self.oracle]
+        agents = self.all_agents()
         agents = [a for a in agents if a.wallet.status != "DEAD"]     # mrtví boti v dashboardu nejsou (historie zůstává v datech)
         bots = []
         since14 = (now - timedelta(days=14)).isoformat()
@@ -658,7 +677,7 @@ class Colony:
                             "chart_entry": l.meta.get("p0", l.entry),
                             "chart_stop": l.meta.get("stop_px", l.stop) if l.stop else None,
                             "chart_target": l.meta.get("target_px") if l.meta.get("side") == "short" else l.target})
-            bots.append({**s, "asset_class": w.asset_class, "desc": (a.__doc__ or "").strip().split("\n")[0],
+            bots.append({**s, "asset_class": w.asset_class, "family": getattr(a, "family", "other"), "desc": (a.__doc__ or "").strip().split("\n")[0],
                          "start": w.start, "cash": w.cash, "born": w.born, "died": w.died, "age_days": age,
                          "days_left": max(0, config.profit_deadline(w.name) - age), "curve": w.equity_curve[-600:],
                          "positions": pos, "simulated": w.asset_class in ("degen", "dexmeme", "short", "predict"),
@@ -698,7 +717,7 @@ class Colony:
                              for n, v in (self.lab.get("bots") or {}).items()}},
                 "eval": [{"bot": w.name, "ok": ok, "checks": c} for w in self.wallets if w.name in live_names
                          for ok, c in [report.evaluate(w, 0)]],
-                "bench": self.bench, "longtest": longtest}
+                "bench": self.bench, "longtest": longtest, "research": self.research.snapshot()}
 
     # ------------------------------------------------------------------ grafy pro dashboard
     TF = {"5": 5, "15": 15, "60": 60, "1440": 1440}
@@ -712,7 +731,7 @@ class Colony:
                 syms += a.universe(self.ctx)[:4]
             except Exception:
                 pass
-        elif a is self.stin:
+        elif a in self.stiny:
             syms += (self.ctx.get("crypto_majors") or ["BTC/USD", "ETH/USD"])[:3]
         return list(dict.fromkeys(syms))[:10]
 
@@ -723,7 +742,7 @@ class Colony:
         return next((t.get("pair") for t in reversed(a.wallet.trades) if t["symbol"] == symbol and t.get("pair")), None)
 
     def candles(self, bot: str, symbol: str, tf: str) -> dict:
-        a = next((x for x in self.bar_agents + [self.degen, self.lovec, self.stin, self.oracle] if x.name == bot), None)
+        a = next((x for x in self.all_agents() if x.name == bot), None)
         if a is None:
             return {"error": "neznámý bot"}
         if a in (self.degen, self.lovec):                       # DEX: GeckoTerminal OHLCV podle poolu

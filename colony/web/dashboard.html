@@ -252,6 +252,15 @@ footer { font-size: 12px; color: var(--dim); text-align: center; padding-top: 6p
 @keyframes tout { to { opacity: 0; transform: translateX(30px) } }
 canvas.fx { position: fixed; inset: 0; pointer-events: none; z-index: 60 }
 
+/* ---------- stránky: Stíny / Ostatní boti / Výzkum ---------- */
+.pages { margin: 0 0 18px; font-size: 14px }
+.pages button { padding: 8px 16px; font-size: 14px }
+.rgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px }
+.idea { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; background: rgba(148, 163, 184, .04); border-left: 3px solid #8b98ad }
+.idea.příležitost { border-left-color: #22e39b } .idea.opatrnost { border-left-color: #ff5470 } .idea.trh { border-left-color: #7c8cff }
+.idea b { display: block; margin-bottom: 4px } .idea .k { font: 600 10.5px var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted) }
+.idea p { margin: 4px 0 0; font-size: 13px } .idea .r { color: var(--muted); font-size: 12px }
+.research-note { color: var(--muted); font-size: 12.5px; margin: -4px 0 14px }
 @media (prefers-reduced-motion: reduce) {
   .aurora i, .ticker .track, .live-dot, .status.work i { animation: none }
   .spark .ln { animation: none; stroke-dashoffset: 0 } .reveal { opacity: 1; transform: none; transition: none }
@@ -273,10 +282,37 @@ canvas.fx { position: fixed; inset: 0; pointer-events: none; z-index: 60 }
     <div class="chips" id="chips"></div>
   </header>
   <div id="banner" class="banner" hidden></div>
+  <nav class="tabs pages" id="pages" role="group" aria-label="Stránka">
+    <button type="button" data-p="stin">🥷 Stíny</button><button type="button" data-p="other">🤖 Ostatní boti</button><button type="button" data-p="research">🔎 Výzkum</button>
+  </nav>
+  <div id="pageResearch" hidden>
+    <section class="card reveal in">
+      <div class="card-h"><h2><span class="ic">💡</span>Body k zamyšlení</h2><span class="hint" id="rinfo"></span></div>
+      <div class="research-note">Fakta a signály z dat, ne investiční doporučení. Žádný bot podle toho neobchoduje - rozhoduješ ty.</div>
+      <div class="rgrid" id="rideas"></div>
+    </section>
+    <section class="card reveal in">
+      <div class="card-h"><h2><span class="ic">🌍</span>Trhy, sektory, bezpečné přístavy a krypto</h2><span class="hint">seřazeno podle síly (průměr 3/6/12 měsíců)</span></div>
+      <div class="tablewrap" id="rmarkets"></div>
+    </section>
+    <section class="card reveal in">
+      <div class="card-h"><h2><span class="ic">🏦</span>Ekonomika USA</h2><span class="hint">zdroj: FRED (centrální databáze USA)</span></div>
+      <div class="tablewrap" id="rmacro"></div>
+    </section>
+    <section class="card reveal in">
+      <div class="card-h"><h2><span class="ic">🏢</span>Velké firmy</h2><span class="hint">seřazeno podle růstu za 6 měsíců</span></div>
+      <div class="tablewrap" id="rstocks"></div>
+    </section>
+    <section class="card reveal in">
+      <div class="card-h"><h2><span class="ic">📰</span>Zprávy z ekonomiky</h2><span class="hint">CNBC · MarketWatch · Yahoo Finance</span></div>
+      <div class="feed" id="rnews"></div>
+    </section>
+  </div>
+  <div id="pageBots">
 
   <section class="card hero reveal" aria-label="Přehled kolonie">
     <div>
-      <div class="lbl">Hodnota kolonie</div>
+      <div class="lbl" id="heroLbl">Hodnota kolonie</div>
       <div class="big num" id="total">–</div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><span class="delta" id="totalDelta"></span><span class="hint" id="totalSub"></span></div>
       <div class="hero-stats" id="heroStats"></div>
@@ -365,7 +401,7 @@ canvas.fx { position: fixed; inset: 0; pointer-events: none; z-index: 60 }
     </section>
   </div>
 
-  <section class="card reveal" id="ltSection">
+  <section class="card reveal" id="ltSection" data-only="other">
     <div class="card-h"><h2><span class="ic">🧪</span>Dlouhodobý test na historii</h2><span class="hint" id="ltinfo"></span></div>
     <div class="tablewrap" id="longtest"></div>
   </section>
@@ -380,6 +416,7 @@ canvas.fx { position: fixed; inset: 0; pointer-events: none; z-index: 60 }
     <div class="evalg" id="eval"></div>
   </section>
 
+  </div>
   <footer>Obnovuje se každých 15 s · jen pro čtení (ovládání přes Telegram) · papírové obchody, žádné finanční poradenství</footer>
 </div>
 <div class="toasts" id="toasts" aria-live="polite"></div>
@@ -405,6 +442,9 @@ const price = p => p == null ? "–" : p >= 1000 ? p.toLocaleString("cs-CZ", { m
 const tm = iso => new Date(iso).toLocaleString("cs-CZ", { day: "numeric", month: "numeric", hour: "2-digit", minute: "2-digit" });
 const hhmm = iso => new Date(iso).toLocaleTimeString("cs-CZ", { hour: "2-digit", minute: "2-digit" });
 const cls = x => x >= 0 ? "pos" : "neg";
+let page = "stin", RAW = null;
+try { page = localStorage.getItem("page") || "stin"; } catch (e) {}
+const isStin = b => (b.family || (String(b.name).startsWith("Stín") ? "stin" : "other")) === "stin";
 let painted = false, S = null, prevEq = {}, seenEv = null, tradeFilter = "Vše", hidden = new Set(), heroRange = "all", heroChart = null, perfChart = null;
 try { tradeFilter = localStorage.getItem("tf") || "Vše"; hidden = new Set(JSON.parse(localStorage.getItem("hid") || "[]")); heroRange = localStorage.getItem("hr") || "all"; } catch (e) {}
 
@@ -904,8 +944,50 @@ async function loadCandles(b, key) {
   const n = bars.length; cChart.timeScale().setVisibleLogicalRange({ from: Math.max(0, n - 160), to: n + 3 });
 }
 
+// ---------------------------------------------------------------- stránky
+function pageData(raw) {
+  // Stíny / Ostatní boti: stejný dashboard, jen s boty té stránky (součty, grafy i obchody se počítají jen z nich)
+  if (page === "research") return raw;
+  const bots = (raw.bots || []).filter(b => page === "stin" ? isStin(b) : !isStin(b));
+  const names = new Set(bots.map(b => b.name));
+  return { ...raw, bots, trades: (raw.trades || []).filter(t => names.has(t.bot)), eval: (raw.eval || []).filter(e => names.has(e.bot)) };
+}
+function setPage(p) {
+  page = p; try { localStorage.setItem("page", p); } catch (e) {}
+  tradeFilter = "Vše"; dBot = null;
+  if (RAW) { S = pageData(RAW); render(); }
+}
+function renderPages() {
+  $("pages").querySelectorAll("button").forEach(b => { b.setAttribute("aria-pressed", b.dataset.p === page); b.onclick = () => setPage(b.dataset.p); });
+  $("pageResearch").hidden = page !== "research";
+  $("pageBots").hidden = page === "research";
+  document.querySelectorAll("[data-only]").forEach(el => el.hidden = el.dataset.only !== page);
+  $("heroLbl").textContent = page === "stin" ? "Hodnota Stínů" : "Hodnota ostatních botů";
+}
+const R_GROUP = { trhy: "Akciové trhy", sektory: "Sektor", "přístavy": "Bezpečné přístavy a suroviny", krypto: "Krypto" };
+function trendCell(x) { return x == null ? "<td>–</td>" : `<td class="${x ? "pos" : "neg"}">${x ? "↑ nad" : "↓ pod"}</td>`; }
+function renderResearch() {
+  const R = (RAW && RAW.research) || {};
+  $("rinfo").textContent = R.generated ? "aktualizováno " + ago(R.generated) + (R.errors && R.errors.length ? ` · ${R.errors.length} zdrojů nedostupných` : "") : "první přehled se počítá (do pár minut po startu)…";
+  $("rideas").innerHTML = (R.ideas || []).map(i => `<div class="idea ${esc(i.kind)}"><span class="k">${esc(i.kind)}</span><b>${esc(i.title)}</b><p>${esc(i.why)}</p><p class="r">⚠️ ${esc(i.risk)}</p></div>`).join("") || `<div class="empty">Zatím žádná data.</div>`;
+  const M = (R.markets || []).slice().sort((a, z) => (z.momentum ?? -9) - (a.momentum ?? -9));
+  $("rmarkets").innerHTML = M.length ? `<table><thead><tr><th class="l">Co</th><th class="l">Skupina</th><th>Cena</th><th>Týden</th><th>Měsíc</th><th>3 měs.</th><th>12 měs.</th><th>Dlouhý trend</th><th>Od maxima</th></tr></thead><tbody>` +
+    M.map(m => `<tr><td class="l"><b>${esc(m.symbol)}</b> <span class="muted">${esc(m.name)}</span></td><td class="l t">${esc(R_GROUP[m.group] || m.group)}</td><td>${price(m.price)}</td>` +
+      ["r1w", "r1m", "r3m", "r12m"].map(k => `<td class="${m[k] == null ? "" : cls(m[k])}">${sgn(m[k])}</td>`).join("") + trendCell(m.above200) + `<td class="${cls(m.from_high)}">${sgn(m.from_high)}</td></tr>`).join("") + `</tbody></table>` : `<div class="empty">Ceny se načítají…</div>`;
+  const MA = Object.values(R.macro || {});
+  $("rmacro").innerHTML = MA.length ? `<table><thead><tr><th class="l">Ukazatel</th><th>Teď</th><th>Před měsícem</th><th>Před rokem</th><th class="l">Ke dni</th></tr></thead><tbody>` +
+    MA.map(m => `<tr><td class="l">${esc(m.name)}</td><td><b>${m.value}</b> ${esc(m.unit)}</td><td>${m.m1 ?? "–"}</td><td>${m.y1 ?? "–"}</td><td class="l">${esc(m.date)}</td></tr>`).join("") + `</tbody></table>` : `<div class="empty">Ekonomická data se načítají…</div>`;
+  const ST = R.stocks || [];
+  $("rstocks").innerHTML = ST.length ? `<table><thead><tr><th class="l">Firma</th><th>Cena</th><th>Měsíc</th><th>6 měs.</th><th>12 měs.</th><th>Dlouhý trend</th><th>RSI 14</th><th>Od maxima</th></tr></thead><tbody>` +
+    ST.map(m => `<tr><td class="l"><b>${esc(m.symbol)}</b></td><td>${price(m.price)}</td>` + ["r1m", "r6m", "r12m"].map(k => `<td class="${m[k] == null ? "" : cls(m[k])}">${sgn(m[k])}</td>`).join("") +
+      trendCell(m.above200) + `<td>${m.rsi14 == null ? "–" : m.rsi14.toFixed(0)}</td><td class="${cls(m.from_high)}">${sgn(m.from_high)}</td></tr>`).join("") + `</tbody></table>` : `<div class="empty">Firmy se načítají…</div>`;
+  $("rnews").innerHTML = (R.news || []).map(n => `<div class="ev" style="grid-template-columns:96px 1fr"><time>${n.time ? tm(n.time) : ""}</time><span><b>${esc(n.source)}:</b> ${n.url ? `<a href="${esc(n.url)}" target="_blank" rel="noopener">${esc(n.title)}</a>` : esc(n.title)}</span></div>`).join("") || `<div class="empty">Zprávy se načítají…</div>`;
+}
+
 // ---------------------------------------------------------------- hlavní smyčka
 function render() {
+  try { renderPages(); } catch (e) { console.error("pages", e); }
+  if (page === "research") { try { renderHeader(); } catch (e) {} try { renderResearch(); } catch (e) { console.error("research", e); } return; }
   if (!S || !S.bots || !S.bots.length) { $("chips").innerHTML = `<span class="chip">Kolonie se rozjíždí…</span>`; return; }
   const steps = [renderHeader, renderHero, renderKpis, renderGroups, renderRace, renderPerf, renderDonut, renderHisto, renderHeat,
     renderPositions, renderEvents, renderRadar, renderLongtest, renderTrades, renderEval, () => renderDetail()];
@@ -915,11 +997,11 @@ function render() {
 }
 
 async function load() {
-  if (window.__SAMPLE__) { S = window.__SAMPLE__; render(); return; }
+  if (window.__SAMPLE__) { RAW = window.__SAMPLE__; S = pageData(RAW); render(); return; }
   try {
     const r = await fetch("api/state", { cache: "no-store" });
     if (!r.ok) throw new Error(r.status);
-    S = await r.json(); render();
+    RAW = await r.json(); S = pageData(RAW); render();
   } catch (e) { const b = $("banner"); b.hidden = false; b.textContent = "Nepodařilo se načíst data z kolonie. Zkouším znovu…"; }
 }
 load();

@@ -22,6 +22,7 @@ from ..wallet import mirror  # noqa: F401  (zrcadlová cena shortu - účetnictv
 
 
 class ShadowAgent:
+    """STÍN - sází na pokles krypta (short, jen simulace): vydělává, když coin padá."""
     name = "Stín"
     asset_class = "short"
     crypto = True
@@ -32,6 +33,8 @@ class ShadowAgent:
     atr_mult = 2.5
     max_hold_h = 72
     funding_8h = 0.0001
+    only: tuple = ()          # prázdné = všechny coiny z kolonie; jinak jen tyhle (klon Stín Velký)
+    family = "stin"
     memory = None
     kronika = None
 
@@ -83,6 +86,8 @@ class ShadowAgent:
         if self.last_bar == boundary.isoformat() or (now - boundary.to_pydatetime()).total_seconds() < 20:
             return
         self.last_bar = boundary.isoformat()
+        if self.only:                                    # klon jen na velké coiny (BTC, ETH...)
+            universe = [s for s in universe if s in self.only]
         syms = list(dict.fromkeys(list(universe) + list(w.lots)))
         if not syms:
             return
@@ -118,7 +123,7 @@ class ShadowAgent:
                 if why:
                     funding = self.funding_8h * held_h / 8
                     t = w.close(sym, p * (1 + funding), why, now=now)   # funding = za držení shortu se platí
-                    notify(f"{'✅' if t['pnl'] > 0 else '🔻'} Stín (simulace) uzavřel short {sym}: "
+                    notify(f"{'✅' if t['pnl'] > 0 else '🔻'} {self.name} (simulace) uzavřel short {sym}: "
                            f"{t['pnl']:+.2f} $ ({t['ret']*100:+.1f} %) - {why}")
                 continue
             prices[sym] = p
@@ -145,6 +150,34 @@ class ShadowAgent:
             w.open(sym, qty, p, stop=p * (1 - stop_pct), reason=why, now=now,
                    meta={"stop_px": p * (1 + stop_pct), "trail": stop_pct, "low": p, "side": "short",
                          "features": feats, "sim": True})
-            notify(f"🐻 Stín (simulace) otevřel short {sym} za ${usd:.0f} @ {p:.6g}, stop {p*(1+stop_pct):.6g} - {why}")
+            notify(f"🐻 {self.name} (simulace) otevřel short {sym} za ${usd:.0f} @ {p:.6g}, stop {p*(1+stop_pct):.6g} - {why}")
         # ceny otevřených pozic, které nepřišly v datech, nech beze změny
         w.mark({s: v for s, v in prices.items() if s in w.lots}, now)
+
+
+# ---------------------------------------------------------------------- klony Stína
+# Na přání Jakuba 29. 11. 2026: tři pokusné klony s jiným nastavením (výjimka z pravidla 7 - jen simulace,
+# Stín v pětiletém testu NEPROŠEL; klony jdou taky do víceletého testu, ať je vidět, jestli je to jen štěstí).
+class ShadowCautious(ShadowAgent):
+    """STÍN OPATRNÝ - jako Stín, ale poloviční sázky, max 2 pozice, širší stop a kratší držení."""
+    name = "Stín Opatrný"
+    max_positions = 2
+    risk_per_trade = 0.005
+    atr_mult = 3.0
+    max_hold_h = 48
+
+
+class ShadowFast(ShadowAgent):
+    """STÍN RYCHLÝ - jako Stín, ale těsnější stop a pozici drží nejvýš den."""
+    name = "Stín Rychlý"
+    atr_mult = 2.0
+    max_hold_h = 24
+
+
+class ShadowBig(ShadowAgent):
+    """STÍN VELKÝ - jako Stín, ale jen na velkých coinech (BTC, ETH, SOL, XRP...), žádné meme coiny."""
+    name = "Stín Velký"
+    only = ("BTC/USD", "ETH/USD", "SOL/USD", "XRP/USD", "LTC/USD", "BCH/USD", "LINK/USD", "AVAX/USD", "DOT/USD", "ADA/USD")
+
+
+SHADOW_CLONES = (ShadowCautious, ShadowFast, ShadowBig)

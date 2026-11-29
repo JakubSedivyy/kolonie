@@ -19,6 +19,13 @@ Majitel: Jakub (píše česky, neformálně). Odpovídej česky, srozumitelně, 
   Výsledek na konci `lab.txt`. Od 22. 11. v něm je i Stín (`lab.MULTIYEAR_ONLY`, přehrání `colony/shadowtest.py`).
 - V dlouhodobém testu jsou od 22. 11. i dva kandidáti, kteří ŽIVĚ NEOBCHODUJÍ: Lev-50 (Lev na 50 největších firmách
   ke konci 2021 - bez zkreslení dnešními hvězdami) a Želva (týdenní trend BTC/ETH). Do kolonie jen když projdou (pravidlo 7).
+- KLONY STÍNA (od 29. 11. 2026 na přání Jakuba, výjimka z pravidla 7 - jen simulace): Stín Opatrný (poloviční sázky,
+  max 2 pozice), Stín Rychlý (těsnější stop, drží max 24 h), Stín Velký (jen BTC/ETH/SOL... bez meme coinů).
+  `colony/agents/shadow.py` (`SHADOW_CLONES`), jdou i do víceletého testu (`lab.MULTIYEAR_ONLY`). Jakub byl upozorněn,
+  že Stín v pětiletém testu prodělal 99,9 % a vydělává jen při pádu krypta. Ostatní boti zůstávají.
+- DASHBOARD má 3 stránky: Stíny / Ostatní boti / Výzkum. VÝZKUM (`colony/research.py`, každé ~2 h ve vlákně):
+  trhy, sektory, zlato/dluhopisy, krypto (Alpaca), velké firmy, ekonomika z FRED, zprávy z RSS a "body k zamyšlení"
+  (pravidla, ne doporučení; žádný bot podle nich neobchoduje). Textová verze v `reports/vyzkum.txt`.
 - `stav.txt` končí řádkem SROVNÁNÍ S TRHEM (kolonie vs. jen držet S&P 500 a bitcoin od startu).
 - Vyřazení boti: `config.RETIRED` (Memec, Lovec od 16. 11. 2026; Šeptač, Kapitán, Věštec od 21. 11. 2026; Orbit, Trendy, Vlna, Medvěd
   od 22. 11. 2026 po pětiletém testu - vše na přání Jakuba). Laboratoř vyřazené boty neladí (`lab.active_variants()`).
@@ -40,7 +47,7 @@ Majitel: Jakub (píše česky, neformálně). Odpovídej česky, srozumitelně, 
    (u krypta než držení bitcoinu). Krátké výsledky z papíru nestačí.
 
 ## Denní kontrola (naplánovaná úloha)
-1. Přečti `reports/stav.txt`, `chyby.txt`, `sync.log`, `lab.txt`, `kronika.txt` (stínové obchody: jak by dopadly
+1. Přečti `reports/stav.txt`, `chyby.txt`, `sync.log`, `lab.txt`, `vyzkum.txt` (chyby zdrojů na konci), `kronika.txt` (stínové obchody: jak by dopadly
    nekoupené signály - ukazuje, které filtry pomáhají a které škodí) a `pamet.json` (co se boti naučili -
    `colony/memory.py`; když paměť něco zakazuje opakovaně, zvaž úpravu strategie přímo v kódu).
 2. Oprav chyby z logu (výpadky zdrojů, výjimky).
