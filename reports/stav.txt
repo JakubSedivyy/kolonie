@@ -20,6 +20,8 @@ Spořič [ALIVE] $991.36 (-0.86 %) | obchodů 0, úspěšnost 0 %, PF 0.00, max 
    otevřeno IBIT: nákup 36.3648, teď 33.805 (-7.0 %) - pravidelné spoření: první týdenní nákup
    otevřeno VOO: nákup 675.173, teď 668.75 (-1.0 %) - pravidelné spoření: první týdenní nákup
 
+Portfolio [ALIVE] $1000.00 (+0.00 %) | obchodů 0, úspěšnost 0 %, PF 0.00, max propad 0.0 %, poplatky $0.0
+
 Degen II [ALIVE] $995.99 (-0.40 %) | obchodů 5, úspěšnost 40 %, PF 0.77, max propad 1.0 %, poplatky $1.49
    2026-11-04T23:14 GTA·7F8B: +4.31 $ (+28.5 %) cíl zisku
    2026-11-05T01:16 GTA·7F8B: -4.11 $ (-27.1 %) stop-loss
@@ -27,29 +29,28 @@ Degen II [ALIVE] $995.99 (-0.40 %) | obchodů 5, úspěšnost 40 %, PF 0.77, max
    2026-11-05T22:31 COGE·8UQd: +4.71 $ (+31.1 %) cíl zisku
    2026-11-10T03:01 OnlyCats·BAft: -3.70 $ (-24.4 %) stop-loss
 
-Stín [ALIVE] $1035.73 (+3.57 %) | obchodů 66, úspěšnost 47 %, PF 1.19, max propad 10.4 %, poplatky $18.86
-   SHORT ETH/USD: prodáno za 1665.02, teď 1663.13 (+0.1 %) - sestupný trend, -2.2 % za 24 h · paměť: podobné obchody +0.6 % -> sázk
-   SHORT BTC/USD: prodáno za 59869.3, teď 60050.8 (-0.3 %) - sestupný trend, -2.2 % za 24 h
+Stín [ALIVE] $1037.08 (+3.71 %) | obchodů 66, úspěšnost 47 %, PF 1.19, max propad 10.4 %, poplatky $18.86
+   SHORT ETH/USD: prodáno za 1665.02, teď 1656.33 (+0.5 %) - sestupný trend, -2.2 % za 24 h · paměť: podobné obchody +0.6 % -> sázk
+   SHORT BTC/USD: prodáno za 59869.3, teď 60000.4 (-0.2 %) - sestupný trend, -2.2 % za 24 h
    2026-11-26T01:00 AAVE/USD: -1.44 $ (-1.0 %) stop-loss
    2026-11-26T12:00 CRV/USD: -10.26 $ (-4.0 %) stop-loss
    2026-11-27T05:00 TRUMP/USD: -10.08 $ (-9.1 %) stop-loss
    2026-11-28T08:00 BAT/USD: -2.28 $ (-1.0 %) stop-loss
    2026-11-29T14:00 BONK/USD: +2.37 $ (+0.9 %) trailing stop
 
-Stín Opatrný [ALIVE] $1000.62 (+0.06 %) | obchodů 0, úspěšnost 0 %, PF 0.00, max propad 0.0 %, poplatky $0.04
-   SHORT TRUMP/USD: prodáno za 0.731484, teď 0.724337 (+1.0 %) - sestupný trend, -2.4 % za 24 h
+Stín Opatrný [ALIVE] $1000.82 (+0.08 %) | obchodů 0, úspěšnost 0 %, PF 0.00, max propad 0.0 %, poplatky $0.04
+   SHORT TRUMP/USD: prodáno za 0.731484, teď 0.722112 (+1.3 %) - sestupný trend, -2.4 % za 24 h
 
-Stín Rychlý [ALIVE] $1001.86 (+0.19 %) | obchodů 0, úspěšnost 0 %, PF 0.00, max propad 0.0 %, poplatky $0.12
-   SHORT TRUMP/USD: prodáno za 0.731484, teď 0.724337 (+1.0 %) - sestupný trend, -2.4 % za 24 h
+Stín Rychlý [ALIVE] $1002.47 (+0.25 %) | obchodů 0, úspěšnost 0 %, PF 0.00, max propad 0.0 %, poplatky $0.12
+   SHORT TRUMP/USD: prodáno za 0.731484, teď 0.722112 (+1.3 %) - sestupný trend, -2.4 % za 24 h
 
 Stín Velký [ALIVE] $1000.00 (+0.00 %) | obchodů 0, úspěšnost 0 %, PF 0.00, max propad 0.0 %, poplatky $0.0
 
-CELKEM (živí boti) $8965.88 z $9000 (-0.38 %)
+CELKEM (živí boti) $9968.04 z $10000 (-0.32 %)
 HŘBITOV: Orbit ($1001, 2 obch.), Trendy ($996, 12 obch.), Memec ($993, 39 obch.), Vlna ($976, 14 obch.), Šeptač ($999, 0 obch.), Medvěd ($935, 18 obch.), Kapitán ($999, 0 obch.), Lovec ($965, 10 obch.), Věštec ($999, 0 obch.)
-SROVNÁNÍ S TRHEM od 2026-11-02 (kdyby se jen drželo): S&P 500 -3.1 %, bitcoin -23.6 %
+SROVNÁNÍ S TRHEM od 2026-11-02 (kdyby se jen drželo): S&P 500 -3.1 %, bitcoin -22.9 %
 
 POSLEDNÍ UDÁLOSTI:
-   2026-11-27T21:00:53+00:00 🐻 Stín (simulace) otevřel short ETH/USD za $275 @ 1665.86, stop 1732.49 - sestupný trend, -2.2 % za 24 h · paměť: podobné obchody +0.6
    2026-11-27T21:15:14+00:00 📊 Denní souhrn 27.11. · nálada trhu: risk_off
 💀 Orbit: $1000.91 (+0.1 %) · 2 obch. · úspěšnost 50 % · PF 2.33 · ✝ vyřazen na přání Jak
    2026-11-28T03:00:41+00:00 🐻 Stín (simulace) otevřel short BTC/USD za $261 @ 59899.2, stop 62295.2 - sestupný trend, -2.2 % za 24 h
@@ -66,5 +67,6 @@ POSLEDNÍ UDÁLOSTI:
    2026-11-29T16:11:05+00:00 🐻 Stín Rychlý (simulace) otevřel short TRUMP/USD za $203 @ 0.73185, stop 0.767948 - sestupný trend, -2.4 % za 24 h
    2026-11-29T16:40:17+00:00 🐣 Kolonie startuje (papírový účet). Boti: Orbit, Trendy, Memec, Vlna, Šeptač, Medvěd, Kapitán, Kompas, Lev, Sokol, Spořič, Degen II, L
    2026-11-29T17:26:17+00:00 🐣 Kolonie startuje (papírový účet). Boti: Orbit, Trendy, Memec, Vlna, Šeptač, Medvěd, Kapitán, Kompas, Lev, Sokol, Spořič, Degen II, L
+   2026-11-29T18:26:33+00:00 💼 Společné portfolio prošlo dlouhodobým testem (PROŠEL ✅ celkem +41 % (propad 11 %) vs. S&P 500 +63 % (propad 24 %)) a začíná obchodov
 
 GROK (radar trendů): Grok odmítl klíč, pauza do 2026-11-29T23:26 - HTTP 400: {"code":"invalid-argument","error":"Incorrect API key provided. You can obtain an API key 
