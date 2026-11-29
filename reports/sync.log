@@ -1,10 +1,6 @@
 
 [notice] A new release of pip is available: 26.2.2 -> 26.3
 [notice] To update, run: /root/colony/.venv/bin/python3 -m pip install --upgrade pip
-2026-11-16T13:44:00Z nasazena verze 6f2106f: Memec a Lovec na hřbitov, 4 noví dlouhodobí boti (Kompas, Lev, Sokol, Spořič)
-
-[notice] A new release of pip is available: 26.2.2 -> 26.3
-[notice] To update, run: /root/colony/.venv/bin/python3 -m pip install --upgrade pip
 2026-11-16T21:32:46Z nasazena verze 3c7e11a: Kompas: hodnocení ETF podle kalendáře (odolné vůči dírám v datech IEX)
 
 [notice] A new release of pip is available: 26.2.2 -> 26.3
@@ -58,3 +54,7 @@
 [notice] A new release of pip is available: 26.2.2 -> 26.3
 [notice] To update, run: /root/colony/.venv/bin/python3 -m pip install --upgrade pip
 2026-11-29T16:40:16Z nasazena verze 206f702: Společné portfolio s hlídáním rizika + stránka Portfolio na dashboardu
+
+[notice] A new release of pip is available: 26.2.2 -> 26.3
+[notice] To update, run: /root/colony/.venv/bin/python3 -m pip install --upgrade pip
+2026-11-29T17:26:17Z nasazena verze 53261ea: Nový vzhled dashboardu: profesionální terminál s hustými grafy

@@ -1,7 +1,8 @@
 KRONIKA - posledních 7 dní (archiv od začátku: state/kronika.db)
-Celkem zapsáno: 860 signálů, 169 obchodů, 654 hodinových snímků radaru, 646 událostí
+Celkem zapsáno: 863 signálů, 169 obchodů, 655 hodinových snímků radaru, 648 událostí
 
 NEKOUPENÉ SIGNÁLY A JAK BY DOPADLY (stínové obchody):
+  Degen II  | paměť: když likvidita = do 150k $, prodělal j |   2x, vyhrálo by 1, průměr -35.3 %
   Degen II  | paměť: když likvidita = do 150k $, prodělal j |   2x, vyhrálo by 0, průměr -23.0 %
   Degen II  | paměť: když likvidita = do 150k $, prodělal j |   2x, vyhrálo by 1, průměr +7.0 %
   Degen II  | paměť: když likvidita = do 150k $, prodělal j |   2x, vyhrálo by 0, průměr -28.0 %
@@ -13,7 +14,6 @@ NEKOUPENÉ SIGNÁLY A JAK BY DOPADLY (stínové obchody):
   Degen II  | paměť: když stáří coinu = 6-24 h, prodělal js |   1x, vyhrálo by 0, průměr -28.0 %
   Degen II  | paměť: když stáří coinu = 6-24 h, prodělal js |   1x, vyhrálo by 1, průměr +27.0 %
   Degen II  | paměť: když likvidita = do 150k $, prodělal j |   1x, vyhrálo by 0, průměr -7.7 %
-  Degen II  | paměť: když likvidita = do 150k $, prodělal j |   1x, vyhrálo by 0, průměr -90.0 %
   Degen II  | paměť: když likvidita = do 150k $, prodělal j |   1x, vyhrálo by 0, průměr -90.0 %
   Degen II  | paměť: když likvidita = do 150k $, prodělal j |   1x, vyhrálo by 0, průměr -10.3 %
   Degen II  | paměť: když likvidita = do 150k $, prodělal j |   1x, vyhrálo by 0, průměr -90.0 %
@@ -31,4 +31,4 @@ UZAVŘENÉ OBCHODY:
   Stín      |  10 obchodů, 3 výher, průměr -2.2 %, celkem -42.32 $
 
 NEJČASTĚJŠÍ COINY NA RADARU:
-  BTC (168h), CATE (168h), PENGU (142h), PEARL (87h), ETH (71h), VVV (57h), HYPE (55h), ZYLO (53h), SOL (49h), MON (48h), SUI (46h), TRUMP (40h), TOSHI (40h), XRP (36h), WLFI (36h), USD1 (29h), PUMP (28h), ZEC (28h), PEI (26h), BONK (24h)
+  BTC (168h), CATE (168h), PENGU (142h), PEARL (86h), ETH (72h), VVV (57h), HYPE (55h), ZYLO (54h), SOL (49h), MON (48h), SUI (46h), TOSHI (41h), TRUMP (39h), WLFI (37h), XRP (36h), USD1 (29h), ZEC (28h), PUMP (27h), PEI (27h), BONK (24h)
