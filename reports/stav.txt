@@ -29,34 +29,34 @@ Degen II [ALIVE] $995.94 (-0.41 %) | obchodů 5, úspěšnost 40 %, PF 0.77, max
    2026-11-05T22:31 COGE·8UQd: +4.71 $ (+31.1 %) cíl zisku
    2026-11-10T03:01 OnlyCats·BAft: -3.70 $ (-24.4 %) stop-loss
 
-Stín [ALIVE] $1009.35 (+0.93 %) | obchodů 69, úspěšnost 45 %, PF 1.09, max propad 12.9 %, poplatky $19.99
-   SHORT ADA/USD: prodáno za 0.141779, teď 0.143929 (-1.5 %) - sestupný trend, -2.5 % za 24 h
-   SHORT AVAX/USD: prodáno za 6.30719, teď 6.39045 (-1.3 %) - sestupný trend, -2.3 % za 24 h
+Stín [ALIVE] $1012.03 (+1.20 %) | obchodů 69, úspěšnost 45 %, PF 1.09, max propad 12.9 %, poplatky $19.99
+   SHORT ADA/USD: prodáno za 0.141779, teď 0.14325 (-1.0 %) - sestupný trend, -2.5 % za 24 h
+   SHORT AVAX/USD: prodáno za 6.30719, teď 6.37055 (-1.0 %) - sestupný trend, -2.3 % za 24 h
    2026-11-28T08:00 BAT/USD: -2.28 $ (-1.0 %) stop-loss
    2026-11-29T14:00 BONK/USD: +2.37 $ (+0.9 %) trailing stop
    2026-11-29T19:00 BTC/USD: -3.47 $ (-1.3 %) stop-loss
    2026-11-29T19:00 ETH/USD: -0.84 $ (-0.3 %) stop-loss
    2026-11-30T09:00 CRV/USD: -12.86 $ (-3.8 %) stop-loss
 
-Stín Opatrný [ALIVE] $983.71 (-1.63 %) | obchodů 2, úspěšnost 0 %, PF 0.00, max propad 1.9 %, poplatky $0.73
-   SHORT TRUMP/USD: prodáno za 0.704863, teď 0.699157 (+0.8 %) - sestupný trend, -5.1 % za 24 h
+Stín Opatrný [ALIVE] $984.24 (-1.58 %) | obchodů 2, úspěšnost 0 %, PF 0.00, max propad 1.9 %, poplatky $0.73
+   SHORT TRUMP/USD: prodáno za 0.704863, teď 0.697265 (+1.1 %) - sestupný trend, -5.1 % za 24 h
    2026-11-30T05:00 TRUMP/USD: -0.70 $ (-1.0 %) stop-loss
    2026-11-30T09:00 CRV/USD: -17.02 $ (-3.8 %) stop-loss
 
-Stín Rychlý [ALIVE] $986.78 (-1.32 %) | obchodů 2, úspěšnost 50 %, PF 0.21, max propad 2.4 %, poplatky $0.99
-   SHORT ADA/USD: prodáno za 0.141779, teď 0.143929 (-1.5 %) - sestupný trend, -2.5 % za 24 h
-   SHORT TRUMP/USD: prodáno za 0.704863, teď 0.699157 (+0.8 %) - sestupný trend, -5.1 % za 24 h
+Stín Rychlý [ALIVE] $989.08 (-1.09 %) | obchodů 2, úspěšnost 50 %, PF 0.21, max propad 2.4 %, poplatky $0.99
+   SHORT ADA/USD: prodáno za 0.141779, teď 0.14325 (-1.0 %) - sestupný trend, -2.5 % za 24 h
+   SHORT TRUMP/USD: prodáno za 0.704863, teď 0.697265 (+1.1 %) - sestupný trend, -5.1 % za 24 h
    2026-11-30T05:00 TRUMP/USD: +2.59 $ (+1.3 %) trailing stop
    2026-11-30T09:00 CRV/USD: -12.52 $ (-3.8 %) stop-loss
 
-Stín Velký [ALIVE] $981.42 (-1.86 %) | obchodů 1, úspěšnost 0 %, PF 0.00, max propad 2.1 %, poplatky $0.78
-   SHORT ADA/USD: prodáno za 0.141779, teď 0.143929 (-1.5 %) - sestupný trend, -2.5 % za 24 h
-   SHORT AVAX/USD: prodáno za 6.30719, teď 6.39045 (-1.3 %) - sestupný trend, -2.3 % za 24 h
+Stín Velký [ALIVE] $984.04 (-1.60 %) | obchodů 1, úspěšnost 0 %, PF 0.00, max propad 2.1 %, poplatky $0.78
+   SHORT ADA/USD: prodáno za 0.141779, teď 0.14325 (-1.0 %) - sestupný trend, -2.5 % za 24 h
+   SHORT AVAX/USD: prodáno za 6.30719, teď 6.37055 (-1.0 %) - sestupný trend, -2.3 % za 24 h
    2026-11-30T09:00 DOT/USD: -8.78 $ (-2.7 %) stop-loss
 
-CELKEM (živí boti) $9888.63 z $10000 (-1.11 %)
+CELKEM (živí boti) $9896.76 z $10000 (-1.03 %)
 HŘBITOV: Orbit ($1001, 2 obch.), Trendy ($996, 12 obch.), Memec ($993, 39 obch.), Vlna ($976, 14 obch.), Šeptač ($999, 0 obch.), Medvěd ($935, 18 obch.), Kapitán ($999, 0 obch.), Lovec ($965, 10 obch.), Věštec ($999, 0 obch.)
-SROVNÁNÍ S TRHEM od 2026-11-02 (kdyby se jen drželo): S&P 500 -3.1 %, bitcoin -24.1 %
+SROVNÁNÍ S TRHEM od 2026-11-02 (kdyby se jen drželo): S&P 500 -3.1 %, bitcoin -24.3 %
 
 POSLEDNÍ UDÁLOSTI:
    2026-11-29T23:00:55+00:00 🐻 Stín Rychlý (simulace) otevřel short ADA/USD za $332 @ 0.14185, stop 0.147524 - sestupný trend, -2.5 % za 24 h
