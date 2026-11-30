@@ -1,5 +1,5 @@
 KRONIKA - posledních 7 dní (archiv od začátku: state/kronika.db)
-Celkem zapsáno: 886 signálů, 171 obchodů, 661 hodinových snímků radaru, 663 událostí
+Celkem zapsáno: 886 signálů, 171 obchodů, 662 hodinových snímků radaru, 663 událostí
 
 NEKOUPENÉ SIGNÁLY A JAK BY DOPADLY (stínové obchody):
   Degen II  | paměť: když likvidita = do 150k $, prodělal j |   2x, vyhrálo by 1, průměr -35.3 %
@@ -7,7 +7,6 @@ NEKOUPENÉ SIGNÁLY A JAK BY DOPADLY (stínové obchody):
   Degen II  | paměť: když likvidita = do 150k $, prodělal j |   2x, vyhrálo by 1, průměr +7.0 %
   Degen II  | paměť: když likvidita = do 150k $, prodělal j |   2x, vyhrálo by 0, průměr -28.0 %
   Degen II  | paměť: když likvidita = do 150k $, prodělal j |   2x, vyhrálo by 1, průměr -4.0 %
-  Degen II  | paměť: když likvidita = do 150k $, prodělal j |   2x, vyhrálo by 1, průměr -6.1 %
   Degen II  | paměť: když stáří coinu = 6-24 h, prodělal js |   1x, vyhrálo by 1, průměr +0.6 %
   Degen II  | paměť: když stáří coinu = 6-24 h, prodělal js |   1x, vyhrálo by 0, průměr -8.9 %
   Degen II  | paměť: když stáří coinu = 6-24 h, prodělal js |   1x, vyhrálo by 1, průměr +2.8 %
@@ -26,6 +25,7 @@ NEKOUPENÉ SIGNÁLY A JAK BY DOPADLY (stínové obchody):
   Degen II  | paměť: když likvidita = do 150k $, prodělal j |   1x, vyhrálo by 1, průměr +4.7 %
   Degen II  | paměť: když likvidita = do 150k $, prodělal j |   1x, vyhrálo by 0, průměr -28.0 %
   Degen II  | paměť: když likvidita = do 150k $, prodělal j |   1x, vyhrálo by 0, průměr -21.8 %
+  Degen II  | paměť: když likvidita = do 150k $, prodělal j |   1x, vyhrálo by 0, průměr -28.0 %
   Stín      | plno pozic                                    |  21x, vyhrálo by 1, průměr -4.6 %
 
 UZAVŘENÉ OBCHODY:
@@ -34,4 +34,4 @@ UZAVŘENÉ OBCHODY:
   Stín      |  12 obchodů, 3 výher, průměr -2.0 %, celkem -46.62 $
 
 NEJČASTĚJŠÍ COINY NA RADARU:
-  BTC (168h), CATE (168h), PENGU (142h), PEARL (85h), ETH (72h), ZYLO (58h), HYPE (56h), VVV (55h), SOL (49h), MON (48h), TOSHI (47h), SUI (46h), WLFI (43h), XRP (34h), TRUMP (33h), PEI (32h), USD1 (30h), ZEC (28h), PUMP (27h), PUMPCHAN (27h)
+  BTC (168h), CATE (168h), PENGU (142h), PEARL (84h), ETH (71h), ZYLO (58h), HYPE (55h), VVV (55h), SOL (50h), MON (48h), TOSHI (48h), SUI (46h), WLFI (44h), TRUMP (34h), XRP (33h), PEI (32h), USD1 (30h), ZEC (27h), PUMP (27h), PUMPCHAN (27h)
