@@ -431,8 +431,9 @@ class Colony:
                 skip = "poplatky by sežraly zisk (stop moc blízko)"
             elif self.blacklist.get(s, 0) >= 2:
                 skip = "dnes už 2x stop-loss"
-            elif any(s in o.wallet.lots for o in self.bar_agents if o is not a):
-                skip = "coin drží kolega"            # na účtu se pozice nesmí míchat
+            elif any(s in o.wallet.lots and not (getattr(a, "may_share", False) and not short and not is_short(o.wallet.lots[s]))
+                     for o in self.bar_agents if o is not a):
+                skip = "coin drží kolega"            # na účtu se pozice nesmí míchat (výjimka: portfolio + nákup u obou)
             else:
                 ok, mem_mult, note = self.memory.judge(a.name, feats) if getattr(a, "use_memory", True) else (True, 1.0, "")
                 if not ok:
@@ -602,6 +603,30 @@ class Colony:
             self.tg.send("🧪 Laboratoř: nové nastavení botů\n" + "\n".join(msgs))
         self._lab_sig = sig
 
+    def fund_portfolio(self, now):
+        """Portfolio má kapitál PortfolioAgent.capital ($50 000 od 30. 11. 2026). Starší peněženku s $1000 dorovná
+        vkladem (start i hotovost se zvednou o stejnou částku, výnos se tím nezkreslí)."""
+        w, cap = self.portfolio.wallet, self.portfolio.capital
+        if self.portfolio not in self.bar_agents or w.start >= cap - 0.01:
+            return
+        d = cap - w.start
+        w.start += d; w.cash += d; w.day_start_equity += d; w.peak_equity += d
+        w.equity_curve = [(t, round(v + d, 2)) for t, v in w.equity_curve]
+        self.tg.send(f"💼 Portfolio dostalo vklad ${d:,.0f} - teď hospodaří s ${cap:,.0f}.".replace(",", " "))
+
+    def plan_portfolio(self, now):
+        """Týdenní plán portfolia spočítat hned (i o víkendu / před otevřením burzy), ať je na dashboardu vidět,
+        do čeho půjdou peníze. Nákupy pak proběhnou normálně při otevřené burze."""
+        pf = self.portfolio
+        if pf not in self.bar_agents or pf.week == pd.Timestamp(now).strftime("%G-%V"):
+            return
+        bars = self.data.bars(pf.universe(self.ctx), 1440, now - timedelta(days=pf.lookback_bars))
+        closed = {s: r[r.index + pd.Timedelta(days=1) <= pd.Timestamp(now)] for s, r in bars.items()}
+        pf.on_bars({s: r for s, r in closed.items() if len(r)}, now)
+        if getattr(pf, "news", ""):
+            self.tg.send(pf.news)
+            pf.news = ""
+
     def check_portfolio(self, now, force=False):
         """Jednou za hodinu: prošlo Portfolio dlouhodobým testem? Pak ho zapoj (jen jednou, pak už zůstává
         a o jeho osudu rozhodují pravidla přežití jako u ostatních)."""
@@ -616,7 +641,14 @@ class Colony:
         except Exception as e:
             log.warning("longtest.json: %s", e)
         self.portfolio_verdict = longtest_mod.rule7(lt, self.portfolio.name)
-        if self.portfolio in self.bar_agents or not self.portfolio_verdict[0]:
+        if self.portfolio in self.bar_agents:
+            self.fund_portfolio(now)
+            try:
+                self.plan_portfolio(now)
+            except Exception as e:
+                log.warning("plán portfolia: %s", e)
+            return
+        if not self.portfolio_verdict[0]:
             return
         self.portfolio.wallet.born = now.isoformat()
         self.bar_agents.append(self.portfolio)
@@ -759,6 +791,7 @@ class Colony:
                 "bench": self.bench, "longtest": longtest, "research": self.research.snapshot(),
                 "portfolio": {"active": self.portfolio in self.bar_agents, "passed": self.portfolio_verdict[0],
                               "verdict": self.portfolio_verdict[1], "targets": self.portfolio.targets, "picks": self.portfolio.picks,
+                              "research": self.portfolio.research_picks, "w_research": self.portfolio.w_research,
                               "scale": self.portfolio.scale, "week": self.portfolio.week,
                               "rules": (PortfolioAgent.__doc__ or "").strip()}}
 

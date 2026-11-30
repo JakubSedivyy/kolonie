@@ -28,6 +28,11 @@ Majitel: Jakub (píše česky, neformálně). Odpovídej česky, srozumitelně, 
   dorovnání při odchylce > 4 body (částečné prodeje `Executor.reduce` / `trim`). Je v dlouhodobém testu; do živé kolonie
   se zapojí SAMO, až projde pravidlem 7 (`Colony.check_portfolio`, `longtest.rule7`), peněženka vznikne až v den zapojení.
   Lhůta na zisk 90 dní jako ostatní dlouhodobí. Symboly se nesmí krýt s ostatními boty (společný účet).
+  Od 30. 11. 2026 (Jakub): kapitál $50 000 (`PortfolioAgent.capital`, starou peněženku dorovnal vklad `Colony.fund_portfolio`)
+  a 35 % VÝBĚR VELKÝCH FIREM podle průzkumu Clauda (`research_picks`: MSFT, GOOG, NVDA, META, AMZN, V, JPM, XOM, JNJ,
+  stejným dílem); zbytek pravidla ve stejném poměru. Výběr nejde poctivě testovat zpětně -> v dlouhodobém testu je vypnutý.
+  Portfolio smí koupit akcii, kterou drží jiný bot (`may_share`, jen nákupy). Plán se počítá hned (`plan_portfolio`).
+  Hranice smrti zůstává $800 (absolutně) - u $50 000 prakticky nedosažitelná; změna jen se souhlasem Jakuba.
 - DASHBOARD (od 29. 11. nový vzhled "terminál", IBM Plex, vlastní SVG grafy + Lightweight Charts; barvy botů pevné sloty `BOT_SLOT`,
   ověřené validátorem) má 4 stránky: Stíny / Ostatní boti / Portfolio / Výzkum (klávesy 1-4). VÝZKUM (`colony/research.py`, každé ~2 h ve vlákně):
   trhy, sektory, zlato/dluhopisy, krypto (Alpaca), velké firmy, ekonomika z FRED, zprávy z RSS a "body k zamyšlení"

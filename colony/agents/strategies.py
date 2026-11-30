@@ -870,8 +870,28 @@ class PortfolioAgent(DailyAgent):
     Brzda: když trh divoce kolísá (roční kolísavost ITOT za 60 dní nad 16 %), akciové části se úměrně zmenší
     (nejvýš na polovinu) a rozdíl jde do SHV. Dorovnává jen při odchylce přes 4 body - málo obchodů.
     ETF jsou rovnocenná Kompasovým, ale jiné značky (na společném účtu nesmí dva boti držet stejný symbol).
-    Obchodovat smí až po projití dlouhodobého testu (pravidlo 7) - do té doby jen v testu."""
+    Obchodovat smí až po projití dlouhodobého testu (pravidlo 7) - do té doby jen v testu.
+
+    Od 30. 11. 2026 (na přání Jakuba): kapitál $50 000 a 35 % jde do VÝBĚRU VELKÝCH FIREM podle průzkumu
+    (`research_picks`, stejným dílem; zbylých 65 % má pravidla výše ve stejném poměru). Výběr udělal Claude podle
+    čísel firem k 30. 11. 2026 - na historii se poctivě otestovat nedá (dnes víme, kdo je velký), proto v dlouhodobém
+    testu tuhle část nahrazuje celý trh. Brzda a nouzový stop -30 % platí i pro vybrané firmy."""
     name = "Portfolio"
+    capital = 50000.0
+    w_research = 0.35
+    may_share = True               # smí koupit i akcii, kterou drží jiný bot (např. Lev MSFT) - oba jen nakupují
+    # výběr 30. 11. 2026 (data FMP): kvalitní velké firmy z různých odvětví, rozumné ocenění, rostoucí zisky
+    research_picks = {
+        "MSFT": "Microsoft - čistá marže 41 %, zisk na akcii +31 %, cloud a AI; P/E ~26",
+        "GOOG": "Alphabet - P/E ~14, výnos z kapitálu 43 %, vyhledávání + cloud; po výprodeji AI −33 % od maxima",
+        "NVDA": "Nvidia - tržby +65 %, marže 62 %, P/E ~16; nejvíc kolísá (−38 % od maxima)",
+        "META": "Meta - tržby +22 %, P/E ~21; velké investice do AI",
+        "AMZN": "Amazon - zisk na akcii +29 %, cloud AWS; teď hodně investuje (volné peníze záporné)",
+        "V": "Visa - čistá marže 51 %, výnos z kapitálu 65 %, platby po celém světě",
+        "JPM": "JPMorgan - největší banka USA, P/E ~13,5, dividenda ~2 %",
+        "XOM": "Exxon - energie, nejvyšší volné peníze (6,6 %), skoro bez dluhu; dividenda ~2,6 %",
+        "JNJ": "Johnson & Johnson - zdravotnictví, obranná firma, dividenda ~1,9 %",
+    }
     core, safe = "ITOT", "SHV"
     # stejné druhy jako Kompas (VTI, XLK, VEA, VWO, GLD, TLT, IEF, VNQ, DBC), jen jiní správci
     basket = ["ITOT", "VGT", "IEFA", "IEMG", "IAU", "VGLT", "VGIT", "XLRE", "PDBC"]
@@ -888,7 +908,12 @@ class PortfolioAgent(DailyAgent):
     gated = True                   # živě až po projití dlouhodobého testu (pravidlo 7)
 
     def __init__(self, wallet=None):
+        if wallet is None:
+            from ..wallet import Wallet
+            c = self.capital
+            wallet = Wallet(self.name, self.asset_class, cash=c, start=c, day_start_equity=c, peak_equity=c)
         super().__init__(wallet)
+        self.research_picks = dict(type(self).research_picks)   # dlouhodobý test ji vypne (= {})
         self.targets: dict[str, float] = {}
         self.week, self.month = "", ""
         self.picks: list[str] = []
@@ -896,7 +921,7 @@ class PortfolioAgent(DailyAgent):
         self._sym = ""
 
     def universe(self, ctx):
-        return list(dict.fromkeys([self.core] + self.basket + self.shield + [self.safe]))
+        return list(dict.fromkeys([self.core] + self.basket + self.shield + [self.safe] + list(self.research_picks)))
 
     @staticmethod
     def above_sma(close, n=200) -> bool | None:
@@ -929,10 +954,15 @@ class PortfolioAgent(DailyAgent):
         for s in self.shield:
             up = self.above_sma(close[s]) if s in close else None
             add(s if up else self.safe, self.w_shield / len(self.shield))
+        picks = [s for s in self.research_picks if s in close]
+        if picks:                                        # výběr firem: 35 %, pravidla výše dostanou zbylých 65 %
+            t = {s: w * (1 - self.w_research) for s, w in t.items()}
+            for s in picks:
+                add(s, self.w_research / len(picks))
         v = self.vol(close[self.core]) if self.core in close else None
         self.scale = 1.0 if not v else float(min(1.0, max(self.min_scale, self.vol_target / v)))
         if self.scale < 1.0:
-            for s in [s for s in t if s in self.risky]:
+            for s in [s for s in t if s in self.risky or s in self.research_picks]:
                 cut = t[s] * (1 - self.scale)
                 t[s] -= cut
                 add(self.safe, cut)
@@ -974,6 +1004,8 @@ class PortfolioAgent(DailyAgent):
             return None
         why = {self.core: "jádro: celý americký trh v růstovém trendu",
                self.safe: "bezpečná část: krátké státní dluhopisy (úrok, skoro bez kolísání)"}.get(s)
+        if not why and s in self.research_picks:
+            why = "výběr velkých firem: " + self.research_picks[s].split(" - ", 1)[-1][:80]
         if not why:
             why = ("rotace: mezi 3 nejsilnějšími ETF" if s in self.picks else "pojistka: zlato/dluhopisy v růstovém trendu")
         return Entry(stop=df["close"].iloc[i] * (1 - self.stop_pct), reason=f"{why} (cíl {self.targets[s]*100:.0f} %)")

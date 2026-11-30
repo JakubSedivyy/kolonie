@@ -1725,15 +1725,15 @@ def test_portfolio_targets_trend_and_brake():
     při divokém kolísání brzda zmenší akcie. Součet podílů = 98 %. Symboly se nekříží s ostatními boty."""
     from colony.agents.strategies import PortfolioAgent
     now = datetime(2026, 11, 28, tzinfo=timezone.utc)
-    up = PortfolioAgent()
+    up = PortfolioAgent(); up.research_picks = {}          # pravidla bez výběru firem (jako v dlouhodobém testu)
     t = up.compute(_pf_frames(0.002), now)
     assert abs(sum(t.values()) - 0.98) < 1e-3, t
     assert t.get("ITOT", 0) >= 0.49 and len(up.picks) == 3 and up.scale == 1.0
     assert t.get("IAU", 0) > 0 and t.get("VGIT", 0) > 0
-    down = PortfolioAgent()
+    down = PortfolioAgent(); down.research_picks = {}
     t2 = down.compute(_pf_frames(-0.002), now)
     assert t2.get("SHV", 0) >= 0.97 and not down.picks, t2               # všechno padá -> bezpečí
-    wild = PortfolioAgent()
+    wild = PortfolioAgent(); wild.research_picks = {}
     frames = _pf_frames(0.002)
     rng = np.random.default_rng(9)
     c = frames["ITOT"]["close"].values * np.exp(np.r_[np.zeros(540), rng.normal(0.004, 0.035, 60)])
@@ -1743,7 +1743,8 @@ def test_portfolio_targets_trend_and_brake():
     others = set()
     for cls in (RotationAgent, DipAgent, SaverAgent, LeaderAgent):
         others |= set(cls().universe({}))
-    assert not set(PortfolioAgent().universe({})) & others             # na společném účtu se pozice nesmí míchat
+    pf = PortfolioAgent(); pf.research_picks = {}
+    assert not set(pf.universe({})) & others               # ETF části se s ostatními nekříží (výběr firem smí - may_share)
 
 
 def test_portfolio_long_test_rebalances_and_rule7():
@@ -1753,7 +1754,7 @@ def test_portfolio_long_test_rebalances_and_rule7():
     from colony import longtest
     frames = _pf_frames(0.0008, n=900)
     frames["IAU"] = frames["IAU"].assign(close=frames["IAU"]["close"] * np.linspace(1, 3, 900))   # zlato uteče -> zmenšit
-    a = PortfolioAgent()
+    a = PortfolioAgent(); a.research_picks = {}
     w, curve = longtest.simulate(a, frames, frames["ITOT"].index[420])
     assert len(w.lots) >= 3 and w.trades
     assert any("zmenšení na cíl" in t["why"] for t in w.trades), [t["why"] for t in w.trades][:10]
@@ -1787,6 +1788,8 @@ def test_portfolio_joins_colony_only_after_passing():
     sent = []
     st = types.SimpleNamespace(portfolio=PortfolioAgent(), bar_agents=[], _pf_checked=0.0,
                                portfolio_verdict=(None, ""), tg=types.SimpleNamespace(send=sent.append))
+    st.fund_portfolio = lambda now: live.Colony.fund_portfolio(st, now)
+    st.plan_portfolio = lambda now: None
     path = os.path.join(config.STATE_DIR, "longtest.json")
     now = datetime(2026, 12, 1, tzinfo=timezone.utc)
     json.dump({"Portfolio": {"return": 0.4, "max_dd": 0.30}, "S&P 500": {"return": 0.6, "max_dd": 0.245}}, open(path, "w"))
@@ -1828,6 +1831,45 @@ def test_kronika_groups_same_memory_filter():
     rep = k.report(days=7)
     assert rep.count("likvidita = do 150k $") == 1 and "  2x, vyhrálo by 1, průměr -10.0 %" in rep, rep
     assert Kronika.reason_key("plno pozic") == "plno pozic" and Kronika.reason_key("") == "(bez důvodu)"
+
+
+def test_portfolio_research_picks_capital_and_sharing():
+    """30. 11. 2026 (Jakub): portfolio má $50 000 a 35 % ve výběru velkých firem (stejným dílem), zbytek pravidla
+    ve stejném poměru. Dlouhodobý test výběr vypíná. Stará peněženka s $1000 dostane vklad (výnos se nezkreslí).
+    Plán se spočítá i bez otevřené burzy. Portfolio smí koupit akcii, kterou drží Lev (oba jen nakupují)."""
+    from colony.agents.strategies import PortfolioAgent
+    from colony import live
+    import lab
+    now = datetime(2026, 11, 30, 11, tzinfo=timezone.utc)
+    a = PortfolioAgent()
+    assert a.wallet.start == a.wallet.cash == 50000 and len(a.research_picks) >= 8
+    frames = {s: _daily(600, 0.002, seed=k) for k, s in enumerate(a.universe({}))}
+    t = a.compute(frames, now)
+    picks = {s: w for s, w in t.items() if s in a.research_picks}
+    assert abs(sum(picks.values()) - 0.35 * 0.98) < 1e-3 and max(picks.values()) - min(picks.values()) < 1e-3, picks
+    assert abs(t["ITOT"] - 0.5 * 0.65 * 0.98) < 1e-3 and abs(sum(t.values()) - 0.98) < 1e-3, t
+    a.targets = t
+    assert "výběr velkých firem" in a.entry(frames["MSFT"], 599, {"symbol": "MSFT"}).reason
+    src = open(lab.__file__).read()
+    assert "pf.research_picks = {}" in src                           # v dlouhodobém testu bez výběru (nejde poctivě)
+    # vklad do staré peněženky
+    sent = []
+    old = Wallet("Portfolio", "stock"); old.equity_curve = [("2026-11-29T18:00", 1000.0)]
+    pf = PortfolioAgent(old)
+    st = types.SimpleNamespace(portfolio=pf, bar_agents=[pf], tg=types.SimpleNamespace(send=sent.append))
+    live.Colony.fund_portfolio(st, now)
+    assert old.start == old.cash == 50000 and old.equity_curve[-1][1] == 50000 and old.stats()["return"] == 0
+    live.Colony.fund_portfolio(st, now)
+    assert old.cash == 50000 and len(sent) == 1                      # jen jednou
+    # plán hned, i když je burza zavřená
+    class D:
+        def bars(self, syms, minutes, start, end=None, crypto=False):
+            return {s: _daily(600, 0.002, seed=k, end="2026-11-27") for k, s in enumerate(syms)}
+    st.data, st.ctx = D(), {}
+    live.Colony.plan_portfolio(st, now)
+    assert pf.targets and pf.week == "2026-49" and any("Portfolio na týden" in m for m in sent)
+    # sdílení: portfolio smí nakoupit MSFT, i když ho drží Lev; ostatní boti ne
+    assert PortfolioAgent.may_share and not getattr(LeaderAgent, "may_share", False)
 
 
 if __name__ == "__main__":

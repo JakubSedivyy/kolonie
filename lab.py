@@ -110,7 +110,9 @@ def long_test(data_api) -> list[str]:
                                           LeaderBroadAgent, TortoiseAgent, PortfolioAgent)
     txt = os.path.join(config.STATE_DIR, "longtest.txt")
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-    agents = [RotationAgent(), LeaderAgent(), LeaderBroadAgent(), DipAgent(), SaverAgent(), TortoiseAgent(), PortfolioAgent()]
+    pf = PortfolioAgent()
+    pf.research_picks = {}         # výběr firem z 30. 11. 2026 nejde poctivě testovat zpětně -> v testu místo něj celý trh
+    agents = [RotationAgent(), LeaderAgent(), LeaderBroadAgent(), DipAgent(), SaverAgent(), TortoiseAgent(), pf]
     if os.path.exists(txt) and datetime.fromtimestamp(os.path.getmtime(txt), timezone.utc).strftime("%Y-%m-%d") == today:
         cached = open(txt).read()
         if all(a.name in cached for a in agents):      # nový bot v testu -> přepočítat hned, ne až zítra

@@ -780,11 +780,11 @@ function botStatus(b) {
   return ["idle", "čeká na signál"];
 }
 function renderBots() {
-  const L = S.bots.slice().sort((a, z) => z.return - a.return), R = RAW.rules || {}, lo = R.death || 800, hi = (R.start || 1000) + ((R.start || 1000) - lo) * 2;
+  const L = S.bots.slice().sort((a, z) => z.return - a.return), R = RAW.rules || {}, lo = R.death || 800;
   const m = Math.max(.01, ...L.map(b => Math.abs(b.return)));
   const eq = L.reduce((a, b) => a + b.equity, 0), st = L.reduce((a, b) => a + b.start, 0);
   $("gsum").innerHTML = `${L.length} · ${usd(eq, 0)} · <span class="${cls(eq - st)}">${sgn(eq / st - 1, 2)}</span> · klikni na řádek pro detail`;
-  const pct = v => Math.max(0, Math.min(100, (v - lo) / (hi - lo) * 100));
+  const pct = (v, b) => { const hi = b.start + (b.start - lo) * 2; return Math.max(0, Math.min(100, (v - lo) / (hi - lo) * 100)); };   // stupnice podle startu bota
   $("bots").innerHTML = L.length ? `<table><thead><tr><th class="l">#</th><th class="l">Bot</th><th>Peníze</th><th>Výnos</th><th class="l">Průběh</th><th>Obch.</th><th>Výhry</th><th>PF</th><th>Propad</th><th>14 d</th><th class="l">Život</th><th class="l">Stav</th></tr></thead><tbody>` +
     L.map((b, i) => { const c = col(b.name), w = Math.abs(b.return) / m * 50, [sc, stt] = botStatus(b), pf = b.profit_factor == null ? "∞" : b.profit_factor.toFixed(2);
       const prev = prevEq[b.name], fl = prev == null || Math.abs(prev - b.equity) < 0.005 ? "" : b.equity > prev ? "flash-up" : "flash-dn";
@@ -798,7 +798,7 @@ function renderBots() {
         <td>${b.trades}</td><td>${b.trades ? Math.round(b.win_rate * 100) + " %" : "–"}</td><td>${b.trades ? pf : "–"}</td>
         <td class="${b.max_drawdown > .05 ? "dn" : ""}">${b.max_drawdown > 0.0005 ? "−" + (b.max_drawdown * 100).toFixed(1) + " %" : "0 %"}</td>
         <td class="dim">${b.trades_14d || 0}</td>
-        <td class="l" ${dt(usd(b.equity) + " · zbývá " + left + " dní na zisk", "smrt pod " + usd(lo, 0) + ", čárka = start " + usd(R.start || 1000, 0))}><span class="life"><i style="width:${pct(b.equity)}%;background:${b.equity >= b.start ? UP : b.equity < lo + (b.start - lo) * .4 ? DN : "var(--ink2)"}"></i><b style="left:${pct(b.start)}%"></b></span> <span class="dim" style="font-size:11px">${left} d</span></td>
+        <td class="l" ${dt(usd(b.equity) + " · zbývá " + left + " dní na zisk", "smrt pod " + usd(lo, 0) + ", čárka = start " + usd(b.start, 0))}><span class="life"><i style="width:${pct(b.equity, b)}%;background:${b.equity >= b.start ? UP : b.equity < lo + (b.start - lo) * .4 ? DN : "var(--ink2)"}"></i><b style="left:${pct(b.start, b)}%"></b></span> <span class="dim" style="font-size:11px">${left} d</span></td>
         <td class="l"><span class="st ${sc}"><i></i>${stt}</span>${b.simulated ? ' <span class="tag sim">SIM</span>' : ""}</td></tr>`; }).join("") + `</tbody></table>` : `<div class="empty">Na téhle stránce zatím žádní boti nejsou.</div>`;
   for (const b of S.bots) prevEq[b.name] = b.equity;
   $("bots").querySelectorAll("tr.click").forEach(el => {
@@ -994,6 +994,7 @@ const PF_ROLE = { ITOT: "celý americký akciový trh", SHV: "krátké státní 
   XLRE: "nemovitostní firmy USA", PDBC: "suroviny (ropa, kovy, zemědělství)" };
 function pfPart(sym, P) {
   const p = [];
+  if ((P.research || {})[sym]) p.push("výběr firem");
   if (sym === "ITOT") p.push("jádro");
   if ((P.picks || []).includes(sym)) p.push("rotace");
   if (["IAU", "VGIT"].includes(sym)) p.push("pojistka");
@@ -1020,11 +1021,11 @@ function renderHoldings(P) {
   const parts = syms.map(s => ({ label: s, v: held ? (pos.has(s) ? pos.get(s).qty * pos.get(s).last : 0) : (T[s] || 0) * eq, color: colOf.get(s), dark: colOf.get(s) === "#d28e05" })).filter(p => p.v > 0);
   if (held && cash > 5) parts.push({ label: "hotovost", v: cash, color: "#474a51" });
   const tot = parts.reduce((a, p) => a + p.v, 0) || 1;
-  $("pfalloc").innerHTML = `<div class="segbar">${parts.map(p => `<div style="flex-grow:${p.v};background:${p.color}${p.dark ? ";color:#0b0c0e" : ""}" ${dt(usd(p.v, 0) + " · " + Math.round(p.v / tot * 100) + " %", p.label + (PF_ROLE[p.label] ? " · " + PF_ROLE[p.label] : ""))}>
+  $("pfalloc").innerHTML = `<div class="segbar">${parts.map(p => `<div style="flex-grow:${p.v};background:${p.color}${p.dark ? ";color:#0b0c0e" : ""}" ${dt(usd(p.v, 0) + " · " + Math.round(p.v / tot * 100) + " %", p.label, (P.research || {})[p.label] || PF_ROLE[p.label] || "")}>
       ${p.v / tot > .07 ? `<b>${esc(p.label)}</b><small>${Math.round(p.v / tot * 100)} %</small>` : ""}</div>`).join("")}</div>`;
   $("pfholdings").innerHTML = `<table><thead><tr><th class="l">ETF</th><th class="l">Co to je</th><th class="l">Část</th><th class="l">Teď / cíl</th><th>Cíl</th><th>Teď</th><th>Kolik $</th><th>Zisk</th></tr></thead><tbody>` +
     syms.map(s => { const p = pos.get(s), tgt = T[s] || 0, val = p ? p.qty * p.last : 0, now = val / eq, c = colOf.get(s);
-      return `<tr><td class="l"><span class="key" style="--k:${c}"></span><b>${esc(s)}</b></td><td class="l mut">${esc(PF_ROLE[s] || "")}</td><td class="l"><span class="part">${esc(pfPart(s, P))}</span></td>
+      return `<tr><td class="l"><span class="key" style="--k:${c}"></span><b>${esc(s)}</b></td><td class="l mut t" style="min-width:260px">${esc((P.research || {})[s] || PF_ROLE[s] || "")}</td><td class="l"><span class="part">${esc(pfPart(s, P))}</span></td>
         <td class="l"><span class="wbar" ${dt("teď " + Math.round(now * 100) + " % · cíl " + Math.round(tgt * 100) + " %", s)}><i style="width:${Math.min(100, now / .55 * 100)}%;background:${c}"></i><b style="left:${Math.min(100, tgt / .55 * 100)}%"></b></span></td>
         <td>${Math.round(tgt * 100)} %</td><td>${held ? Math.round(now * 100) + " %" : "–"}</td><td>${held ? usd(val, 0) : `<span class="dim">${usd(tgt * eq, 0)}</span>`}</td>
         <td class="${p ? cls(p.pnl) : ""}">${p ? `${susd(p.pnl)} <span class="dim">(${sgn(p.pnl_pct)})</span>` : "–"}</td></tr>`; }).join("") +
@@ -1034,12 +1035,14 @@ function renderHoldings(P) {
 function renderPortfolio() {
   const P = RAW.portfolio || {}, L = RAW.longtest || {};
   $("pfstate").textContent = P.active ? "obchoduje na papíře" : P.passed === false ? "neprošlo testem - neobchoduje" : P.passed ? "prošlo testem - zapojí se do hodiny" : "čeká na dlouhodobý test";
-  const parts = [["jádro 50 %", "Celý americký trh (ITOT), když roste. Jinak krátké státní dluhopisy (SHV)."],
-    ["rotace 30 %", "3 nejsilnější ETF (akcie, technologie, svět, zlato, dluhopisy, nemovitosti, suroviny), jen když rostou."],
-    ["pojistka 20 %", "Zlato (IAU) a střední dluhopisy (VGIT), každé jen ve vlastním růstovém trendu."],
-    ["brzda", "Když trh divoce kolísá, akcie se zmenší až na polovinu a peníze jdou do bezpečných dluhopisů."]];
+  const wr = P.w_research || 0, k = 1 - wr, pc = v => Math.round(v * 100) + " %", rs = Object.keys(P.research || {});
+  const parts = [...(rs.length ? [["výběr velkých firem " + pc(wr), `${rs.join(", ")} - stejným dílem. Vybráno 30. 11. podle čísel firem (růst, marže, ocenění, dluh) a z různých odvětví. Na historii se poctivě otestovat nedá, proto je to jen část.`]] : []),
+    ["jádro " + pc(.5 * k), "Celý americký trh (ITOT), když roste. Jinak krátké státní dluhopisy (SHV)."],
+    ["rotace " + pc(.3 * k), "3 nejsilnější ETF (akcie, technologie, svět, zlato, dluhopisy, nemovitosti, suroviny), jen když rostou."],
+    ["pojistka " + pc(.2 * k), "Zlato (IAU) a střední dluhopisy (VGIT), každé jen ve vlastním růstovém trendu."],
+    ["brzda", "Když trh divoce kolísá, akcie (i vybrané firmy) se zmenší až na polovinu a peníze jdou do bezpečných dluhopisů."]];
   $("pfcards").innerHTML = `<div class="idea ${P.passed ? "příležitost" : P.passed === false ? "opatrnost" : "trh"}" style="grid-column:1/-1"><span class="k">pravidlo 7 · cíl: jako trh, ale s menšími propady</span>
-      <b>${esc(P.verdict || "čeká na dlouhodobý test")}</b><p class="r">Test běží na serveru jednou denně (asi 6 let historie, s poplatky a skluzem). ${P.active ? "Prošlo, takže obchoduje na papíře se svými $1000." : "Obchodovat začne samo, až projde."}</p></div>` +
+      <b>${esc(P.verdict || "čeká na dlouhodobý test")}</b><p class="r">Test běží na serveru jednou denně (asi 6 let historie, s poplatky a skluzem). ${P.active ? "Prošlo, takže obchoduje na papíře." : "Obchodovat začne samo, až projde."} V testu se místo výběru firem drží celý trh.</p></div>` +
     parts.map(([k, v], i) => `<div class="idea trh" style="--i:${i + 1}"><span class="k">${esc(k)}</span><p style="margin-top:4px">${esc(v)}</p></div>`).join("");
   renderHoldings(P);
   const names = ["Portfolio", "S&P 500", "Kompas", "Sokol", "Spořič", "Lev-50", "Želva", "Bitcoin"].filter(n => L[n]);
