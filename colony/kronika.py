@@ -13,6 +13,7 @@ from __future__ import annotations
 import json
 import logging
 import os
+import re
 import sqlite3
 import threading
 from datetime import datetime, timedelta, timezone
@@ -114,6 +115,11 @@ class Kronika:
                    ((utcnow() - timedelta(days=30)).isoformat(),))
 
     @staticmethod
+    def reason_key(reason) -> str:
+        """Důvod bez měnících se čísel: 'paměť: když X, prodělal jsem 3x (...)' -> 'paměť: když X'."""
+        return re.sub(r", prodělal jsem .*$", "", reason or "") or "(bez důvodu)"
+
+    @staticmethod
     def simulate(price, stop, target, bars, short=False):
         """Jak by dopadl obchod podle svíček (konzervativně: stop dřív než cíl ve stejné svíčce)."""
         if bars is None or len(bars) == 0:
@@ -148,11 +154,14 @@ class Kronika:
                           "(SELECT COUNT(*) FROM radar), (SELECT COUNT(*) FROM events)")[0]
         lines.append(f"Celkem zapsáno: {tot[0]} signálů, {tot[1]} obchodů, {tot[2]} hodinových snímků radaru, {tot[3]} událostí")
         lines.append("\nNEKOUPENÉ SIGNÁLY A JAK BY DOPADLY (stínové obchody):")
-        for bot, reason, n, wins, avg in self._query(
-                "SELECT bot, skip_reason, COUNT(*), SUM(outcome > 0), AVG(outcome) FROM signals "
-                "WHERE taken=0 AND resolved=1 AND outcome IS NOT NULL AND t >= ? GROUP BY bot, skip_reason "
-                "ORDER BY bot, COUNT(*) DESC", (since,)):
-            lines.append(f"  {bot:9} | {reason[:45]:45} | {n:3}x, vyhrálo by {wins or 0}, průměr {avg*100:+.1f} %")
+        groups: dict = {}          # stejný filtr = jeden řádek (důvod z paměti obsahuje měnící se počet ztrát)
+        for bot, reason, outcome in self._query(
+                "SELECT bot, skip_reason, outcome FROM signals "
+                "WHERE taken=0 AND resolved=1 AND outcome IS NOT NULL AND t >= ?", (since,)):
+            g = groups.setdefault((bot, self.reason_key(reason)), [0, 0, 0.0])
+            g[0] += 1; g[1] += outcome > 0; g[2] += outcome
+        for (bot, reason), (n, wins, tot) in sorted(groups.items(), key=lambda x: (x[0][0], -x[1][0])):
+            lines.append(f"  {bot:9} | {reason[:45]:45} | {n:3}x, vyhrálo by {wins}, průměr {tot / n * 100:+.1f} %")
         lines.append("\nUZAVŘENÉ OBCHODY:")
         for bot, n, wins, avg, pnl in self._query(
                 "SELECT bot, COUNT(*), SUM(ret > 0), AVG(ret), SUM(pnl) FROM trades WHERE closed >= ? GROUP BY bot", (since,)):

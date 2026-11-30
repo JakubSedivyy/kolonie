@@ -1815,6 +1815,21 @@ def test_bots_invest_most_of_the_money():
     assert DegenAgent.position_usd >= 100
 
 
+
+def test_kronika_groups_same_memory_filter():
+    """30. 11. 2026: stejný filtr paměti s jiným počtem ztrát v textu musí být v kronice jeden řádek."""
+    from colony.kronika import Kronika
+    k = Kronika(os.path.join(tempfile.mkdtemp(), "k.db"))
+    t0 = datetime.now(timezone.utc) - timedelta(days=1)
+    for i, (r, out) in enumerate([("prodělal jsem 3x (průměr -25.0 %)", -0.3), ("prodělal jsem 4x (průměr -20.0 %)", 0.1)]):
+        k.signal("Degen II", f"C{i}", 1.0, taken=False, skip_reason=f"paměť: když likvidita = do 150k $, {r}", now=t0)
+    for s in k.due_signals(t0 + timedelta(days=1)):
+        k.resolve(s["id"], -0.3 if s["symbol"] == "C0" else 0.1)
+    rep = k.report(days=7)
+    assert rep.count("likvidita = do 150k $") == 1 and "  2x, vyhrálo by 1, průměr -10.0 %" in rep, rep
+    assert Kronika.reason_key("plno pozic") == "plno pozic" and Kronika.reason_key("") == "(bez důvodu)"
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):
