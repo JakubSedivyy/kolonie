@@ -40,6 +40,11 @@ Majitel: Jakub (píše česky, neformálně). Odpovídej česky, srozumitelně, 
   a 35 % VÝBĚR VELKÝCH FIREM podle průzkumu Clauda (`research_picks`: MSFT, GOOG, NVDA, META, AMZN, V, JPM, XOM, JNJ,
   stejným dílem); zbytek pravidla ve stejném poměru. Výběr nejde poctivě testovat zpětně -> v dlouhodobém testu je vypnutý.
   Portfolio smí koupit akcii, kterou drží jiný bot (`may_share`, jen nákupy). Plán se počítá hned (`plan_portfolio`).
+  Od 1. 12. 2026 večer (Jakub: "ať je to jak ETF, fakt akcie těch největších firem na světě"): živě režim GIGANTI -
+  15 největších firem světa obchodovatelných v USA (`PortfolioAgent.giants`, tržní hodnota k 1. 12.), váhy podle tržní
+  hodnoty posunuté o pohyb ceny (jako indexový fond), bez trendu, brzdy a stop-lossu; staré ETF a výběr firem prodá.
+  Dlouhodobý test dál testuje původní pravidla (`pf.giants = {}`) - dnešní giganti zpětně = pohled do budoucnosti.
+  Seznam gigantů a tržní hodnoty aktualizuj zhruba čtvrtletně (kdo vypadl z top 15).
   Hranice smrti zůstává $800 (absolutně) - u $50 000 prakticky nedosažitelná; změna jen se souhlasem Jakuba.
 - DASHBOARD (od 29. 11. nový vzhled "terminál", IBM Plex, vlastní SVG grafy + Lightweight Charts; barvy botů pevné sloty `BOT_SLOT`,
   ověřené validátorem) má 4 stránky: Stíny / Ostatní boti / Portfolio / Výzkum (klávesy 1-4). VÝZKUM (`colony/research.py`, každé ~2 h ve vlákně):

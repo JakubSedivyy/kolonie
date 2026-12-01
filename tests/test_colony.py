@@ -1743,7 +1743,8 @@ def test_dashboard_has_pages_for_shadows_others_and_research():
 
 def _pf_frames(drift, vol=0.008, n=600, seed=0, end="2026-11-27"):
     from colony.agents.strategies import PortfolioAgent
-    return {s: _daily(n, drift, seed=seed + k, end=end) for k, s in enumerate(PortfolioAgent().universe({}))}
+    a = PortfolioAgent(); a.giants = {}                       # symboly pravidel (ITOT, rotace, pojistka, výběr firem)
+    return {s: _daily(n, drift, seed=seed + k, end=end) for k, s in enumerate(a.universe({}))}
 
 
 def test_portfolio_targets_trend_and_brake():
@@ -1751,15 +1752,15 @@ def test_portfolio_targets_trend_and_brake():
     při divokém kolísání brzda zmenší akcie. Součet podílů = 98 %. Symboly se nekříží s ostatními boty."""
     from colony.agents.strategies import PortfolioAgent
     now = datetime(2026, 11, 28, tzinfo=timezone.utc)
-    up = PortfolioAgent(); up.research_picks = {}          # pravidla bez výběru firem (jako v dlouhodobém testu)
+    up = PortfolioAgent(); up.research_picks = {}; up.giants = {}          # pravidla bez výběru firem (jako v dlouhodobém testu)
     t = up.compute(_pf_frames(0.002), now)
     assert abs(sum(t.values()) - 0.98) < 1e-3, t
     assert t.get("ITOT", 0) >= 0.49 and len(up.picks) == 3 and up.scale == 1.0
     assert t.get("IAU", 0) > 0 and t.get("VGIT", 0) > 0
-    down = PortfolioAgent(); down.research_picks = {}
+    down = PortfolioAgent(); down.research_picks = {}; down.giants = {}
     t2 = down.compute(_pf_frames(-0.002), now)
     assert t2.get("SHV", 0) >= 0.97 and not down.picks, t2               # všechno padá -> bezpečí
-    wild = PortfolioAgent(); wild.research_picks = {}
+    wild = PortfolioAgent(); wild.research_picks = {}; wild.giants = {}
     frames = _pf_frames(0.002)
     rng = np.random.default_rng(9)
     c = frames["ITOT"]["close"].values * np.exp(np.r_[np.zeros(540), rng.normal(0.004, 0.035, 60)])
@@ -1769,7 +1770,7 @@ def test_portfolio_targets_trend_and_brake():
     others = set()
     for cls in (RotationAgent, DipAgent, SaverAgent, LeaderAgent):
         others |= set(cls().universe({}))
-    pf = PortfolioAgent(); pf.research_picks = {}
+    pf = PortfolioAgent(); pf.research_picks = {}; pf.giants = {}
     assert not set(pf.universe({})) & others               # ETF části se s ostatními nekříží (výběr firem smí - may_share)
 
 
@@ -1780,7 +1781,7 @@ def test_portfolio_long_test_rebalances_and_rule7():
     from colony import longtest
     frames = _pf_frames(0.0008, n=900)
     frames["IAU"] = frames["IAU"].assign(close=frames["IAU"]["close"] * np.linspace(1, 3, 900))   # zlato uteče -> zmenšit
-    a = PortfolioAgent(); a.research_picks = {}
+    a = PortfolioAgent(); a.research_picks = {}; a.giants = {}
     w, curve = longtest.simulate(a, frames, frames["ITOT"].index[420])
     assert len(w.lots) >= 3 and w.trades
     assert any("zmenšení na cíl" in t["why"] for t in w.trades), [t["why"] for t in w.trades][:10]
@@ -1867,7 +1868,7 @@ def test_portfolio_research_picks_capital_and_sharing():
     from colony import live
     import lab
     now = datetime(2026, 11, 30, 11, tzinfo=timezone.utc)
-    a = PortfolioAgent()
+    a = PortfolioAgent(); a.giants = {}                         # od 1. 12. živě giganti; tady režim pravidel + výběru
     assert a.wallet.start == a.wallet.cash == 50000 and len(a.research_picks) >= 8
     frames = {s: _daily(600, 0.002, seed=k) for k, s in enumerate(a.universe({}))}
     t = a.compute(frames, now)
@@ -1881,7 +1882,7 @@ def test_portfolio_research_picks_capital_and_sharing():
     # vklad do staré peněženky
     sent = []
     old = Wallet("Portfolio", "stock"); old.equity_curve = [("2026-11-29T18:00", 1000.0)]
-    pf = PortfolioAgent(old)
+    pf = PortfolioAgent(old); pf.giants = {}
     st = types.SimpleNamespace(portfolio=pf, bar_agents=[pf], tg=types.SimpleNamespace(send=sent.append))
     live.Colony.fund_portfolio(st, now)
     assert old.start == old.cash == 50000 and old.equity_curve[-1][1] == 50000 and old.stats()["return"] == 0
@@ -1928,7 +1929,7 @@ def test_portfolio_tops_up_half_built_position_and_has_room():
     """1. 12. 2026: MSFT se 30. 11. vyplnil jen 1 kus (~1 % místo ~2,4 %). Pozice pod polovinou cíle se dokoupí,
     i když je rozdíl menší než pásmo 4 body. A portfolio má místo na všechny symboly plánu."""
     from colony.agents.strategies import PortfolioAgent
-    a = PortfolioAgent()
+    a = PortfolioAgent(); a.giants = {}
     now = datetime(2026, 11, 30, 15, tzinfo=timezone.utc)
     frames = {s: _daily(600, 0.002, seed=k) for k, s in enumerate(a.universe({}))}
     a.targets = a.compute(frames, now); a.week = "2026-49"
@@ -1996,6 +1997,29 @@ def test_riskgate_whole_colony():
         assert lot and lot.qty * 100 <= 251                     # exekutor nákup zmenšil na 25 %
     finally:
         riskgate.ACTIVE = old
+
+
+def test_portfolio_giants_like_an_etf():
+    """1. 12. 2026: Portfolio = 15 největších firem světa, váhy podle tržní hodnoty (jako indexový fond).
+    Váhy se hýbou s cenou od 1. 12., bez stop-lossu, starý režim se po restartu nepřevezme."""
+    from colony.agents.strategies import PortfolioAgent
+    a = PortfolioAgent()
+    assert a.mode == "giganti" and len(a.universe({})) == 15 and "ITOT" not in a.universe({})
+    idx = pd.date_range("2026-11-20", "2026-12-10", freq="B", tz="UTC")
+    bars = {s: pd.DataFrame({"open": 100.0, "high": 100.0, "low": 100.0, "close": 100.0, "volume": 1.0}, index=idx)
+            for s in a.giants}
+    bars["NVDA"].loc[bars["NVDA"].index > "2026-12-02", "close"] = 200.0      # Nvidia se po 1. 12. zdvojnásobila
+    a.on_bars(bars, datetime(2026, 12, 10, tzinfo=timezone.utc))
+    t = a.targets
+    assert abs(sum(t.values()) - a.invest) < 1e-3 and set(t) == set(a.giants)
+    tot = sum(a.giants.values()) + a.giants["NVDA"]
+    assert abs(t["NVDA"] - 2 * a.giants["NVDA"] / tot * a.invest) < 1e-3       # váha roste s cenou
+    assert t["AAPL"] > t["AMD"]
+    e = a.entry(bars["AAPL"], len(idx) - 1, {"symbol": "AAPL"})
+    assert e and e.stop < 10 and "největších" in e.reason                       # bez stop-lossu
+    assert a.exit_signal(bars["AAPL"], 1, type("L", (), {"symbol": "ITOT"})())   # staré ETF prodá
+    b = PortfolioAgent(); b.restore({"week": "2026-49", "targets": {"ITOT": 0.5}})   # uložený starý režim
+    assert b.week == "" and b.targets == {}
 
 
 if __name__ == "__main__":

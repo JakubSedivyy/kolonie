@@ -963,6 +963,17 @@ class PortfolioAgent(DailyAgent):
         "XOM": "Exxon - energie, nejvyšší volné peníze (6,6 %), skoro bez dluhu; dividenda ~2,6 %",
         "JNJ": "Johnson & Johnson - zdravotnictví, obranná firma, dividenda ~1,9 %",
     }
+    # Od 1. 12. 2026 (Jakub: "ať je to jak ETF, fakt akcie těch největších firem na světě"): portfolio drží
+    # 15 největších firem světa obchodovatelných v USA, váhy podle tržní hodnoty jako indexový fond (S&P 500 apod.).
+    # Tržní hodnota k 1. 12. 2026 v mld. $ (FMP, chybějící z companiesmarketcap.com); dál se váhy hýbou s cenou
+    # (hodnota = hodnota k 1. 12. × dnešní cena / cena 1. 12.), takže portfolio jen drží jako ETF a skoro neobchoduje.
+    # Bez trendu, brzdy i stop-lossu (ETF taky neprodává při poklesu). Pravidla níž (ITOT, rotace, pojistka) se
+    # použijí jen když je `giants` prázdné - tak běží dlouhodobý test (dnešní největší firmy zpětně = pohled do budoucnosti).
+    giants = {
+        "AAPL": 5100, "NVDA": 3770, "GOOGL": 3653, "MSFT": 3529, "AMZN": 2839, "TSM": 1959, "TSLA": 1677,
+        "META": 1656, "AVGO": 1607, "LLY": 1257, "BRK.B": 1223, "WMT": 1014, "JPM": 860, "V": 793, "AMD": 761,
+    }
+    giants_ref = "2026-12-01"
     core, safe = "ITOT", "SHV"
     # stejné druhy jako Kompas (VTI, XLK, VEA, VWO, GLD, TLT, IEF, VNQ, DBC), jen jiní správci
     basket = ["ITOT", "VGT", "IEFA", "IEMG", "IAU", "VGLT", "VGIT", "XLRE", "PDBC"]
@@ -985,14 +996,36 @@ class PortfolioAgent(DailyAgent):
             wallet = Wallet(self.name, self.asset_class, cash=c, start=c, day_start_equity=c, peak_equity=c)
         super().__init__(wallet)
         self.research_picks = dict(type(self).research_picks)   # dlouhodobý test ji vypne (= {})
+        self.giants = dict(type(self).giants)                   # dlouhodobý test vypne (= {}) -> původní pravidla
         self.targets: dict[str, float] = {}
         self.week, self.month = "", ""
         self.picks: list[str] = []
         self.scale = 1.0
         self._sym = ""
 
+    @property
+    def mode(self) -> str:
+        return "giganti" if self.giants else "pravidla"
+
     def universe(self, ctx):
+        if self.giants:
+            return list(self.giants)
         return list(dict.fromkeys([self.core] + self.basket + self.shield + [self.safe] + list(self.research_picks)))
+
+    def giant_weights(self, bars: dict) -> dict[str, float]:
+        """Váhy jako indexový fond: tržní hodnota k 1. 12. posunutá o pohyb ceny od té doby."""
+        ref = pd.Timestamp(self.giants_ref, tz="UTC")
+        cap = {}
+        for s, mc in self.giants.items():
+            df = bars.get(s)
+            if df is None or not len(df):
+                continue
+            c = df["close"]
+            before = c[c.index <= ref + pd.Timedelta(days=1)]
+            p0 = float(before.iloc[-1]) if len(before) else float(c.iloc[0])
+            cap[s] = mc * float(c.iloc[-1]) / p0 if p0 > 0 else mc
+        tot = sum(cap.values())
+        return {s: round(v / tot * self.invest, 4) for s, v in cap.items()} if tot > 0 else {}
 
     @staticmethod
     def above_sma(close, n=200) -> bool | None:
@@ -1041,7 +1074,19 @@ class PortfolioAgent(DailyAgent):
 
     def on_bars(self, bars: dict, now):
         week = pd.Timestamp(now).strftime("%G-%V")
-        if week == self.week or self.core not in bars or len(bars[self.core]) < 200:
+        if week == self.week:
+            return
+        if self.giants:
+            if sum(1 for s in self.giants if s in bars and len(bars[s])) < len(self.giants) * 2 // 3:
+                return                                   # málo dat - radši nic neměnit
+            old = self.targets
+            self.targets = self.giant_weights(bars)
+            self.week = week
+            if {s: round(w, 2) for s, w in old.items()} != {s: round(w, 2) for s, w in self.targets.items()}:
+                parts = ", ".join(f"{s} {w*100:.1f} %" for s, w in sorted(self.targets.items(), key=lambda kv: -kv[1]))
+                self.news = f"💼 Portfolio (15 největších firem světa, váhy podle tržní hodnoty) {week}: {parts}"
+            return
+        if self.core not in bars or len(bars[self.core]) < 200:
             return
         old = self.targets
         self.targets = self.compute(bars, now)
@@ -1052,9 +1097,12 @@ class PortfolioAgent(DailyAgent):
                 f" · brzda: trh kolísá, akcie jen na {self.scale*100:.0f} %" if self.scale < 1 else "")
 
     def state(self):
-        return {"week": self.week, "month": self.month, "targets": self.targets, "picks": self.picks, "scale": self.scale}
+        return {"week": self.week, "month": self.month, "targets": self.targets, "picks": self.picks, "scale": self.scale,
+                "mode": self.mode}
 
     def restore(self, st):
+        if st.get("mode", "pravidla") != self.mode:
+            return                                       # změna režimu (1. 12.: na giganty) -> přepočítat hned
         self.week, self.month = st.get("week", ""), st.get("month", "")
         self.targets, self.picks, self.scale = st.get("targets", {}), st.get("picks", []), st.get("scale", 1.0)
 
@@ -1073,6 +1121,9 @@ class PortfolioAgent(DailyAgent):
         self._sym = s
         if self.targets.get(s, 0.0) <= 0:
             return None
+        if self.giants:                                  # jako ETF: bez stop-lossu (stop jen formálně, -95 %)
+            return Entry(stop=df["close"].iloc[i] * 0.05,
+                         reason=f"jedna z 15 největších firem světa, váha podle tržní hodnoty (cíl {self.targets[s]*100:.1f} %)")
         why = {self.core: "jádro: celý americký trh v růstovém trendu",
                self.safe: "bezpečná část: krátké státní dluhopisy (úrok, skoro bez kolísání)"}.get(s)
         if not why and s in self.research_picks:

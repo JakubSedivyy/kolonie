@@ -131,7 +131,8 @@ def long_test(data_api) -> list[str]:
     txt = os.path.join(config.STATE_DIR, "longtest.txt")
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     pf = PortfolioAgent()
-    pf.research_picks = {}         # výběr firem z 30. 11. 2026 nejde poctivě testovat zpětně -> v testu místo něj celý trh
+    pf.research_picks = {}
+    pf.giants = {}                 # 15 dnešních gigantů zpětně = pohled do budoucnosti -> v testu původní pravidla         # výběr firem z 30. 11. 2026 nejde poctivě testovat zpětně -> v testu místo něj celý trh
     agents = [RotationAgent(), LeaderAgent(), LeaderBroadAgent(), DipAgent(), SaverAgent(), TortoiseAgent(), pf]
     notes = []
     agents += copycats(notes)
