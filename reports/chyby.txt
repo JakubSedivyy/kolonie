@@ -1,15 +1,1 @@
-Dec 01 14:31:58 ubuntu-1gb-hel1-1 python[646247]: 2026-12-01 14:31:58,753 WARNING colony.broker: order a7e24d8f-5ae9-4650-b9a1-6119363cc79f IBIT nevyplněn do 30s -> zrušen, vyplněno 0.0 ks (OrderStatus.CANCELED)
-Dec 01 14:32:29 ubuntu-1gb-hel1-1 python[646247]: 2026-12-01 14:32:29,881 WARNING colony.broker: order a12e200c-5273-4bde-a903-f032545a4300 MSFT nevyplněn do 30s -> zrušen, vyplněno 0.0 ks (OrderStatus.CANCELED)
-Dec 01 14:33:00 ubuntu-1gb-hel1-1 python[646247]: 2026-12-01 14:33:00,357 WARNING colony.broker: order 92667e2a-0e18-4fb1-a555-50eec5966e37 AMZN nevyplněn do 30s -> zrušen, vyplněno 0.0 ks (OrderStatus.CANCELED)
-Dec 01 14:33:30 ubuntu-1gb-hel1-1 python[646247]: 2026-12-01 14:33:30,923 WARNING colony.broker: order dbd16a9b-7aaa-4b08-820a-2d8250d120fc GOOG nevyplněn do 30s -> zrušen, vyplněno 3.0 ks (OrderStatus.CANCELED)
-Dec 01 14:34:01 ubuntu-1gb-hel1-1 python[646247]: 2026-12-01 14:34:01,623 WARNING colony.broker: order bba09f1e-d9c3-4fc4-95d5-f19c7f19f41f ITOT nevyplněn do 30s -> zrušen, vyplněno 0.0 ks (OrderStatus.CANCELED)
-Dec 01 14:34:32 ubuntu-1gb-hel1-1 python[646247]: 2026-12-01 14:34:32,132 WARNING colony.broker: order fa260cab-7598-41a9-b9c7-b2159b149c4d JNJ nevyplněn do 30s -> zrušen, vyplněno 0.0 ks (OrderStatus.CANCELED)
-Dec 01 14:35:05 ubuntu-1gb-hel1-1 python[646247]: 2026-12-01 14:35:05,207 WARNING colony.broker: order 4aca365d-41a4-46b1-b6db-43c1d0d7c9d9 JPM nevyplněn do 30s -> zrušen, vyplněno 0.0 ks (OrderStatus.CANCELED)
-Dec 01 14:35:45 ubuntu-1gb-hel1-1 python[646247]: 2026-12-01 14:35:45,178 WARNING colony.broker: order 6a0b3cb7-7c8c-4cf2-bb34-0d3642f4cfb1 META nevyplněn do 30s -> zrušen, vyplněno 0.0 ks (OrderStatus.CANCELED)
-Dec 01 14:36:16 ubuntu-1gb-hel1-1 python[646247]: 2026-12-01 14:36:16,807 WARNING colony.broker: order 2dfd2541-cd06-40cd-bb47-1b6da0df412f NVDA nevyplněn do 30s -> zrušen, vyplněno 0.0 ks (OrderStatus.CANCELED)
-Dec 01 14:36:47 ubuntu-1gb-hel1-1 python[646247]: 2026-12-01 14:36:47,287 WARNING colony.broker: order 4e059c52-755a-41c2-bdd1-d2e39b739e96 PDBC nevyplněn do 30s -> zrušen, vyplněno 142.299327354 ks (OrderStatus.FILLED)
-Dec 01 14:37:18 ubuntu-1gb-hel1-1 python[646247]: 2026-12-01 14:37:18,047 WARNING colony.broker: order 3d700c73-a634-4bfe-9645-815c69a05ab5 SHV nevyplněn do 30s -> zrušen, vyplněno 0.0 ks (OrderStatus.CANCELED)
-Dec 01 14:37:48 ubuntu-1gb-hel1-1 python[646247]: 2026-12-01 14:37:48,556 WARNING colony: Portfolio: nákup neprošel, zkusím znovu za 10 min (pokus 1/3)
-Dec 01 14:37:50 ubuntu-1gb-hel1-1 python[646247]: /root/colony/.venv/lib/python3.14/site-packages/pydantic/main.py:520: UserWarning: Pydantic serializer warnings:
-Dec 01 14:39:05 ubuntu-1gb-hel1-1 python[646247]: 2026-12-01 14:39:05,443 WARNING colony.trends: radar gdelt: 429 -> pauza 60 min
-Dec 01 15:09:35 ubuntu-1gb-hel1-1 python[646247]: 2026-12-01 15:09:35,168 WARNING colony.grok: grok: neplatný XAI_API_KEY - pauza 6 h (oprav klíč v .env na serveru): HTTP 400: {"code":"invalid-argument","error":"Incorrect API key provided. You can obtain an API key from https://console.x.ai."}
+Dec 01 15:40:18 ubuntu-1gb-hel1-1 python[646247]: 2026-12-01 15:40:18,383 WARNING colony.trends: radar gdelt: 429 -> pauza 60 min
