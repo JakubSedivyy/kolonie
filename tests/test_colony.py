@@ -1945,6 +1945,30 @@ def test_portfolio_tops_up_half_built_position_and_has_room():
     assert a.topup(frames["GOOG"], 599, a.wallet.lots["GOOG"], now) is None
 
 
+def test_copycat_13f():
+    from colony.copycat import weights
+    from colony.agents.strategies import CopycatAgent
+    from colony.longtest import simulate
+    w = weights([{"ticker": "AAA", "pct": 60}, {"ticker": None, "pct": 10}, {"ticker": "BBB", "pct": 20},
+                 {"ticker": "CCC", "pct": 20}], top_n=3, cap=0.25)
+    assert abs(sum(w.values()) - 0.75) < 1e-9 and all(v <= 0.25 + 1e-9 for v in w.values())   # strop, zbytek hotovost
+    w = weights([{"ticker": "AAA", "pct": 50}, {"ticker": "BRK-B", "pct": 30}, {"ticker": "CCC", "pct": 20}], 3, 0.4)
+    assert abs(sum(w.values()) - 1) < 1e-9 and w["AAA"] <= 0.4 + 1e-9 and "BRK.B" in w
+    hist = [{"filed": "2024-02-14", "period": "2023-12-31", "positions": [{"ticker": "AAA", "pct": 50}, {"ticker": "BBB", "pct": 50}]},
+            {"filed": "2024-05-15", "period": "2024-03-31", "positions": [{"ticker": "AAA", "pct": 50}, {"ticker": "CCC", "pct": 50}]}]
+    a = CopycatAgent(hist=hist)
+    a.top_n, a.cap, a.max_positions = 2, 0.6, 3
+    assert a.universe({}) == ["AAA", "BBB", "CCC"]
+    idx = pd.date_range("2024-01-02", "2024-07-31", freq="B", tz="UTC")
+    data = {s: pd.DataFrame({"open": 100.0, "high": 101.0, "low": 99.0, "close": 100.0, "volume": 1.0}, index=idx)
+            for s in ("AAA", "BBB", "CCC")}
+    w_, curve = simulate(a, data, idx[0])
+    opened = {t["symbol"]: t["opened"][:10] for t in w_.trades}
+    assert set(w_.lots) == {"AAA", "CCC"}                       # BBB prodal po druhém hlášení
+    assert opened["BBB"] > "2024-02-14" and w_.trades[0]["closed"][:10] > "2024-05-15"
+    assert w_.lots["CCC"].opened[:10] > "2024-05-15"            # nekoupil dřív, než hlášení vyšlo
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):

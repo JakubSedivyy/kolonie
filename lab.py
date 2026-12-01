@@ -103,6 +103,26 @@ def lab_verdict(train_ret: float, test_ret: float):
     return False, "ODPOČÍVÁ 💤 (v testu neprošel)"
 
 
+def copycats(notes: list) -> list:
+    """Kopíráci (13F investorů) pro dlouhodobý test. Hlášení se stahují ze SEC a ukládají
+    do state/13f-*.json; když SEC neodpoví, kopírák se dnes vynechá."""
+    from colony.copycat import history
+    from colony.agents.strategies import CopycatAgent, CopycatAckmanAgent, CopycatAkreAgent
+    out = []
+    for cls in (CopycatAgent, CopycatAckmanAgent, CopycatAkreAgent):
+        try:
+            h = history(cls.cik, config.STATE_DIR)
+            if len(h) >= 8:
+                out.append(cls(hist=h))
+                notes.append(f"{cls.name}: {len(h)} hlášení 13F ({h[0]['filed']}..{h[-1]['filed']}); pozor - firmy, "
+                             f"které zanikly, se nenajdou (dnešní seznam tickerů), nakupuje v den zveřejnění hlášení")
+            else:
+                notes.append(f"{cls.name}: málo hlášení 13F ({len(h)}), vynechán")
+        except Exception as e:
+            notes.append(f"{cls.name}: SEC nedostupné ({e}) - vynechán, zkusí se zítra")
+    return out
+
+
 def long_test(data_api) -> list[str]:
     """Dlouhodobí boti na ~6 letech denní historie - jednou denně (laboratoř běží každých 6 h)."""
     from colony.longtest import run as long_run
@@ -113,12 +133,15 @@ def long_test(data_api) -> list[str]:
     pf = PortfolioAgent()
     pf.research_picks = {}         # výběr firem z 30. 11. 2026 nejde poctivě testovat zpětně -> v testu místo něj celý trh
     agents = [RotationAgent(), LeaderAgent(), LeaderBroadAgent(), DipAgent(), SaverAgent(), TortoiseAgent(), pf]
+    notes = []
+    agents += copycats(notes)
     if os.path.exists(txt) and datetime.fromtimestamp(os.path.getmtime(txt), timezone.utc).strftime("%Y-%m-%d") == today:
         cached = open(txt).read()
         if all(a.name in cached for a in agents):      # nový bot v testu -> přepočítat hned, ne až zítra
             return cached.splitlines()
     try:
         lines, out = long_run(data_api, agents)
+        lines += notes
         json.dump(out, open(os.path.join(config.STATE_DIR, "longtest.json"), "w"), indent=1, default=str)
     except Exception as e:
         lines = [f"DLOUHODOBÝ TEST selhal: {e}"]

@@ -19,6 +19,10 @@ Majitel: Jakub (píše česky, neformálně). Odpovídej česky, srozumitelně, 
   Výsledek na konci `lab.txt`. Od 22. 11. v něm je i Stín (`lab.MULTIYEAR_ONLY`, přehrání `colony/shadowtest.py`).
 - V dlouhodobém testu jsou od 22. 11. i dva kandidáti, kteří ŽIVĚ NEOBCHODUJÍ: Lev-50 (Lev na 50 největších firmách
   ke konci 2021 - bez zkreslení dnešními hvězdami) a Želva (týdenní trend BTC/ETH). Do kolonie jen když projdou (pravidlo 7).
+- KOPÍRÁCI (od 1. 12. 2026 na přání Jakuba, nápad z balíku trader-skill): Kopírák (Buffett/Berkshire), Kopírák-Ackman,
+  Kopírák-Akre kopírují top 10 akcií z čtvrtletních hlášení 13F (SEC) v den jejich zveřejnění. `colony/copycat.py`,
+  převzatý rozbor 13F v `colony/vendor/trader_copycat` (MIT). JEN v dlouhodobém testu (pravidlo 7), živě neobchodují.
+  Hlášení se ukládají do `state/13f-*.json`; SEC chce User-Agent s e-mailem (`SEC_USER_AGENT` v .env, jinak obecný).
 - KLONY STÍNA (od 29. 11. 2026 na přání Jakuba, výjimka z pravidla 7 - jen simulace): Stín Opatrný (menší riziko,
   max 2 pozice), Stín Rychlý (těsnější stop, drží max 24 h), Stín Velký (jen BTC/ETH/SOL... bez meme coinů).
   `colony/agents/shadow.py` (`SHADOW_CLONES`), jdou i do víceletého testu (`lab.MULTIYEAR_ONLY`). Jakub byl upozorněn,

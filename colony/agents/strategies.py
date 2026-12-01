@@ -743,6 +743,77 @@ class LeaderBroadAgent(LeaderAgent):
               "QCOM", "TXN", "WFC", "PYPL", "NEE", "LIN", "ORCL", "UPS", "INTU", "AMD"]
 
 
+class CopycatAgent(DailyAgent):
+    """KOPÍRÁK - kopíruje portfolio známého investora podle jeho čtvrtletního hlášení 13F (SEC).
+    V den, kdy hlášení vyjde (až ~45 dní po konci čtvrtletí), přestaví peněženku na jeho top N
+    akcií ve stejném poměru (žádná nad 25 %). Co investor prodal, prodá; mezi hlášeními nic nemění.
+    Nouzový stop -35 % (investoři jako Buffett drží i přes velké propady).
+    Nápad z balíku trader-skill (/trader-copycat). JEN PRO DLOUHODOBÝ TEST - živě neobchoduje,
+    dokud neprojde pravidlem 7."""
+    name = "Kopírák"
+    cik = "1067983"
+    investor = "Buffett (Berkshire Hathaway)"
+    top_n = 10
+    cap = 0.25
+    max_positions = 10
+    stop_pct = 0.35
+    gated = True                     # v dlouhodobém testu vypíše verdikt pravidla 7
+
+    def __init__(self, wallet=None, hist=None):
+        super().__init__(wallet)
+        self.hist = hist or []           # [{filed, period, positions}] od nejstaršího (copycat.history)
+        self.targets: dict[str, float] = {}
+        self.filed = ""
+        self._sym = ""
+
+    def universe(self, ctx):
+        from ..copycat import weights
+        return sorted({s for h in self.hist for s in weights(h["positions"], self.top_n, self.cap)})
+
+    def on_bars(self, bars: dict, now):
+        from ..copycat import weights
+        day = pd.Timestamp(now).strftime("%Y-%m-%d")
+        known = [h for h in self.hist if h["filed"] < day]        # jen hlášení zveřejněná PŘED dneškem
+        if not known or known[-1]["filed"] == self.filed:
+            return
+        h = known[-1]
+        self.filed = h["filed"]
+        self.targets = {s: v * 0.98 for s, v in weights(h["positions"], self.top_n, self.cap).items()}
+        top = ", ".join(f"{s} {v*100:.0f} %" for s, v in sorted(self.targets.items(), key=lambda kv: -kv[1])[:5])
+        self.news = f"📋 {self.name}: nové hlášení 13F ({h['period']}, vyšlo {h['filed']}): {top}"
+
+    def size_usd(self, price, stop, mood_mult=1.0):
+        w = self.wallet
+        usd = min(w.equity() * self.targets.get(self._sym, 0.0), w.cash * 0.97)
+        return usd if usd >= 10.0 else 0.0
+
+    def entry(self, df, i, ctx):
+        s = ctx.get("symbol", "")
+        self._sym = s
+        if s not in self.targets or (self.filed and self.stopped_since(s, self.filed)):
+            return None
+        p = df["close"].iloc[i]
+        return Entry(stop=p * (1 - self.stop_pct),
+                     reason=f"{self.investor} má {s} v top {self.top_n} (cíl {self.targets[s]*100:.0f} %, 13F z {self.filed})")
+
+    def exit_signal(self, df, i, lot):
+        if self.filed and lot.symbol not in self.targets:
+            return f"{self.investor} už ji nemá v top {self.top_n} (13F z {self.filed})"
+        return None
+
+
+class CopycatAckmanAgent(CopycatAgent):
+    name = "Kopírák-Ackman"
+    cik = "1336528"
+    investor = "Ackman (Pershing Square)"
+
+
+class CopycatAkreAgent(CopycatAgent):
+    name = "Kopírák-Akre"
+    cik = "1112520"
+    investor = "Akre Capital"
+
+
 class TortoiseAgent(DailyAgent):
     """ŽELVA - pomalý trend na bitcoinu a etheru (rozhoduje jednou týdně).
     Každou neděli po zavření dne se podívá: je cena nad průměrem posledních 20 týdnů (140 dní)
