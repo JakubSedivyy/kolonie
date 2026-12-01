@@ -10,7 +10,7 @@ from datetime import datetime, timedelta
 
 import pandas as pd
 
-from .. import config
+from .. import config, riskgate
 from ..indicators import ema, atr, rsi
 from ..wallet import Wallet
 from ..memory import hour_bucket, num_bucket
@@ -144,6 +144,7 @@ class ShadowAgent:
                 why += f" · {note}"
             eq = w.equity()
             usd = min(eq * self.risk_per_trade * mult / stop_pct, eq * self.max_position_frac, w.cash * 0.95)
+            usd = riskgate.gate(w, sym, usd)                     # společná kontrola rizika kolonie
             if usd < config.MIN_ORDER_USD:
                 continue
             qty = usd / p

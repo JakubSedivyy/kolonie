@@ -9,7 +9,7 @@ from zoneinfo import ZoneInfo
 
 import pandas as pd
 
-from . import config, survival, report, longtest as longtest_mod
+from . import config, survival, report, riskgate, longtest as longtest_mod
 from .agents.base import Executor, BarAgent
 from .agents.strategies import (OrbitAgent, TrendAgent, MemeAgent, WaveAgent, WhisperAgent, BearAgent, CaptainAgent,
                                 RotationAgent, LeaderAgent, DipAgent, SaverAgent, PortfolioAgent)
@@ -53,6 +53,8 @@ class Colony:
         self.assets = AlpacaAssets(self.broker.tc)
         self.dex = DexScreener()
         self.exec = Executor(self.broker, self._on_trade)
+        # společná kontrola rizika pro všechny boty (páka zakázaná, max 25 % v jednom symbolu, 5 % hotovost)
+        riskgate.ACTIVE = riskgate.RiskGate(lambda: self.wallets, self._on_trade)
         self.bar_agents: list[BarAgent] = [OrbitAgent(), TrendAgent(), MemeAgent(), WaveAgent(), WhisperAgent(), BearAgent(),
                                            CaptainAgent(), RotationAgent(), LeaderAgent(), DipAgent(), SaverAgent()]
         self.degen = DegenAgent(self.dex, radar=self.radar)

@@ -5,7 +5,7 @@ from __future__ import annotations
 import logging
 from datetime import datetime, timezone
 
-from .. import config
+from .. import config, riskgate
 from ..wallet import Wallet
 from ..memory import hour_bucket, num_bucket
 
@@ -172,10 +172,13 @@ class DegenAgent:
             usd = min(self.position_usd * mult, w.cash * 0.9 / (1 + config.COSTS[self.asset_class]["fee"]))
             if usd < config.MIN_ORDER_USD:
                 break
+            sym = f'{p["baseToken"]["symbol"]}·{p["baseToken"]["address"][:4]}'
+            usd = riskgate.gate(w, sym, usd)                     # společná kontrola rizika kolonie
+            if usd < config.MIN_ORDER_USD:
+                continue
             liq = float(p["liquidity"]["usd"])
             price = float(p["priceUsd"]) * (1 + self.slippage(liq))
             qty = usd / price           # poplatek 1 % strhne peněženka navíc
-            sym = f'{p["baseToken"]["symbol"]}·{p["baseToken"]["address"][:4]}'
             w.open(sym, qty, price, stop=price * (1 - self.stop_loss),
                    reason=f"skóre {s:.1f}" + (f" · {note}" if note else ""), now=now, apply_slippage=False,
                    meta={"pair": p["pairAddress"], "token": p["baseToken"]["address"], "liq": liq,

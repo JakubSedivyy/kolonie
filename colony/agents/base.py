@@ -8,6 +8,7 @@ import pandas as pd
 
 from .. import config
 from ..wallet import Wallet, is_short
+from .. import riskgate
 
 log = logging.getLogger("colony.agent")
 
@@ -171,7 +172,7 @@ class Executor:
               short=False):
         w = agent.wallet
         fee_buf = 1 + w.costs["fee"] + w.costs["slip"]
-        usd = min(usd, w.cash / fee_buf)
+        usd = riskgate.gate(w, symbol, min(usd, w.cash / fee_buf))     # společná kontrola rizika kolonie
         if usd < config.MIN_ORDER_USD:
             return None
         if short:
@@ -196,6 +197,8 @@ class Executor:
         """Přikoupí k pozici, kterou bot už drží (jen long)."""
         w = agent.wallet
         usd = min(usd, w.cash / (1 + w.costs["fee"] + w.costs["slip"]))
+        if symbol in w.lots:
+            usd = riskgate.gate(w, symbol, usd)
         if symbol not in w.lots or usd < config.MIN_ORDER_USD:
             return None
         try:

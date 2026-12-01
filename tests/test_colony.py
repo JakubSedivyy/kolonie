@@ -1969,6 +1969,35 @@ def test_copycat_13f():
     assert w_.lots["CCC"].opened[:10] > "2024-05-15"            # nekoupil dřív, než hlášení vyšlo
 
 
+def test_riskgate_whole_colony():
+    from colony import riskgate
+    from colony.agents.base import Executor
+    from colony.broker import SimBroker
+    a, b = Wallet("A", "crypto"), Wallet("B", "stock")
+    g = riskgate.RiskGate(lambda: [a, b])
+    assert g.allow(b, "SQQQ", 100)[0] == 0                      # páka / inverzní ETF zakázané
+    assert g.allow(b, "ITOT", 900)[0] == 900                    # široký fond: bez stropu
+    usd, why = g.allow(a, "BTC/USD", 600)                       # max 25 % peněženky
+    assert abs(usd - 250) < 1e-6 and "peněženky" in why
+    a.open("ETH/USD", 2.0, 100.0, stop=90, target=None, trail_pct=None, max_hold_min=None, reason="x",
+           apply_slippage=False)
+    assert g.allow(a, "ETH/USD", 200)[0] < 60                   # už drží ~20 %, zbývá ~5 %
+    a.cash = 60.0                                               # rezerva 5 % hotovosti
+    assert g.allow(a, "SOL/USD", 50)[0] < 50
+    # zapnutá kontrola mění jen peněženky živé kolonie; cizí (testy, dlouhodobý test) nechá být
+    old = riskgate.ACTIVE
+    try:
+        riskgate.ACTIVE = g
+        assert riskgate.gate(Wallet("X", "crypto"), "BTC/USD", 600) == 600
+        c = Wallet("C", "crypto")
+        g2 = riskgate.RiskGate(lambda: [c]); riskgate.ACTIVE = g2
+        lot = Executor(SimBroker()).enter(type("Ag", (), {"wallet": c, "crypto": True, "name": "C"})(), "BTC/USD", 100.0,
+                                          Entry(stop=90.0), 800.0, datetime.now(timezone.utc))
+        assert lot and lot.qty * 100 <= 251                     # exekutor nákup zmenšil na 25 %
+    finally:
+        riskgate.ACTIVE = old
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):

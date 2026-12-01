@@ -23,6 +23,10 @@ Majitel: Jakub (píše česky, neformálně). Odpovídej česky, srozumitelně, 
   Kopírák-Akre kopírují top 10 akcií z čtvrtletních hlášení 13F (SEC) v den jejich zveřejnění. `colony/copycat.py`,
   převzatý rozbor 13F v `colony/vendor/trader_copycat` (MIT). JEN v dlouhodobém testu (pravidlo 7), živě neobchodují.
   Hlášení se ukládají do `state/13f-*.json`; SEC chce User-Agent s e-mailem (`SEC_USER_AGENT` v .env, jinak obecný).
+- KONTROLA RIZIKA CELÉ KOLONIE (od 1. 12. 2026 na přání Jakuba, podle /trader-risk + /trader-budget): `colony/riskgate.py`.
+  Každý nákup (Executor.enter/add, Stín a klony, Degen II) projde: páka/inverzní ETF zakázané, max 25 % peněženky
+  i max 25 % celé kolonie v jednom symbolu, 5 % hotovosti v peněžence. Široké fondy/hotovost (`riskgate.FUNDS`) výjimkou.
+  Objednávku zmenší, pod minimem zablokuje, důvod jde do událostí (🛡️). Jen živá kolonie (testy/dlouhodobý test beze změny).
 - KLONY STÍNA (od 29. 11. 2026 na přání Jakuba, výjimka z pravidla 7 - jen simulace): Stín Opatrný (menší riziko,
   max 2 pozice), Stín Rychlý (těsnější stop, drží max 24 h), Stín Velký (jen BTC/ETH/SOL... bez meme coinů).
   `colony/agents/shadow.py` (`SHADOW_CLONES`), jdou i do víceletého testu (`lab.MULTIYEAR_ONLY`). Jakub byl upozorněn,
