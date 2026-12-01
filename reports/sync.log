@@ -1,10 +1,6 @@
 
 [notice] A new release of pip is available: 26.2.2 -> 26.3
 [notice] To update, run: /root/colony/.venv/bin/python3 -m pip install --upgrade pip
-2026-11-19T06:57:07Z nasazena verze 50cc4da: Paměť posuzuje nákupy a sázky na pokles zvlášť
-
-[notice] A new release of pip is available: 26.2.2 -> 26.3
-[notice] To update, run: /root/colony/.venv/bin/python3 -m pip install --upgrade pip
 2026-11-21T12:20:09Z nasazena verze d11b40a: Šeptač, Kapitán a Věštec na hřbitov (na přání Jakuba)
 
 [notice] A new release of pip is available: 26.2.2 -> 26.3
@@ -58,3 +54,7 @@
 [notice] A new release of pip is available: 26.2.2 -> 26.3
 [notice] To update, run: /root/colony/.venv/bin/python3 -m pip install --upgrade pip
 2026-12-01T19:20:17Z nasazena verze 317bee3: Kopíráci: kopírování portfolií investorů z 13F (jen dlouhodobý test)
+
+[notice] A new release of pip is available: 26.2.2 -> 26.3
+[notice] To update, run: /root/colony/.venv/bin/python3 -m pip install --upgrade pip
+2026-12-01T21:05:48Z nasazena verze 16006bd: Portfolio jako ETF: 15 největších firem světa podle tržní hodnoty
