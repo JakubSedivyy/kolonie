@@ -1,29 +1,41 @@
 ŽIVÝ STAV KOLONIE (papír) | běží od 2026-11-02T11:46 UTC
 
-Kompas [ALIVE] $988.71 (-1.13 %) | obchodů 0, úspěšnost 0 %, PF 0.00, max propad 3.3 %, poplatky $0.0
-   otevřeno VTI: nákup 368.036, teď 360.97 (-1.9 %) - mezi 3 nejsilnějšími ETF (průměrný růst 3/6/12 měs. +4.0 %)
-   otevřeno DBC: nákup 29.7749, teď 29.38 (-1.3 %) - mezi 3 nejsilnějšími ETF (průměrný růst 3/6/12 měs. +11.2 %)
-   otevřeno VNQ: nákup 96.2381, teď 95.13 (-1.2 %) - mezi 3 nejsilnějšími ETF (průměrný růst 3/6/12 měs. +4.7 %)
+Kompas [ALIVE] $993.37 (-0.66 %) | obchodů 0, úspěšnost 0 %, PF 0.00, max propad 3.3 %, poplatky $0.0
+   otevřeno VTI: nákup 368.036, teď 361.77 (-1.7 %) - mezi 3 nejsilnějšími ETF (průměrný růst 3/6/12 měs. +4.0 %)
+   otevřeno DBC: nákup 29.7749, teď 29.96 (+0.6 %) - mezi 3 nejsilnějšími ETF (průměrný růst 3/6/12 měs. +11.2 %)
+   otevřeno VNQ: nákup 96.2381, teď 94.445 (-1.9 %) - mezi 3 nejsilnějšími ETF (průměrný růst 3/6/12 měs. +4.7 %)
 
-Lev [ALIVE] $972.35 (-2.77 %) | obchodů 1, úspěšnost 0 %, PF 0.00, max propad 6.8 %, poplatky $0.0
-   otevřeno LLY: nákup 1462.96, teď 1394.3 (-4.7 %) - 3. nejsilnější velká firma (6 měs. +25 %), nad 200denním průměrem
-   otevřeno MA: nákup 667.504, teď 664.65 (-0.4 %) - 2. nejsilnější velká firma (6 měs. +25 %), nad 200denním průměrem
-   otevřeno MSFT: nákup 521.475, teď 486.14 (-6.8 %) - 1. nejsilnější velká firma (6 měs. +28 %), nad 200denním průměrem
-   otevřeno V: nákup 430.027, teď 428.9 (-0.3 %) - 4. nejsilnější velká firma (6 měs. +23 %), nad 200denním průměrem
-   otevřeno AAPL: nákup 352.362, teď 352.57 (+0.1 %) - 5. nejsilnější velká firma (6 měs. +15 %), nad 200denním průměrem
+Lev [ALIVE] $967.35 (-3.26 %) | obchodů 1, úspěšnost 0 %, PF 0.00, max propad 6.8 %, poplatky $0.0
+   otevřeno LLY: nákup 1462.96, teď 1402.59 (-4.1 %) - 3. nejsilnější velká firma (6 měs. +25 %), nad 200denním průměrem
+   otevřeno MA: nákup 667.504, teď 661.57 (-0.9 %) - 2. nejsilnější velká firma (6 měs. +25 %), nad 200denním průměrem
+   otevřeno MSFT: nákup 521.475, teď 478.865 (-8.2 %) - 1. nejsilnější velká firma (6 měs. +28 %), nad 200denním průměrem
+   otevřeno V: nákup 430.027, teď 426.07 (-0.9 %) - 4. nejsilnější velká firma (6 měs. +23 %), nad 200denním průměrem
+   otevřeno AAPL: nákup 352.362, teď 350.13 (-0.6 %) - 5. nejsilnější velká firma (6 měs. +15 %), nad 200denním průměrem
    2026-11-17T14:30 META: -3.92 $ (-2.1 %) trend zlomen (pod 200denním průměrem nebo 6 měsíců bez růstu)
 
 Sokol [ALIVE] $973.21 (-2.68 %) | obchodů 2, úspěšnost 0 %, PF 0.00, max propad 5.7 %, poplatky $0.0
    2026-11-24T14:30 DIA: -12.58 $ (-2.6 %) odraz hotový (nad 5denním průměrem)
    2026-11-24T14:30 IVV: -13.46 $ (-2.8 %) odraz hotový (nad 5denním průměrem)
 
-Spořič [ALIVE] $989.08 (-1.09 %) | obchodů 0, úspěšnost 0 %, PF 0.00, max propad 2.0 %, poplatky $0.0
-   otevřeno IBIT: nákup 36.3648, teď 32.94 (-9.4 %) - pravidelné spoření: první týdenní nákup
-   otevřeno VOO: nákup 674.51, teď 672.82 (-0.3 %) - pravidelné spoření: první týdenní nákup
+Spořič [ALIVE] $993.50 (-0.65 %) | obchodů 0, úspěšnost 0 %, PF 0.00, max propad 2.0 %, poplatky $0.0
+   otevřeno IBIT: nákup 36.3648, teď 34.28 (-5.7 %) - pravidelné spoření: první týdenní nákup
+   otevřeno VOO: nákup 674.51, teď 674.465 (-0.0 %) - pravidelné spoření: první týdenní nákup
 
-Portfolio [ALIVE] $49981.31 (-0.04 %) | obchodů 0, úspěšnost 0 %, PF 0.00, max propad 0.0 %, poplatky $0.0
-   otevřeno MSFT: nákup 493.747, teď 486.835 (-1.4 %) - výběr velkých firem: čistá marže 41 %, zisk na akcii +31 %, cloud a AI
-   otevřeno XOM: nákup 162.981, teď 161.73 (-0.8 %) - výběr velkých firem: energie, nejvyšší volné peníze (6,6 %), skoro bez
+Portfolio [ALIVE] $49921.98 (-0.16 %) | obchodů 0, úspěšnost 0 %, PF 0.00, max propad 0.3 %, poplatky $0.0
+   otevřeno MSFT: nákup 484.633, teď 478.865 (-1.2 %) - výběr velkých firem: čistá marže 41 %, zisk na akcii +31 %, cloud a AI
+   otevřeno XOM: nákup 162.981, teď 162.71 (-0.2 %) - výběr velkých firem: energie, nejvyšší volné peníze (6,6 %), skoro bez
+   otevřeno GOOG: nákup 292.906, teď 294.25 (+0.5 %) - výběr velkých firem: P/E ~14, výnos z kapitálu 43 %, vyhledávání + clo
+   otevřeno PDBC: nákup 17.8489, teď 17.875 (+0.1 %) - rotace: mezi 3 nejsilnějšími ETF (cíl 5 %)
+   otevřeno V: nákup 427.183, teď 426.07 (-0.3 %) - výběr velkých firem: čistá marže 51 %, výnos z kapitálu 65 %, platby p
+   otevřeno VGIT: nákup 57.3286, teď 57.165 (-0.3 %) - pojistka: zlato/dluhopisy v růstovém trendu (cíl 6 %)
+   otevřeno XLRE: nákup 43.6318, teď 43.325 (-0.7 %) - rotace: mezi 3 nejsilnějšími ETF (cíl 5 %)
+   otevřeno AMZN: nákup 255.648, teď 255.79 (+0.1 %) - výběr velkých firem: zisk na akcii +29 %, cloud AWS; teď hodně investu
+   otevřeno ITOT: nákup 160.86, teď 160.355 (-0.3 %) - jádro: celý americký trh v růstovém trendu (cíl 5 %)
+   otevřeno JNJ: nákup 273.142, teď 268.635 (-1.7 %) - výběr velkých firem: zdravotnictví, obranná firma, dividenda ~1,9 % (c
+   otevřeno JPM: nákup 324.562, teď 323.405 (-0.4 %) - výběr velkých firem: největší banka USA, P/E ~13,5, dividenda ~2 % (cí
+   otevřeno META: nákup 639.279, teď 643.16 (+0.6 %) - výběr velkých firem: tržby +22 %, P/E ~21; velké investice do AI (cíl 
+   otevřeno NVDA: nákup 156.288, teď 157.08 (+0.5 %) - výběr velkých firem: tržby +65 %, marže 62 %, P/E ~16; nejvíc kolísá (
+   otevřeno SHV: nákup 110.065, teď 110.005 (-0.1 %) - bezpečná část: krátké státní dluhopisy (úrok, skoro bez kolísání) (cíl
 
 Degen II [ALIVE] $995.89 (-0.41 %) | obchodů 5, úspěšnost 40 %, PF 0.77, max propad 1.0 %, poplatky $1.49
    2026-11-04T23:14 GTA·7F8B: +4.31 $ (+28.5 %) cíl zisku
@@ -59,25 +71,25 @@ Stín Velký [ALIVE] $958.02 (-4.20 %) | obchodů 4, úspěšnost 0 %, PF 0.00, 
    2026-11-30T23:00 AVAX/USD: -10.51 $ (-3.2 %) stop-loss
    2026-12-01T03:00 LINK/USD: -11.23 $ (-3.6 %) stop-loss
 
-CELKEM (živí boti) $58720.50 z $59000 (-0.47 %)
+CELKEM (živí boti) $58665.25 z $59000 (-0.57 %)
 HŘBITOV: Orbit ($1001, 2 obch.), Trendy ($996, 12 obch.), Memec ($993, 39 obch.), Vlna ($976, 14 obch.), Šeptač ($999, 0 obch.), Medvěd ($935, 18 obch.), Kapitán ($999, 0 obch.), Lovec ($965, 10 obch.), Věštec ($999, 0 obch.)
-SROVNÁNÍ S TRHEM od 2026-11-02 (kdyby se jen drželo): S&P 500 -2.6 %, bitcoin -22.6 %
+SROVNÁNÍ S TRHEM od 2026-11-02 (kdyby se jen drželo): S&P 500 -2.1 %, bitcoin -22.3 %
 
 POSLEDNÍ UDÁLOSTI:
-   2026-11-30T23:01:35+00:00 🔻 Stín Velký (simulace) uzavřel short AVAX/USD: -10.51 $ (-3.2 %) - stop-loss
-   2026-11-30T23:01:35+00:00 🤕 Stín Opatrný dnes ztratil 5.1 % - do zítřka nesmí obchodovat
-   2026-11-30T23:01:35+00:00 🤕 Stín Rychlý dnes ztratil 5.8 % - do zítřka nesmí obchodovat
-   2026-11-30T23:27:07+00:00 🌡️ Nálada trhu: risk_off → neutral (BTC ↑, S&P ↓)
-   2026-12-01T00:00:07+00:00 💪 Stín Opatrný se vyléčil a zase obchoduje
-   2026-12-01T00:00:07+00:00 💪 Stín Rychlý se vyléčil a zase obchoduje
-   2026-12-01T00:27:08+00:00 🌡️ Nálada trhu: neutral → risk_off (BTC ↓, S&P ↓)
-   2026-12-01T02:00:57+00:00 🔻 Stín Opatrný (simulace) uzavřel short ADA/USD: -14.97 $ (-3.5 %) - stop-loss
-   2026-12-01T02:27:12+00:00 🌡️ Nálada trhu: risk_off → neutral (BTC ↑, S&P ↓)
-   2026-12-01T03:00:50+00:00 🔻 Stín (simulace) uzavřel short LINK/USD: -11.70 $ (-3.6 %) - stop-loss
-   2026-12-01T03:00:59+00:00 🔻 Stín Opatrný (simulace) uzavřel short LINK/USD: -15.75 $ (-3.6 %) - stop-loss
-   2026-12-01T03:01:08+00:00 🔻 Stín Rychlý (simulace) uzavřel short BTC/USD: -10.45 $ (-3.5 %) - stop-loss
-   2026-12-01T03:01:08+00:00 🔻 Stín Rychlý (simulace) uzavřel short LINK/USD: -11.57 $ (-3.6 %) - stop-loss
-   2026-12-01T03:01:12+00:00 🔻 Stín Velký (simulace) uzavřel short LINK/USD: -11.23 $ (-3.6 %) - stop-loss
    2026-12-01T07:08:18+00:00 🐣 Kolonie startuje (papírový účet). Boti: Orbit, Trendy, Memec, Vlna, Šeptač, Medvěd, Kapitán, Kompas, Lev, Sokol, Spořič, Portfolio, 
+   2026-12-01T14:31:21+00:00 🧭 Kompas: výběr na 2026-12: DBC +8.9 %, VNQ +2.6 %, VTI +0.5 % (hodnoceno 9 z 9 ETF)
+   2026-12-01T14:33:30+00:00 🟢 Portfolio KOUPIL GOOG za $878.72 @ 292.906 (výběr velkých firem: P/E ~14, výnos z kapitálu 43 %, vyhledávání + cloud; po výprodeji A
+   2026-12-01T14:36:47+00:00 🟢 Portfolio KOUPIL PDBC za $2539.89 @ 17.8489 (rotace: mezi 3 nejsilnějšími ETF (cíl 5 %))
+   2026-12-01T14:37:32+00:00 🟢 Portfolio KOUPIL V za $1518.40 @ 427.183 (výběr velkých firem: čistá marže 51 %, výnos z kapitálu 65 %, platby po celém světě (cíl 3
+   2026-12-01T14:37:41+00:00 🟢 Portfolio KOUPIL VGIT za $3182.05 @ 57.3286 (pojistka: zlato/dluhopisy v růstovém trendu (cíl 6 %))
+   2026-12-01T14:37:48+00:00 🟢 Portfolio KOUPIL XLRE za $2537.96 @ 43.6318 (rotace: mezi 3 nejsilnějšími ETF (cíl 5 %))
+   2026-12-01T14:41:53+00:00 🟢 Portfolio PŘIKOUPIL MSFT za $1033.74 @ 480.16 - celkem vloženo $1527.98 (dorovnání na cíl 3 %)
+   2026-12-01T14:41:56+00:00 🟢 Portfolio KOUPIL AMZN za $1519.25 @ 255.648 (výběr velkých firem: zisk na akcii +29 %, cloud AWS; teď hodně investuje (volné peníze 
+   2026-12-01T14:41:57+00:00 🟢 Portfolio KOUPIL ITOT za $2539.51 @ 160.86 (jádro: celý americký trh v růstovém trendu (cíl 5 %))
+   2026-12-01T14:42:01+00:00 🟢 Portfolio KOUPIL JNJ za $1519.30 @ 273.142 (výběr velkých firem: zdravotnictví, obranná firma, dividenda ~1,9 % (cíl 3 %))
+   2026-12-01T14:42:03+00:00 🟢 Portfolio KOUPIL JPM za $1518.92 @ 324.562 (výběr velkých firem: největší banka USA, P/E ~13,5, dividenda ~2 % (cíl 3 %))
+   2026-12-01T14:42:04+00:00 🟢 Portfolio KOUPIL META za $1518.61 @ 639.279 (výběr velkých firem: tržby +22 %, P/E ~21; velké investice do AI (cíl 3 %))
+   2026-12-01T14:42:06+00:00 🟢 Portfolio KOUPIL NVDA za $1518.12 @ 156.288 (výběr velkých firem: tržby +65 %, marže 62 %, P/E ~16; nejvíc kolísá (−38 % od maxima) 
+   2026-12-01T14:42:13+00:00 🟢 Portfolio KOUPIL SHV za $24471.35 @ 110.065 (bezpečná část: krátké státní dluhopisy (úrok, skoro bez kolísání) (cíl 49 %))
 
-GROK (radar trendů): Grok odmítl klíč, pauza do 2026-12-01T13:08 - HTTP 400: {"code":"invalid-argument","error":"Incorrect API key provided. You can obtain an API key 
+GROK (radar trendů): Grok odmítl klíč, pauza do 2026-12-01T21:09 - HTTP 400: {"code":"invalid-argument","error":"Incorrect API key provided. You can obtain an API key 
