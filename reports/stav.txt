@@ -73,10 +73,9 @@ Stín Velký [ALIVE] $958.02 (-4.20 %) | obchodů 4, úspěšnost 0 %, PF 0.00, 
 
 CELKEM (živí boti) $58714.30 z $59000 (-0.48 %)
 HŘBITOV: Orbit ($1001, 2 obch.), Trendy ($996, 12 obch.), Memec ($993, 39 obch.), Vlna ($976, 14 obch.), Šeptač ($999, 0 obch.), Medvěd ($935, 18 obch.), Kapitán ($999, 0 obch.), Lovec ($965, 10 obch.), Věštec ($999, 0 obch.)
-SROVNÁNÍ S TRHEM od 2026-11-02 (kdyby se jen drželo): S&P 500 -1.7 %, bitcoin -23.0 %
+SROVNÁNÍ S TRHEM od 2026-11-02 (kdyby se jen drželo): S&P 500 -1.7 %, bitcoin -23.4 %
 
 POSLEDNÍ UDÁLOSTI:
-   2026-12-01T14:41:53+00:00 🟢 Portfolio PŘIKOUPIL MSFT za $1033.74 @ 480.16 - celkem vloženo $1527.98 (dorovnání na cíl 3 %)
    2026-12-01T14:41:56+00:00 🟢 Portfolio KOUPIL AMZN za $1519.25 @ 255.648 (výběr velkých firem: zisk na akcii +29 %, cloud AWS; teď hodně investuje (volné peníze 
    2026-12-01T14:41:57+00:00 🟢 Portfolio KOUPIL ITOT za $2539.51 @ 160.86 (jádro: celý americký trh v růstovém trendu (cíl 5 %))
    2026-12-01T14:42:01+00:00 🟢 Portfolio KOUPIL JNJ za $1519.30 @ 273.142 (výběr velkých firem: zdravotnictví, obranná firma, dividenda ~1,9 % (cíl 3 %))
@@ -92,5 +91,6 @@ POSLEDNÍ UDÁLOSTI:
    2026-12-01T21:05:51+00:00 🌡️ Nálada trhu: neutral → risk_on (BTC ↑, S&P ↑)
    2026-12-01T21:15:11+00:00 📊 Denní souhrn 01.12. · nálada trhu: risk_on
 💀 Orbit: $1000.91 (+0.1 %) · 2 obch. · úspěšnost 50 % · PF 2.33 · ✝ vyřazen na přání Jaku
+   2026-12-01T23:05:56+00:00 🌡️ Nálada trhu: risk_on → neutral (BTC ↓, S&P ↑)
 
 GROK (radar trendů): Grok odmítl klíč, pauza do 2026-12-02T03:06 - HTTP 400: {"code":"invalid-argument","error":"Incorrect API key provided. You can obtain an API key 
