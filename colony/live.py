@@ -93,6 +93,7 @@ class Colony:
         self.bench: dict = {}                      # srovnání s trhem: cena S&P 500 a BTC při startu kolonie a teď
         self.ctx = {"radar": self.radar}
         self.last_bar: dict[str, str] = {}
+        self.retry_bar: dict[str, tuple] = {}         # denní bot: neprošlý nákup -> (svíčka, pokusů, kdy znovu)
         self.blacklist: dict[str, int] = {}        # sdílené: symbol -> počet stop-lossů dnes
         self.blacklist_day = ""
         self._quote_warned: set = set()
@@ -330,6 +331,8 @@ class Colony:
             self.events.append((utcnow().isoformat(timespec="seconds"), f"🧠 {bot} nekoupil {symbol} - {note}"))
             del self.events[:-150]
 
+    RETRIES = 3
+
     def run_bar_agent(self, a: BarAgent, now):
         w = a.wallet
         if w.status == "DEAD":
@@ -338,8 +341,12 @@ class Colony:
             return
         boundary = pd.Timestamp(now).floor(f"{a.minutes}min")
         key = boundary.isoformat()
-        if self.last_bar.get(a.name) == key or (now - boundary.to_pydatetime()).total_seconds() < 15:
+        if (now - boundary.to_pydatetime()).total_seconds() < 15:
             return
+        if self.last_bar.get(a.name) == key:
+            r = self.retry_bar.get(a.name)            # 1. 12. 2026: neprošlý nákup denního bota zkusit znovu týž den
+            if not (r and r[0] == key and r[2] and now >= r[2]):
+                return
         syms = list(dict.fromkeys(a.universe(self.ctx) + list(w.lots)))
         start = now - timedelta(minutes=a.minutes * (a.lookback_bars + 5))
         if isinstance(a, OrbitAgent):
@@ -351,6 +358,7 @@ class Colony:
             return                                      # svíčka se zkusí znovu při dalším průchodu
         self.last_bar[a.name] = key
         mult = MOOD_MULT[self.mood]
+        failed = False
         closed = {s: raw[raw.index + pd.Timedelta(minutes=a.minutes) <= pd.Timestamp(now)]   # jen zavřené svíčky
                   for s, raw in bars.items()}
         if hasattr(a, "on_bars"):                       # boti, kteří porovnávají symboly mezi sebou (žebříček)
@@ -450,7 +458,17 @@ class Colony:
             if note:
                 e.reason += f" · {note}"
             lot = self.exec.enter(a, s, price, e, usd, now, meta={"features": feats}, short=short)
+            failed = failed or not lot
             self._k(self.kronika.signal, a.name, s, price, taken=bool(lot), skip_reason="" if lot else "příkaz neprošel", **sig)
+
+        if a.minutes >= 1440:                           # denní bot jinak čeká na další den (30. 11. Portfolio: 12 z 14 nákupů)
+            r = self.retry_bar.get(a.name)
+            n = r[1] if r and r[0] == key else 0
+            if failed and n < self.RETRIES:
+                self.retry_bar[a.name] = (key, n + 1, now + timedelta(minutes=10))
+                log.warning("%s: nákup neprošel, zkusím znovu za 10 min (pokus %d/%d)", a.name, n + 1, self.RETRIES)
+            else:
+                self.retry_bar.pop(a.name, None)
 
         if isinstance(a, OrbitAgent) and w.lots and a.must_flatten(pd.Timestamp(now)):
             self._close_all(a, "konec obchodního dne", now)

@@ -63,8 +63,17 @@ class AlpacaBroker:
             self.tc.cancel_order_by_id(order_id)
         except Exception:
             pass
+        # 1. 12. 2026: počkat, až zrušení opravdu doběhne - jinak se kousek může vyplnit až po přečtení
+        # a na účtu by zůstaly akcie, o kterých bot neví. A zapsat to do logu (dřív to bylo potichu).
         o = self.tc.get_order_by_id(order_id)
+        t1 = time.time()
+        while o.status not in (OrderStatus.CANCELED, OrderStatus.FILLED, OrderStatus.REJECTED,
+                               OrderStatus.EXPIRED) and time.time() - t1 < 15:
+            time.sleep(1)
+            o = self.tc.get_order_by_id(order_id)
         q = float(o.filled_qty or 0)
+        log.warning("order %s %s nevyplněn do %ss -> zrušen, vyplněno %s ks (%s)",
+                    order_id, getattr(o, "symbol", ""), timeout, q, o.status)
         return Fill(q, float(o.filled_avg_price), str(o.id)) if q > 0 else None
 
     def _is_fractionable(self, symbol):

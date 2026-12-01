@@ -1,6 +1,6 @@
 """Testy bez internetu: syntetická data, falešná Alpaka a DexScreener.
 Spuštění:  python -m pytest -q tests   (nebo python tests/test_colony.py)"""
-import os, sys, tempfile, time, types, json
+import os, sys, tempfile, time, types, json, logging
 from datetime import datetime, timedelta, timezone
 
 import numpy as np
@@ -936,6 +936,32 @@ def test_live_colony_ticks():
     sok = [a for a in c3.bar_agents if a.name == "Sokol"][0]
     c3.run_bar_agent(sok, now)
     assert "Sokol" not in c3.last_bar
+    # 1. 12. 2026: neprošlý nákup denního bota se týž den zkusí znovu (30. 11. Portfolio koupilo jen 2 ze 14)
+    c3.data.bars = real_bars
+    sav3 = [a for a in c3.bar_agents if a.name == "Spořič"][0]
+    sav3.wallet.lots.clear(); sav3.wallet.cash = 1000.0
+    real_buy, c3.exec.broker.buy_usd = c3.exec.broker.buy_usd, lambda *a, **k: None    # Alpaca nevyplní
+    c3.last_bar, c3.retry_bar = {}, {}
+    c3.run_bar_agent(sav3, now)
+    key = c3.last_bar["Spořič"]
+    assert not sav3.wallet.lots and c3.retry_bar["Spořič"][:2] == (key, 1), c3.retry_bar
+    c3.run_bar_agent(sav3, now)                                   # hned znovu ne - až za 10 min
+    assert c3.retry_bar["Spořič"][1] == 1
+    c3.exec.broker.buy_usd = real_buy
+    c3.retry_bar["Spořič"] = (key, 1, now - timedelta(seconds=1))
+    c3.run_bar_agent(sav3, now)
+    assert set(sav3.wallet.lots) == {"VOO", "IBIT"} and "Spořič" not in c3.retry_bar, (sav3.wallet.lots, c3.retry_bar)
+    c3.run_bar_agent(sav3, now)                                   # povedlo se -> už nic
+    assert all(abs(l.cost - 200) < 1 for l in sav3.wallet.lots.values())
+    c3.exec.broker.buy_usd = lambda *a, **k: None                 # pokusy mají strop
+    sav3.wallet.lots.clear(); c3.retry_bar = {}
+    for _ in range(6):
+        r = c3.retry_bar.get("Spořič")
+        if r:
+            c3.retry_bar["Spořič"] = (r[0], r[1], now - timedelta(seconds=1))
+        c3.run_bar_agent(sav3, now)
+    assert "Spořič" not in c3.retry_bar
+    c3.exec.broker.buy_usd = real_buy
 
 
 class FakeResp:
@@ -1870,6 +1896,53 @@ def test_portfolio_research_picks_capital_and_sharing():
     assert pf.targets and pf.week == "2026-49" and any("Portfolio na týden" in m for m in sent)
     # sdílení: portfolio smí nakoupit MSFT, i když ho drží Lev; ostatní boti ne
     assert PortfolioAgent.may_share and not getattr(LeaderAgent, "may_share", False)
+
+
+def test_alpaca_unfilled_order_waits_for_cancel_and_logs():
+    """1. 12. 2026: příkaz nevyplněný do limitu se zruší, počká se na konečný stav (kousek vyplněný během rušení
+    se nesmí ztratit - jinak by na účtu byly akcie, o kterých bot neví) a zapíše se varování do logu."""
+    from colony import broker as bmod
+    from alpaca.trading.enums import OrderStatus
+    seq = [OrderStatus.NEW, OrderStatus.PENDING_CANCEL, OrderStatus.PENDING_CANCEL, OrderStatus.CANCELED]
+    class TC:
+        n = 0
+        def get_order_by_id(self, oid):
+            st = seq[min(self.n, len(seq) - 1)]; self.n += 1
+            q = 1.0 if st == OrderStatus.CANCELED else 0.0
+            return types.SimpleNamespace(status=st, filled_qty=q, filled_avg_price=493.7 if q else None, id=oid, symbol="MSFT")
+        def cancel_order_by_id(self, oid): pass
+    b = bmod.AlpacaBroker.__new__(bmod.AlpacaBroker); b.tc = TC()
+    real_sleep, bmod.time.sleep = bmod.time.sleep, lambda s: None
+    logs = []
+    h = logging.Handler(); h.emit = lambda r: logs.append(r.getMessage())
+    bmod.log.addHandler(h)
+    try:
+        f = b._wait_fill("o1", timeout=0)
+    finally:
+        bmod.time.sleep = real_sleep; bmod.log.removeHandler(h)
+    assert f and f.qty == 1.0 and f.price == 493.7, f
+    assert any("nevyplněn" in m and "MSFT" in m for m in logs), logs
+
+
+def test_portfolio_tops_up_half_built_position_and_has_room():
+    """1. 12. 2026: MSFT se 30. 11. vyplnil jen 1 kus (~1 % místo ~2,4 %). Pozice pod polovinou cíle se dokoupí,
+    i když je rozdíl menší než pásmo 4 body. A portfolio má místo na všechny symboly plánu."""
+    from colony.agents.strategies import PortfolioAgent
+    a = PortfolioAgent()
+    now = datetime(2026, 11, 30, 15, tzinfo=timezone.utc)
+    frames = {s: _daily(600, 0.002, seed=k) for k, s in enumerate(a.universe({}))}
+    a.targets = a.compute(frames, now); a.week = "2026-49"
+    assert a.max_positions >= len(a.targets), (a.max_positions, len(a.targets))
+    ex = Executor(SimBroker())
+    df = frames["MSFT"]; p = float(df["close"].iloc[-1])
+    ex.enter(a, "MSFT", p, Entry(stop=p * 0.7, reason="t"), p * 1.0, now)          # 1 kus
+    lot = a.wallet.lots["MSFT"]
+    up = a.topup(df, len(df) - 1, lot, now)
+    assert up and up[0] > 0.5 * a.targets["MSFT"] * a.wallet.equity(), up
+    ex2 = Executor(SimBroker())
+    ex2.enter(a, "GOOG", float(frames["GOOG"]["close"].iloc[-1]), Entry(stop=1.0, reason="t"),
+              a.targets["GOOG"] * a.wallet.equity() * 0.9, now)                    # skoro na cíli -> nic
+    assert a.topup(frames["GOOG"], 599, a.wallet.lots["GOOG"], now) is None
 
 
 if __name__ == "__main__":

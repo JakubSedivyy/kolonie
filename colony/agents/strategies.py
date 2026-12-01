@@ -902,8 +902,8 @@ class PortfolioAgent(DailyAgent):
     vol_target, min_scale = 0.16, 0.5
     band = 0.04
     invest = 0.98                  # 2 % hotovost na skluz a celé akcie
-    max_positions = 10
-    stop_pct = 0.30                # jen nouzová pojistka; riziko hlídá trend a brzda
+    max_positions = 20             # 1. 12.: plán má až ~14 symbolů (9 firem + ETF); se stropem 10 by 4 nikdy nekoupil
+    stop_pct = 0.30               # jen nouzová pojistka; riziko hlídá trend a brzda
     family = "portfolio"
     gated = True                   # živě až po projití dlouhodobého testu (pravidlo 7)
 
@@ -1016,12 +1016,16 @@ class PortfolioAgent(DailyAgent):
         return None
 
     def topup(self, df, i, lot, now):
-        """Dokoupit, když je pozice o víc než `band` pod cílem (jednou za týdenní přepočet)."""
+        """Dokoupit, když je pozice o víc než `band` pod cílem (jednou za týdenní přepočet).
+        Od 1. 12. 2026 i když má méně než polovinu cíle - u malých podílů (firma ~2,4 %) by se jinak
+        nedokončený nákup (30. 11. MSFT: vyplnil se 1 kus místo ~2) nikdy nedorovnal."""
         if not self.week or lot.meta.get("topup_key") == self.week:
             return None
         price = float(df["close"].iloc[i])
-        gap = self.targets.get(lot.symbol, 0.0) - self.weight(lot.symbol, price)
-        if gap <= self.band:
+        target = self.targets.get(lot.symbol, 0.0)
+        have = self.weight(lot.symbol, price)
+        gap = target - have
+        if gap <= self.band and have >= target * 0.5:
             return None
         usd = min(gap * self.wallet.equity(), self.wallet.cash * 0.97)
         return (usd, self.week, f"dorovnání na cíl {self.targets[lot.symbol]*100:.0f} %") if usd >= 10 else None
