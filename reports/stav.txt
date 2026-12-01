@@ -61,7 +61,7 @@ Stín Velký [ALIVE] $958.02 (-4.20 %) | obchodů 4, úspěšnost 0 %, PF 0.00, 
 
 CELKEM (živí boti) $58720.50 z $59000 (-0.47 %)
 HŘBITOV: Orbit ($1001, 2 obch.), Trendy ($996, 12 obch.), Memec ($993, 39 obch.), Vlna ($976, 14 obch.), Šeptač ($999, 0 obch.), Medvěd ($935, 18 obch.), Kapitán ($999, 0 obch.), Lovec ($965, 10 obch.), Věštec ($999, 0 obch.)
-SROVNÁNÍ S TRHEM od 2026-11-02 (kdyby se jen drželo): S&P 500 -2.6 %, bitcoin -22.0 %
+SROVNÁNÍ S TRHEM od 2026-11-02 (kdyby se jen drželo): S&P 500 -2.6 %, bitcoin -22.1 %
 
 POSLEDNÍ UDÁLOSTI:
    2026-11-30T23:01:35+00:00 🔻 Stín Velký (simulace) uzavřel short AVAX/USD: -10.51 $ (-3.2 %) - stop-loss
