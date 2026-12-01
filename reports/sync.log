@@ -1,10 +1,6 @@
 
 [notice] A new release of pip is available: 26.2.2 -> 26.3
 [notice] To update, run: /root/colony/.venv/bin/python3 -m pip install --upgrade pip
-2026-11-18T07:08:52Z nasazena verze 309b871: Vlna: long jen když je coin i v delším trendu (nad EMA 200)
-
-[notice] A new release of pip is available: 26.2.2 -> 26.3
-[notice] To update, run: /root/colony/.venv/bin/python3 -m pip install --upgrade pip
 2026-11-19T06:57:07Z nasazena verze 50cc4da: Paměť posuzuje nákupy a sázky na pokles zvlášť
 
 [notice] A new release of pip is available: 26.2.2 -> 26.3
@@ -58,3 +54,7 @@
 [notice] A new release of pip is available: 26.2.2 -> 26.3
 [notice] To update, run: /root/colony/.venv/bin/python3 -m pip install --upgrade pip
 2026-12-01T07:08:17Z nasazena verze b4e0600: Portfolio: nedokončené nákupy se zkusí znovu a dokoupí
+
+[notice] A new release of pip is available: 26.2.2 -> 26.3
+[notice] To update, run: /root/colony/.venv/bin/python3 -m pip install --upgrade pip
+2026-12-01T19:20:17Z nasazena verze 317bee3: Kopíráci: kopírování portfolií investorů z 13F (jen dlouhodobý test)
