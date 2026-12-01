@@ -1,10 +1,10 @@
 KRONIKA - posledních 7 dní (archiv od začátku: state/kronika.db)
-Celkem zapsáno: 948 signálů, 190 obchodů, 696 hodinových snímků radaru, 710 událostí
+Celkem zapsáno: 948 signálů, 190 obchodů, 697 hodinových snímků radaru, 710 událostí
 
 NEKOUPENÉ SIGNÁLY A JAK BY DOPADLY (stínové obchody):
   Degen II  | paměť: když likvidita = do 150k $             |  15x, vyhrálo by 3, průměr -32.8 %
   Degen II  | paměť: když stáří coinu = 6-24 h              |   6x, vyhrálo by 3, průměr -9.7 %
-  Stín      | plno pozic                                    |  40x, vyhrálo by 1, průměr -4.5 %
+  Stín      | plno pozic                                    |  41x, vyhrálo by 1, průměr -4.3 %
   Stín Rychlý | plno pozic                                    |   4x, vyhrálo by 0, průměr -4.2 %
 
 UZAVŘENÉ OBCHODY:
@@ -15,4 +15,4 @@ UZAVŘENÉ OBCHODY:
   Stín Velký |   4 obchodů, 0 výher, průměr -3.2 %, celkem -41.88 $
 
 NEJČASTĚJŠÍ COINY NA RADARU:
-  BTC (168h), CATE (167h), PENGU (145h), ETH (81h), WLFI (75h), PEARL (61h), ZYLO (58h), TOSHI (51h), HYPE (51h), SOL (47h), TRUMP (40h), MON (39h), SUI (39h), PUMPCHAN (39h), EVAA (39h), VVV (38h), XRP (35h), USD1 (31h), KEYCAT (28h), ZEC (26h)
+  BTC (168h), CATE (167h), PENGU (145h), ETH (81h), WLFI (75h), PEARL (60h), ZYLO (58h), HYPE (51h), TOSHI (50h), SOL (47h), TRUMP (41h), SUI (40h), EVAA (40h), PUMPCHAN (39h), MON (38h), VVV (38h), XRP (35h), USD1 (31h), KEYCAT (28h), XMR (26h)
