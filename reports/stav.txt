@@ -44,49 +44,48 @@ Degen II [ALIVE] $995.84 (-0.42 %) | obchodů 5, úspěšnost 40 %, PF 0.77, max
    2026-11-05T22:31 COGE·8UQd: +4.71 $ (+31.1 %) cíl zisku
    2026-11-10T03:01 OnlyCats·BAft: -3.70 $ (-24.4 %) stop-loss
 
-Stín [ALIVE] $982.26 (-1.77 %) | obchodů 72, úspěšnost 43 %, PF 0.95, max propad 15.1 %, poplatky $21.21
-   SHORT PEPE/USD: prodáno za 3.42829e-06, teď 3.455e-06 (-0.8 %) - sestupný trend, -4.1 % za 24 h
-   SHORT BAT/USD: prodáno za 0.0727079, teď 0.0728637 (-0.2 %) - sestupný trend, -3.2 % za 24 h
-   SHORT LINK/USD: prodáno za 8.9004, teď 8.90085 (-0.0 %) - sestupný trend, -5.3 % za 24 h
+Stín [ALIVE] $980.93 (-1.91 %) | obchodů 72, úspěšnost 43 %, PF 0.95, max propad 15.1 %, poplatky $21.21
+   SHORT PEPE/USD: prodáno za 3.42829e-06, teď 3.445e-06 (-0.5 %) - sestupný trend, -4.1 % za 24 h
+   SHORT BAT/USD: prodáno za 0.0727079, teď 0.0732731 (-0.8 %) - sestupný trend, -3.2 % za 24 h
+   SHORT LINK/USD: prodáno za 8.9004, teď 8.9248 (-0.3 %) - sestupný trend, -5.3 % za 24 h
    2026-11-29T19:00 ETH/USD: -0.84 $ (-0.3 %) stop-loss
    2026-11-30T09:00 CRV/USD: -12.86 $ (-3.8 %) stop-loss
    2026-11-30T23:00 ADA/USD: -11.73 $ (-3.4 %) stop-loss
    2026-11-30T23:00 AVAX/USD: -10.62 $ (-3.2 %) stop-loss
    2026-12-01T03:00 LINK/USD: -11.70 $ (-3.6 %) stop-loss
 
-Stín Opatrný [ALIVE] $934.70 (-6.53 %) | obchodů 5, úspěšnost 0 %, PF 0.00, max propad 6.7 %, poplatky $2.15
-   SHORT PEPE/USD: prodáno za 3.42829e-06, teď 3.455e-06 (-0.8 %) - sestupný trend, -4.1 % za 24 h · paměť: podobné obchody -1.5 % -> sázk
-   SHORT BAT/USD: prodáno za 0.0727079, teď 0.0728637 (-0.2 %) - sestupný trend, -3.2 % za 24 h · paměť: podobné obchody -1.7 % -> sázk
+Stín Opatrný [ALIVE] $934.07 (-6.59 %) | obchodů 5, úspěšnost 0 %, PF 0.00, max propad 6.8 %, poplatky $2.15
+   SHORT PEPE/USD: prodáno za 3.42829e-06, teď 3.445e-06 (-0.5 %) - sestupný trend, -4.1 % za 24 h · paměť: podobné obchody -1.5 % -> sázk
+   SHORT BAT/USD: prodáno za 0.0727079, teď 0.0732731 (-0.8 %) - sestupný trend, -3.2 % za 24 h · paměť: podobné obchody -1.7 % -> sázk
    2026-11-30T05:00 TRUMP/USD: -0.70 $ (-1.0 %) stop-loss
    2026-11-30T09:00 CRV/USD: -17.02 $ (-3.8 %) stop-loss
    2026-11-30T18:00 TRUMP/USD: -14.10 $ (-7.2 %) stop-loss
    2026-12-01T02:00 ADA/USD: -14.97 $ (-3.5 %) stop-loss
    2026-12-01T03:00 LINK/USD: -15.75 $ (-3.6 %) stop-loss
 
-Stín Rychlý [ALIVE] $936.54 (-6.35 %) | obchodů 6, úspěšnost 17 %, PF 0.04, max propad 7.2 %, poplatky $2.49
-   SHORT PEPE/USD: prodáno za 3.42829e-06, teď 3.455e-06 (-0.8 %) - sestupný trend, -4.1 % za 24 h · paměť: podobné obchody -1.1 % -> sázk
-   SHORT BAT/USD: prodáno za 0.0727079, teď 0.0728637 (-0.2 %) - sestupný trend, -3.2 % za 24 h · paměť: podobné obchody -1.7 % -> sázk
-   SHORT LINK/USD: prodáno za 8.9004, teď 8.90085 (-0.0 %) - sestupný trend, -5.3 % za 24 h · paměť: podobné obchody -1.1 % -> sázk
+Stín Rychlý [ALIVE] $935.27 (-6.47 %) | obchodů 6, úspěšnost 17 %, PF 0.04, max propad 7.2 %, poplatky $2.49
+   SHORT PEPE/USD: prodáno za 3.42829e-06, teď 3.445e-06 (-0.5 %) - sestupný trend, -4.1 % za 24 h · paměť: podobné obchody -1.1 % -> sázk
+   SHORT BAT/USD: prodáno za 0.0727079, teď 0.0732731 (-0.8 %) - sestupný trend, -3.2 % za 24 h · paměť: podobné obchody -1.7 % -> sázk
+   SHORT LINK/USD: prodáno za 8.9004, teď 8.9248 (-0.3 %) - sestupný trend, -5.3 % za 24 h · paměť: podobné obchody -1.1 % -> sázk
    2026-11-30T09:00 CRV/USD: -12.52 $ (-3.8 %) stop-loss
    2026-11-30T18:00 TRUMP/USD: -17.15 $ (-6.5 %) stop-loss
    2026-11-30T23:00 ADA/USD: -11.44 $ (-3.4 %) stop-loss
    2026-12-01T03:00 BTC/USD: -10.45 $ (-3.5 %) stop-loss
    2026-12-01T03:00 LINK/USD: -11.57 $ (-3.6 %) stop-loss
 
-Stín Velký [ALIVE] $957.55 (-4.25 %) | obchodů 4, úspěšnost 0 %, PF 0.00, max propad 4.4 %, poplatky $1.82
-   SHORT LINK/USD: prodáno za 8.9004, teď 8.90085 (-0.0 %) - sestupný trend, -5.3 % za 24 h
-   SHORT AVAX/USD: prodáno za 6.46127, teď 6.4645 (-0.1 %) - sestupný trend, -2.4 % za 24 h · paměť: podobné obchody -1.4 % -> sázk
+Stín Velký [ALIVE] $956.65 (-4.33 %) | obchodů 4, úspěšnost 0 %, PF 0.00, max propad 4.4 %, poplatky $1.82
+   SHORT LINK/USD: prodáno za 8.9004, teď 8.9248 (-0.3 %) - sestupný trend, -5.3 % za 24 h
+   SHORT AVAX/USD: prodáno za 6.46127, teď 6.47133 (-0.2 %) - sestupný trend, -2.4 % za 24 h · paměť: podobné obchody -1.4 % -> sázk
    2026-11-30T09:00 DOT/USD: -8.78 $ (-2.7 %) stop-loss
    2026-11-30T23:00 ADA/USD: -11.37 $ (-3.4 %) stop-loss
    2026-11-30T23:00 AVAX/USD: -10.51 $ (-3.2 %) stop-loss
    2026-12-01T03:00 LINK/USD: -11.23 $ (-3.6 %) stop-loss
 
-CELKEM (živí boti) $58705.10 z $59000 (-0.50 %)
+CELKEM (živí boti) $58700.97 z $59000 (-0.51 %)
 HŘBITOV: Orbit ($1001, 2 obch.), Trendy ($996, 12 obch.), Memec ($993, 39 obch.), Vlna ($976, 14 obch.), Šeptač ($999, 0 obch.), Medvěd ($935, 18 obch.), Kapitán ($999, 0 obch.), Lovec ($965, 10 obch.), Věštec ($999, 0 obch.)
-SROVNÁNÍ S TRHEM od 2026-11-02 (kdyby se jen drželo): S&P 500 -1.7 %, bitcoin -23.6 %
+SROVNÁNÍ S TRHEM od 2026-11-02 (kdyby se jen drželo): S&P 500 -1.7 %, bitcoin -23.2 %
 
 POSLEDNÍ UDÁLOSTI:
-   2026-12-02T03:01:08+00:00 🛡️ Stín Opatrný: max 25% peněženky v jednom symbolu - nákup BAT/USD zmenšila z $359 na $234
    2026-12-02T03:01:08+00:00 🐻 Stín Opatrný (simulace) otevřel short BAT/USD za $234 @ 0.0727443, stop 0.0758879 - sestupný trend, -3.2 % za 24 h · paměť: podobné 
    2026-12-02T03:01:17+00:00 🛡️ Stín Rychlý: max 25% peněženky v jednom symbolu - nákup BAT/USD zmenšila z $310 na $235
    2026-12-02T03:01:17+00:00 🐻 Stín Rychlý (simulace) otevřel short BAT/USD za $235 @ 0.0727443, stop 0.0756541 - sestupný trend, -3.2 % za 24 h · paměť: podobné o
@@ -101,5 +100,6 @@ POSLEDNÍ UDÁLOSTI:
    2026-12-02T06:59:29+00:00 🐣 Kolonie startuje (papírový účet). Boti: Orbit, Trendy, Memec, Vlna, Šeptač, Medvěd, Kapitán, Kompas, Lev, Sokol, Spořič, Portfolio, 
    2026-12-02T07:01:18+00:00 🛡️ Stín Velký: max 25% peněženky v jednom symbolu - nákup AVAX/USD zmenšila z $316 na $239
    2026-12-02T07:01:18+00:00 🐻 Stín Velký (simulace) otevřel short AVAX/USD za $239 @ 6.4645, stop 6.72308 - sestupný trend, -2.4 % za 24 h · paměť: podobné obchod
+   2026-12-02T07:59:50+00:00 🌡️ Nálada trhu: neutral → risk_on (BTC ↑, S&P ↑)
 
 GROK (radar trendů): Grok odmítl klíč, pauza do 2026-12-02T12:59 - HTTP 400: {"code":"invalid-argument","error":"Incorrect API key provided. You can obtain an API key 
