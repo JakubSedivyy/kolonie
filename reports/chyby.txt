@@ -1,1 +1,2 @@
-Dec 02 09:01:43 ubuntu-1gb-hel1-1 python[671715]: 2026-12-02 09:01:43,797 WARNING colony.trends: radar gdelt: 429 -> pauza 60 min
+Dec 02 10:02:42 ubuntu-1gb-hel1-1 python[671715]: 2026-12-02 10:02:42,672 WARNING colony.trends: radar gdelt: 429 -> pauza 60 min
+Dec 02 10:29:21 ubuntu-1gb-hel1-1 python[671715]: 2026-12-02 10:29:21,537 WARNING colony.dashboard: candles ('Stín', 'LINK/USD', '1440'): ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
