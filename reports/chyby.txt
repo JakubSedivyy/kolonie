@@ -1,2 +1,16 @@
-Dec 02 13:08:15 ubuntu-1gb-hel1-1 python[671715]: 2026-12-02 13:08:15,044 WARNING colony.trends: radar gdelt: 429 -> pauza 60 min
-Dec 02 13:08:15 ubuntu-1gb-hel1-1 python[671715]: 2026-12-02 13:08:15,210 WARNING colony.trends: radar stocktwits: 403 -> pauza 360 min
+Dec 02 13:59:04 ubuntu-1gb-hel1-1 python[671715]: 2026-12-02 13:59:04,834 WARNING colony.trends: radar google_news: 429 -> pauza 60 min
+Dec 02 14:09:45 ubuntu-1gb-hel1-1 python[671715]: 2026-12-02 14:09:45,557 WARNING colony.trends: radar gdelt: 429 -> pauza 60 min
+Dec 02 14:31:09 ubuntu-1gb-hel1-1 python[671715]: 2026-12-02 14:31:09,122 WARNING colony.broker: order 2aa4dcd5-bba0-4936-993f-16876b06bb94 IBIT nevyplněn do 30s -> zrušen, vyplněno 0.0 ks (OrderStatus.CANCELED)
+Dec 02 14:31:40 ubuntu-1gb-hel1-1 python[671715]: 2026-12-02 14:31:40,598 WARNING colony.broker: order c785fef2-e84a-467b-8acc-ace347f49cef GOOG nevyplněn do 30s -> zrušen, vyplněno 0.0 ks (OrderStatus.CANCELED)
+Dec 02 14:31:40 ubuntu-1gb-hel1-1 python[671715]: 2026-12-02 14:31:40,599 WARNING colony.agent: Portfolio sell GOOG nevyplněn, zkusím znovu
+Dec 02 14:32:11 ubuntu-1gb-hel1-1 python[671715]: 2026-12-02 14:32:11,062 WARNING colony.broker: order 836e36e9-884f-4b71-870f-8175e3bff724 ITOT nevyplněn do 30s -> zrušen, vyplněno 0.0 ks (OrderStatus.CANCELED)
+Dec 02 14:32:11 ubuntu-1gb-hel1-1 python[671715]: 2026-12-02 14:32:11,063 WARNING colony.agent: Portfolio sell ITOT nevyplněn, zkusím znovu
+Dec 02 14:32:41 ubuntu-1gb-hel1-1 python[671715]: 2026-12-02 14:32:41,531 WARNING colony.broker: order 2293df17-398f-4dd3-9d91-664608717773 JNJ nevyplněn do 30s -> zrušen, vyplněno 0.0 ks (OrderStatus.CANCELED)
+Dec 02 14:32:41 ubuntu-1gb-hel1-1 python[671715]: 2026-12-02 14:32:41,532 WARNING colony.agent: Portfolio sell JNJ nevyplněn, zkusím znovu
+Dec 02 14:33:12 ubuntu-1gb-hel1-1 python[671715]: 2026-12-02 14:33:12,254 WARNING colony.broker: order e07389ef-96e7-493c-b806-ffda1b926237 PDBC nevyplněn do 30s -> zrušen, vyplněno 0.0 ks (OrderStatus.CANCELED)
+Dec 02 14:33:12 ubuntu-1gb-hel1-1 python[671715]: 2026-12-02 14:33:12,254 WARNING colony.agent: Portfolio sell PDBC nevyplněn, zkusím znovu
+Dec 02 14:33:42 ubuntu-1gb-hel1-1 python[671715]: 2026-12-02 14:33:42,720 WARNING colony.broker: order e46ad4ca-6eb6-4f52-8db6-1832b99b654b SHV nevyplněn do 30s -> zrušen, vyplněno 0.0 ks (OrderStatus.CANCELED)
+Dec 02 14:33:42 ubuntu-1gb-hel1-1 python[671715]: 2026-12-02 14:33:42,721 WARNING colony.agent: Portfolio sell SHV nevyplněn, zkusím znovu
+Dec 02 14:34:13 ubuntu-1gb-hel1-1 python[671715]: 2026-12-02 14:34:13,183 WARNING colony.broker: order 6b7df673-e97b-4c7b-974b-a37a55eb4404 VGIT nevyplněn do 30s -> zrušen, vyplněno 0.0 ks (OrderStatus.CANCELED)
+Dec 02 14:34:13 ubuntu-1gb-hel1-1 python[671715]: 2026-12-02 14:34:13,183 WARNING colony.agent: Portfolio sell VGIT nevyplněn, zkusím znovu
+Dec 02 14:34:43 ubuntu-1gb-hel1-1 python[671715]: 2026-12-02 14:34:43,663 WARNING colony.broker: order 1552383e-eeab-4b18-a3a8-860ee3b28c9f XLRE nevyplněn do 30s -> zrušen, vyplněno 47.0 ks (OrderStatus.CANCELED)
