@@ -1,16 +1,28 @@
-LABORATOŘ 2026-12-01: trénink 2026-09-02..2026-11-01, test 2026-11-01..2026-12-01
+LABORATOŘ 2026-12-02: trénink 2026-09-03..2026-11-02, test 2026-11-02..2026-12-02
 
-DLOUHODOBÝ TEST 2022-01-05..2026-12-01 (denní svíčky, nákup za ranní cenu, bez přežití)
-Kompas   roč.  +9.5 % | celkem  +55.9 % | max propad 16.3 % | Sharpe 0.70 | 33 obch., úspěšnost 52 % | 2022:-6% 2023:+11% 2024:+14% 2025:+26% 2026:+3%
-Lev      roč. +15.7 % | celkem +103.9 % | max propad 32.7 % | Sharpe 0.81 | 121 obch., úspěšnost 43 % | 2022:-14% 2023:+62% 2024:+78% 2025:-5% 2026:-14%
-Lev-50   roč.  +4.5 % | celkem  +24.4 % | max propad 38.3 % | Sharpe 0.31 | 191 obch., úspěšnost 49 % | 2022:-11% 2023:+44% 2024:+42% 2025:-9% 2026:-25%
-Sokol    roč.  +5.8 % | celkem  +31.6 % | max propad  7.1 % | Sharpe 0.82 | 129 obch., úspěšnost 72 % | 2022:+0% 2023:+1% 2024:+12% 2025:+9% 2026:+6%
-Spořič   roč.  +8.9 % | celkem  +52.2 % | max propad 34.0 % | Sharpe 0.48 | 0 obch., úspěšnost 0 % | 2022:-8% 2023:+12% 2024:+71% 2025:+3% 2026:-16%
+DLOUHODOBÝ TEST 2022-01-06..2026-12-02 (denní svíčky, nákup za ranní cenu, bez přežití)
+Kompas   roč.  +9.6 % | celkem  +57.0 % | max propad 16.3 % | Sharpe 0.71 | 33 obch., úspěšnost 55 % | 2022:-6% 2023:+11% 2024:+14% 2025:+26% 2026:+5%
+Lev      roč. +15.7 % | celkem +104.5 % | max propad 32.7 % | Sharpe 0.82 | 120 obch., úspěšnost 43 % | 2022:-13% 2023:+62% 2024:+78% 2025:-5% 2026:-15%
+Lev-50   roč.  +3.8 % | celkem  +20.1 % | max propad 38.3 % | Sharpe 0.28 | 191 obch., úspěšnost 49 % | 2022:-12% 2023:+44% 2024:+42% 2025:-9% 2026:-27%
+Sokol    roč.  +5.7 % | celkem  +31.4 % | max propad  7.1 % | Sharpe 0.82 | 129 obch., úspěšnost 72 % | 2022:+0% 2023:+1% 2024:+12% 2025:+9% 2026:+6%
+Spořič   roč.  +9.5 % | celkem  +55.7 % | max propad 33.9 % | Sharpe 0.50 | 0 obch., úspěšnost 0 % | 2022:-8% 2023:+12% 2024:+71% 2025:+3% 2026:-14%
 Želva    roč.  +7.6 % | celkem  +43.5 % | max propad 33.1 % | Sharpe 0.32 | 19 obch., úspěšnost 42 % | 2022:-15% 2023:+39% 2024:+50% 2025:-6% 2026:-15%
-Portfolio roč.  +7.6 % | celkem  +43.1 % | max propad 11.1 % | Sharpe 0.79 | 92 obch., úspěšnost 60 % | 2022:-6% 2023:+11% 2024:+19% 2025:+13% 2026:+3%
-S&P 500  roč. +11.0 % | celkem  +66.5 % | max propad 23.4 % | Sharpe 0.69 | srovnání: jen držet | 2022:-17% 2023:+26% 2024:+25% 2025:+18% 2026:+8%
-Bitcoin  roč.  +6.8 % | celkem  +37.7 % | max propad 66.8 % | Sharpe 0.32 | srovnání: jen držet | 2022:-62% 2023:+156% 2024:+121% 2025:-6% 2026:-32%
-Portfolio: pravidlo 7 PROŠEL ✅ celkem +43 % (propad 11 %) vs. S&P 500 +67 % (propad 23 %)
+Portfolio roč.  +7.7 % | celkem  +44.0 % | max propad 11.1 % | Sharpe 0.80 | 92 obch., úspěšnost 61 % | 2022:-6% 2023:+11% 2024:+19% 2025:+13% 2026:+4%
+S&P 500  roč. +11.2 % | celkem  +68.3 % | max propad 23.4 % | Sharpe 0.70 | srovnání: jen držet | 2022:-17% 2023:+26% 2024:+25% 2025:+18% 2026:+9%
+Bitcoin  roč.  +7.7 % | celkem  +43.8 % | max propad 66.8 % | Sharpe 0.33 | srovnání: jen držet | 2022:-60% 2023:+156% 2024:+121% 2025:-6% 2026:-32%
+Portfolio: pravidlo 7 PROŠEL ✅ celkem +44 % (propad 11 %) vs. S&P 500 +68 % (propad 23 %)
+Kopírák: SEC nedostupné (SEC said 403 Forbidden for https://data.sec.gov/submissions/CIK0001067983.json. Usually a missing or generic User-Agent, or too many requests. SEC requires a User-Agent with your name and email on every request (https://www.sec.gov/os/accessing-edgar-data). Set it once, any of these:
+  1. add  "sec_user_agent": "Your Name you@example.com"  to trader/config.json (with YOUR name and email)
+  2. export SEC_USER_AGENT="Your Name you@example.com"
+  3. pass --user-agent "Your Name you@example.com") - vynechán, zkusí se zítra
+Kopírák-Ackman: SEC nedostupné (SEC said 403 Forbidden for https://data.sec.gov/submissions/CIK0001336528.json. Usually a missing or generic User-Agent, or too many requests. SEC requires a User-Agent with your name and email on every request (https://www.sec.gov/os/accessing-edgar-data). Set it once, any of these:
+  1. add  "sec_user_agent": "Your Name you@example.com"  to trader/config.json (with YOUR name and email)
+  2. export SEC_USER_AGENT="Your Name you@example.com"
+  3. pass --user-agent "Your Name you@example.com") - vynechán, zkusí se zítra
+Kopírák-Akre: SEC nedostupné (SEC said 403 Forbidden for https://data.sec.gov/submissions/CIK0001112520.json. Usually a missing or generic User-Agent, or too many requests. SEC requires a User-Agent with your name and email on every request (https://www.sec.gov/os/accessing-edgar-data). Set it once, any of these:
+  1. add  "sec_user_agent": "Your Name you@example.com"  to trader/config.json (with YOUR name and email)
+  2. export SEC_USER_AGENT="Your Name you@example.com"
+  3. pass --user-agent "Your Name you@example.com") - vynechán, zkusí se zítra
 
 VÍCELETÝ TEST 2021-12-05..2026-11-29 (po čtvrtletích; rozhoduje poctivé přehrání - nastavení vybrané jen z minulosti) | dokončen 2026-11-29
 Stín    NEPROŠEL ❌ | poctivě -99.9 % (v plusu 1/16 čtvrtletí s obchody) | nejodolnější {'atr_mult': 2.5} v plusu 3/20, 3477 obch.

@@ -1,1 +1,2 @@
-Dec 01 23:09:06 ubuntu-1gb-hel1-1 python[655975]: 2026-12-01 23:09:06,869 WARNING colony.trends: radar gdelt: 429 -> pauza 60 min
+Dec 02 00:02:25 ubuntu-1gb-hel1-1 python[655975]: 2026-12-02 00:02:25,506 WARNING colony.market: dexscreener tokens: HTTPSConnectionPool(host='api.dexscreener.com', port=443): Read timed out. (read timeout=20)
+Dec 02 00:09:47 ubuntu-1gb-hel1-1 python[655975]: 2026-12-02 00:09:47,749 WARNING colony.trends: radar gdelt: 429 -> pauza 60 min
