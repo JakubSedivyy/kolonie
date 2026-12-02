@@ -37,35 +37,35 @@ Portfolio [ALIVE] $49970.62 (-0.06 %) | obchodů 0, úspěšnost 0 %, PF 0.00, m
    otevřeno NVDA: nákup 156.288, teď 156.75 (+0.3 %) - výběr velkých firem: tržby +65 %, marže 62 %, P/E ~16; nejvíc kolísá (
    otevřeno SHV: nákup 110.065, teď 110 (-0.1 %) - bezpečná část: krátké státní dluhopisy (úrok, skoro bez kolísání) (cíl
 
-Stín Opatrný [ALIVE] $936.65 (-6.33 %) | obchodů 5, úspěšnost 0 %, PF 0.00, max propad 6.9 %, poplatky $2.15
-   SHORT PEPE/USD: prodáno za 3.42829e-06, teď 3.465e-06 (-1.1 %) - sestupný trend, -4.1 % za 24 h · paměť: podobné obchody -1.5 % -> sázk
-   SHORT BAT/USD: prodáno za 0.0727079, teď 0.0720455 (+0.9 %) - sestupný trend, -3.2 % za 24 h · paměť: podobné obchody -1.7 % -> sázk
+Stín Opatrný [ALIVE] $934.55 (-6.55 %) | obchodů 5, úspěšnost 0 %, PF 0.00, max propad 6.9 %, poplatky $2.15
+   SHORT PEPE/USD: prodáno za 3.42829e-06, teď 3.455e-06 (-0.8 %) - sestupný trend, -4.1 % za 24 h · paměť: podobné obchody -1.5 % -> sázk
+   SHORT BAT/USD: prodáno za 0.0727079, teď 0.0729108 (-0.3 %) - sestupný trend, -3.2 % za 24 h · paměť: podobné obchody -1.7 % -> sázk
    2026-11-30T05:00 TRUMP/USD: -0.70 $ (-1.0 %) stop-loss
    2026-11-30T09:00 CRV/USD: -17.02 $ (-3.8 %) stop-loss
    2026-11-30T18:00 TRUMP/USD: -14.10 $ (-7.2 %) stop-loss
    2026-12-01T02:00 ADA/USD: -14.97 $ (-3.5 %) stop-loss
    2026-12-01T03:00 LINK/USD: -15.75 $ (-3.6 %) stop-loss
 
-Stín Rychlý [ALIVE] $936.73 (-6.33 %) | obchodů 6, úspěšnost 17 %, PF 0.04, max propad 7.4 %, poplatky $2.49
-   SHORT PEPE/USD: prodáno za 3.42829e-06, teď 3.465e-06 (-1.1 %) - sestupný trend, -4.1 % za 24 h · paměť: podobné obchody -1.1 % -> sázk
-   SHORT BAT/USD: prodáno za 0.0727079, teď 0.0720455 (+0.9 %) - sestupný trend, -3.2 % za 24 h · paměť: podobné obchody -1.7 % -> sázk
-   SHORT LINK/USD: prodáno za 8.9004, teď 8.96795 (-0.8 %) - sestupný trend, -5.3 % za 24 h · paměť: podobné obchody -1.1 % -> sázk
+Stín Rychlý [ALIVE] $934.71 (-6.53 %) | obchodů 6, úspěšnost 17 %, PF 0.04, max propad 7.4 %, poplatky $2.49
+   SHORT PEPE/USD: prodáno za 3.42829e-06, teď 3.455e-06 (-0.8 %) - sestupný trend, -4.1 % za 24 h · paměť: podobné obchody -1.1 % -> sázk
+   SHORT BAT/USD: prodáno za 0.0727079, teď 0.0729108 (-0.3 %) - sestupný trend, -3.2 % za 24 h · paměť: podobné obchody -1.7 % -> sázk
+   SHORT LINK/USD: prodáno za 8.9004, teď 8.9645 (-0.7 %) - sestupný trend, -5.3 % za 24 h · paměť: podobné obchody -1.1 % -> sázk
    2026-11-30T09:00 CRV/USD: -12.52 $ (-3.8 %) stop-loss
    2026-11-30T18:00 TRUMP/USD: -17.15 $ (-6.5 %) stop-loss
    2026-11-30T23:00 ADA/USD: -11.44 $ (-3.4 %) stop-loss
    2026-12-01T03:00 BTC/USD: -10.45 $ (-3.5 %) stop-loss
    2026-12-01T03:00 LINK/USD: -11.57 $ (-3.6 %) stop-loss
 
-Stín Velký [ALIVE] $953.74 (-4.63 %) | obchodů 4, úspěšnost 0 %, PF 0.00, max propad 4.6 %, poplatky $1.96
-   SHORT LINK/USD: prodáno za 8.9004, teď 8.96795 (-0.8 %) - sestupný trend, -5.3 % za 24 h
-   SHORT AVAX/USD: prodáno za 6.46127, teď 6.50955 (-0.7 %) - sestupný trend, -2.4 % za 24 h · paměť: podobné obchody -1.4 % -> sázk
-   SHORT LTC/USD: prodáno za 42.3598, teď 42.3942 (-0.1 %) - sestupný trend, -2.5 % za 24 h · paměť: podobné obchody -1.4 % -> sázk
+Stín Velký [ALIVE] $952.74 (-4.73 %) | obchodů 4, úspěšnost 0 %, PF 0.00, max propad 4.7 %, poplatky $1.96
+   SHORT LINK/USD: prodáno za 8.9004, teď 8.9645 (-0.7 %) - sestupný trend, -5.3 % za 24 h
+   SHORT AVAX/USD: prodáno za 6.46127, teď 6.51922 (-0.9 %) - sestupný trend, -2.4 % za 24 h · paměť: podobné obchody -1.4 % -> sázk
+   SHORT LTC/USD: prodáno za 42.3598, teď 42.5247 (-0.4 %) - sestupný trend, -2.5 % za 24 h · paměť: podobné obchody -1.4 % -> sázk
    2026-11-30T09:00 DOT/USD: -8.78 $ (-2.7 %) stop-loss
    2026-11-30T23:00 ADA/USD: -11.37 $ (-3.4 %) stop-loss
    2026-11-30T23:00 AVAX/USD: -10.51 $ (-3.2 %) stop-loss
    2026-12-01T03:00 LINK/USD: -11.23 $ (-3.6 %) stop-loss
 
-CELKEM (živí boti) $56725.33 z $57000 (-0.48 %)
+CELKEM (živí boti) $56720.21 z $57000 (-0.49 %)
 HŘBITOV: Orbit ($1001, 2 obch.), Trendy ($996, 12 obch.), Memec ($993, 39 obch.), Vlna ($976, 14 obch.), Šeptač ($999, 0 obch.), Medvěd ($935, 18 obch.), Kapitán ($999, 0 obch.), Degen II ($996, 5 obch.), Lovec ($965, 10 obch.), Stín ($949, 75 obch.), Věštec ($999, 0 obch.)
 SROVNÁNÍ S TRHEM od 2026-11-02 (kdyby se jen drželo): S&P 500 -1.7 %, bitcoin -23.4 %
 
