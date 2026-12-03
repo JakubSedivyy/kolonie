@@ -50,27 +50,27 @@ Stín Opatrný [ALIVE] $901.75 (-9.83 %) | obchodů 10, úspěšnost 10 %, PF 0.
    2026-12-03T10:00 CRV/USD: -15.70 $ (-10.0 %) stop-loss
    2026-12-03T10:00 SUSHI/USD: -15.38 $ (-9.9 %) stop-loss
 
-Stín Rychlý [ALIVE] $905.99 (-9.40 %) | obchodů 14, úspěšnost 21 %, PF 0.08, max propad 10.4 %, poplatky $4.48
-   SHORT DOT/USD: prodáno za 0.637827, teď 0.60887 (+4.5 %) - sestupný trend, -4.0 % za 24 h · paměť: podobné obchody -1.6 % -> sázk
-   SHORT WIF/USD: prodáno za 0.133463, teď 0.13026 (+2.4 %) - sestupný trend, -2.7 % za 24 h · paměť: podobné obchody -1.6 % -> sázk
+Stín Rychlý [ALIVE] $907.11 (-9.29 %) | obchodů 14, úspěšnost 21 %, PF 0.08, max propad 10.4 %, poplatky $4.48
+   SHORT DOT/USD: prodáno za 0.637827, teď 0.604485 (+5.2 %) - sestupný trend, -4.0 % za 24 h · paměť: podobné obchody -1.6 % -> sázk
+   SHORT WIF/USD: prodáno za 0.133463, teď 0.130525 (+2.2 %) - sestupný trend, -2.7 % za 24 h · paměť: podobné obchody -1.6 % -> sázk
    2026-12-03T05:00 TRUMP/USD: -20.41 $ (-9.4 %) stop-loss
    2026-12-03T08:00 BONK/USD: -6.80 $ (-3.0 %) stop-loss
    2026-12-03T08:00 BTC/USD: +4.44 $ (+1.9 %) trailing stop
    2026-12-03T08:00 CRV/USD: -1.97 $ (-0.9 %) stop-loss
    2026-12-03T10:00 SUSHI/USD: -19.31 $ (-9.9 %) stop-loss
 
-Stín Velký [ALIVE] $1002.47 (+0.25 %) | obchodů 5, úspěšnost 20 %, PF 0.26, max propad 5.0 %, poplatky $2.11
-   SHORT LINK/USD: prodáno za 8.9004, teď 8.34228 (+6.3 %) - sestupný trend, -5.3 % za 24 h
-   SHORT AVAX/USD: prodáno za 6.46127, teď 5.9543 (+7.8 %) - sestupný trend, -2.4 % za 24 h · paměť: podobné obchody -1.4 % -> sázk
+Stín Velký [ALIVE] $1002.02 (+0.20 %) | obchodů 5, úspěšnost 20 %, PF 0.26, max propad 5.0 %, poplatky $2.11
+   SHORT LINK/USD: prodáno za 8.9004, teď 8.3335 (+6.4 %) - sestupný trend, -5.3 % za 24 h
+   SHORT AVAX/USD: prodáno za 6.46127, teď 5.97275 (+7.6 %) - sestupný trend, -2.4 % za 24 h · paměť: podobné obchody -1.4 % -> sázk
    2026-11-30T09:00 DOT/USD: -8.78 $ (-2.7 %) stop-loss
    2026-11-30T23:00 ADA/USD: -11.37 $ (-3.4 %) stop-loss
    2026-11-30T23:00 AVAX/USD: -10.51 $ (-3.2 %) stop-loss
    2026-12-01T03:00 LINK/USD: -11.23 $ (-3.6 %) stop-loss
    2026-12-03T09:00 LTC/USD: +11.06 $ (+4.6 %) trailing stop
 
-CELKEM (živí boti) $56762.42 z $57000 (-0.42 %)
+CELKEM (živí boti) $56763.09 z $57000 (-0.42 %)
 HŘBITOV: Orbit ($1001, 2 obch.), Trendy ($996, 12 obch.), Memec ($993, 39 obch.), Vlna ($976, 14 obch.), Šeptač ($999, 0 obch.), Medvěd ($935, 18 obch.), Kapitán ($999, 0 obch.), Degen II ($996, 5 obch.), Lovec ($965, 10 obch.), Stín ($949, 75 obch.), Věštec ($999, 0 obch.)
-SROVNÁNÍ S TRHEM od 2026-11-02 (kdyby se jen drželo): S&P 500 -1.8 %, bitcoin -32.2 %
+SROVNÁNÍ S TRHEM od 2026-11-02 (kdyby se jen drželo): S&P 500 -1.8 %, bitcoin -33.2 %
 
 POSLEDNÍ UDÁLOSTI:
    2026-12-03T08:00:41+00:00 🔻 Stín Opatrný (simulace) uzavřel short PEPE/USD: -1.31 $ (-0.6 %) - stop-loss
