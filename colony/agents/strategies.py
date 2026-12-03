@@ -1137,11 +1137,17 @@ class PortfolioAgent(DailyAgent):
             return "přestavba portfolia: už v něm nemá místo"
         return None
 
+    def _key(self) -> str:
+        """Značka "tento týden už dorovnáno". V režimu gigantů jiná než v režimu pravidel: 3. 12. 2026 MSFT
+        zůstal na 3 % místo cíle 11 %, protože ho 1. 12. dorovnala ještě stará pravidla a značka týdne 2026-49
+        zablokovala dorovnání podle gigantů až do dalšího týdne."""
+        return f"G{self.week}" if self.giants else self.week
+
     def topup(self, df, i, lot, now):
         """Dokoupit, když je pozice o víc než `band` pod cílem (jednou za týdenní přepočet).
         Od 1. 12. 2026 i když má méně než polovinu cíle - u malých podílů (firma ~2,4 %) by se jinak
         nedokončený nákup (30. 11. MSFT: vyplnil se 1 kus místo ~2) nikdy nedorovnal."""
-        if not self.week or lot.meta.get("topup_key") == self.week:
+        if not self.week or lot.meta.get("topup_key") == self._key():
             return None
         price = float(df["close"].iloc[i])
         target = self.targets.get(lot.symbol, 0.0)
@@ -1150,16 +1156,16 @@ class PortfolioAgent(DailyAgent):
         if gap <= self.band and have >= target * 0.5:
             return None
         usd = min(gap * self.wallet.equity(), self.wallet.cash * 0.97)
-        return (usd, self.week, f"dorovnání na cíl {self.targets[lot.symbol]*100:.0f} %") if usd >= 10 else None
+        return (usd, self._key(), f"dorovnání na cíl {self.targets[lot.symbol]*100:.0f} %") if usd >= 10 else None
 
     def trim(self, df, i, lot, now):
         """Prodat část, když je pozice o víc než `band` nad cílem. Vrátí (kusy, klíč týdne, důvod) nebo None."""
-        if not self.week or lot.meta.get("trim_key") == self.week or lot.symbol not in self.targets:
+        if not self.week or lot.meta.get("trim_key") == self._key() or lot.symbol not in self.targets:
             return None
         price = float(df["close"].iloc[i])
         extra = self.weight(lot.symbol, price) - self.targets[lot.symbol]
         if extra <= self.band:
             return None
         qty = extra * self.wallet.equity() / price
-        return (min(qty, lot.qty * 0.999), self.week, f"zmenšení na cíl {self.targets[lot.symbol]*100:.0f} %") \
+        return (min(qty, lot.qty * 0.999), self._key(), f"zmenšení na cíl {self.targets[lot.symbol]*100:.0f} %") \
             if qty * price >= 10 else None

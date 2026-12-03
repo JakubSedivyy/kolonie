@@ -2022,6 +2022,26 @@ def test_portfolio_giants_like_an_etf():
     assert b.week == "" and b.targets == {}
 
 
+def test_portfolio_giants_topup_not_blocked_by_old_mode():
+    """3. 12. 2026: MSFT dorovnaný 1. 12. ještě podle starých pravidel (značka týdne 2026-49) zůstal na 3 %
+    místo cíle ~11 % - dorovnání podle gigantů se zablokovalo až do dalšího týdne. Značka gigantů je jiná."""
+    from colony.agents.strategies import PortfolioAgent
+    a = PortfolioAgent()
+    idx = pd.date_range("2026-11-20", "2026-12-03", freq="B", tz="UTC")
+    bars = {s: pd.DataFrame({"open": 100.0, "high": 100.0, "low": 100.0, "close": 100.0, "volume": 1.0}, index=idx)
+            for s in a.giants}
+    now = datetime(2026, 12, 3, 15, tzinfo=timezone.utc)
+    a.on_bars(bars, now)
+    assert a.week == "2026-49" and a.targets["MSFT"] > 0.08
+    Executor(SimBroker()).enter(a, "MSFT", 100.0, Entry(stop=5.0, reason="t"), 0.03 * a.wallet.equity(), now)
+    lot = a.wallet.lots["MSFT"]
+    lot.meta["topup_key"] = "2026-49"                         # značka ze starého režimu
+    up = a.topup(bars["MSFT"], len(idx) - 1, lot, now)
+    assert up and up[0] > 0.04 * a.wallet.equity() and up[1] == "G2026-49", up
+    lot.meta["topup_key"] = up[1]                             # už dorovnáno tento týden -> znovu ne
+    assert a.topup(bars["MSFT"], len(idx) - 1, lot, now) is None
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):
