@@ -1,10 +1,6 @@
 
 [notice] A new release of pip is available: 26.2.2 -> 26.3
 [notice] To update, run: /root/colony/.venv/bin/python3 -m pip install --upgrade pip
-2026-11-21T12:20:09Z nasazena verze d11b40a: Šeptač, Kapitán a Věštec na hřbitov (na přání Jakuba)
-
-[notice] A new release of pip is available: 26.2.2 -> 26.3
-[notice] To update, run: /root/colony/.venv/bin/python3 -m pip install --upgrade pip
 2026-11-21T16:38:23Z nasazena verze 8fcef73: Víceletý test: Orbit, Trendy, Vlna a Medvěd na ~5 letech po čtvrtletích
 
 [notice] A new release of pip is available: 26.2.2 -> 26.3
@@ -58,3 +54,7 @@
 [notice] A new release of pip is available: 26.2.2 -> 26.3
 [notice] To update, run: /root/colony/.venv/bin/python3 -m pip install --upgrade pip
 2026-12-01T21:05:48Z nasazena verze 16006bd: Portfolio jako ETF: 15 největších firem světa podle tržní hodnoty
+
+[notice] A new release of pip is available: 26.2.2 -> 26.3
+[notice] To update, run: /root/colony/.venv/bin/python3 -m pip install --upgrade pip
+2026-12-03T07:05:53Z nasazena verze 1849892: Portfolio: dorovnání gigantů neblokuje značka ze starého režimu

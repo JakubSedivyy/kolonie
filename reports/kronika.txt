@@ -1,5 +1,5 @@
 KRONIKA - posledních 7 dní (archiv od začátku: state/kronika.db)
-Celkem zapsáno: 1038 signálů, 207 obchodů, 740 hodinových snímků radaru, 803 událostí
+Celkem zapsáno: 1046 signálů, 207 obchodů, 741 hodinových snímků radaru, 808 událostí
 
 NEKOUPENÉ SIGNÁLY A JAK BY DOPADLY (stínové obchody):
   Degen II  | paměť: když likvidita = do 150k $             |  13x, vyhrálo by 2, průměr -45.8 %
@@ -7,7 +7,7 @@ NEKOUPENÉ SIGNÁLY A JAK BY DOPADLY (stínové obchody):
   Stín      | plno pozic                                    |  33x, vyhrálo by 1, průměr -4.1 %
   Stín      | paměť: když coin = TRUMP/USD                  |   4x, vyhrálo by 0, průměr -6.3 %
   Stín Opatrný | plno pozic                                    |  15x, vyhrálo by 1, průměr -3.9 %
-  Stín Rychlý | plno pozic                                    |  14x, vyhrálo by 0, průměr -3.8 %
+  Stín Rychlý | plno pozic                                    |  16x, vyhrálo by 2, průměr -2.8 %
 
 UZAVŘENÉ OBCHODY:
   Portfolio |   9 obchodů, 4 výher, průměr -0.1 %, celkem -32.99 $
@@ -17,4 +17,4 @@ UZAVŘENÉ OBCHODY:
   Stín Velký |   4 obchodů, 0 výher, průměr -3.2 %, celkem -41.88 $
 
 NEJČASTĚJŠÍ COINY NA RADARU:
-  BTC (167h), CATE (167h), PENGU (128h), WLFI (96h), EVAA (72h), ETH (71h), TRUMP (62h), ZYLO (58h), HYPE (45h), PUMPCHAN (39h), TOSHI (37h), STONK (37h), PEARL (32h), SUI (32h), USD1 (31h), XRP (30h), SOL (30h), XTEN (30h), ZEC (28h), XMR (27h)
+  BTC (167h), CATE (167h), PENGU (127h), WLFI (96h), EVAA (72h), ETH (71h), TRUMP (62h), ZYLO (58h), HYPE (45h), PUMPCHAN (39h), STONK (38h), TOSHI (37h), PEARL (33h), SUI (32h), USD1 (31h), XRP (30h), SOL (30h), XTEN (30h), XMR (27h), ZEC (27h)
