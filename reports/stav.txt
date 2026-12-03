@@ -1,42 +1,42 @@
 ŽIVÝ STAV KOLONIE (papír) | běží od 2026-11-02T11:46 UTC
 
-Kompas [ALIVE] $995.90 (-0.41 %) | obchodů 0, úspěšnost 0 %, PF 0.00, max propad 3.3 %, poplatky $0.0
-   otevřeno VTI: nákup 368.036, teď 363.545 (-1.2 %) - mezi 3 nejsilnějšími ETF (průměrný růst 3/6/12 měs. +4.0 %)
-   otevřeno DBC: nákup 29.7749, teď 30 (+0.8 %) - mezi 3 nejsilnějšími ETF (průměrný růst 3/6/12 měs. +11.2 %)
-   otevřeno VNQ: nákup 96.2381, teď 95.18 (-1.1 %) - mezi 3 nejsilnějšími ETF (průměrný růst 3/6/12 měs. +4.7 %)
+Kompas [ALIVE] $997.85 (-0.22 %) | obchodů 0, úspěšnost 0 %, PF 0.00, max propad 3.3 %, poplatky $0.0
+   otevřeno VTI: nákup 368.036, teď 365.01 (-0.8 %) - mezi 3 nejsilnějšími ETF (průměrný růst 3/6/12 měs. +4.0 %)
+   otevřeno DBC: nákup 29.7749, teď 30.095 (+1.1 %) - mezi 3 nejsilnějšími ETF (průměrný růst 3/6/12 měs. +11.2 %)
+   otevřeno VNQ: nákup 96.2381, teď 95.06 (-1.2 %) - mezi 3 nejsilnějšími ETF (průměrný růst 3/6/12 měs. +4.7 %)
 
-Lev [ALIVE] $958.20 (-4.18 %) | obchodů 1, úspěšnost 0 %, PF 0.00, max propad 6.8 %, poplatky $0.0
-   otevřeno LLY: nákup 1462.96, teď 1377.32 (-5.9 %) - 3. nejsilnější velká firma (6 měs. +25 %), nad 200denním průměrem
-   otevřeno MA: nákup 667.504, teď 662.33 (-0.8 %) - 2. nejsilnější velká firma (6 měs. +25 %), nad 200denním průměrem
-   otevřeno MSFT: nákup 521.475, teď 466.42 (-10.6 %) - 1. nejsilnější velká firma (6 měs. +28 %), nad 200denním průměrem
-   otevřeno V: nákup 430.027, teď 429.65 (-0.1 %) - 4. nejsilnější velká firma (6 měs. +23 %), nad 200denním průměrem
-   otevřeno AAPL: nákup 352.362, teď 344.42 (-2.3 %) - 5. nejsilnější velká firma (6 měs. +15 %), nad 200denním průměrem
+Lev [ALIVE] $959.35 (-4.06 %) | obchodů 1, úspěšnost 0 %, PF 0.00, max propad 6.8 %, poplatky $0.0
+   otevřeno LLY: nákup 1462.96, teď 1379.03 (-5.7 %) - 3. nejsilnější velká firma (6 měs. +25 %), nad 200denním průměrem
+   otevřeno MA: nákup 667.504, teď 662.69 (-0.7 %) - 2. nejsilnější velká firma (6 měs. +25 %), nad 200denním průměrem
+   otevřeno MSFT: nákup 521.475, teď 468.18 (-10.2 %) - 1. nejsilnější velká firma (6 měs. +28 %), nad 200denním průměrem
+   otevřeno V: nákup 430.027, teď 429.43 (-0.1 %) - 4. nejsilnější velká firma (6 měs. +23 %), nad 200denním průměrem
+   otevřeno AAPL: nákup 352.362, teď 344.96 (-2.1 %) - 5. nejsilnější velká firma (6 měs. +15 %), nad 200denním průměrem
    2026-11-17T14:30 META: -3.92 $ (-2.1 %) trend zlomen (pod 200denním průměrem nebo 6 měsíců bez růstu)
 
 Sokol [ALIVE] $973.11 (-2.69 %) | obchodů 2, úspěšnost 0 %, PF 0.00, max propad 5.7 %, poplatky $0.0
    2026-11-24T14:30 DIA: -12.58 $ (-2.6 %) odraz hotový (nad 5denním průměrem)
    2026-11-24T14:30 IVV: -13.46 $ (-2.8 %) odraz hotový (nad 5denním průměrem)
 
-Spořič [ALIVE] $984.93 (-1.51 %) | obchodů 0, úspěšnost 0 %, PF 0.00, max propad 2.3 %, poplatky $0.0
-   otevřeno IBIT: nákup 36.3648, teď 30.78 (-15.4 %) - pravidelné spoření: první týdenní nákup
-   otevřeno VOO: nákup 674.51, teď 677.08 (+0.4 %) - pravidelné spoření: první týdenní nákup
+Spořič [ALIVE] $985.50 (-1.45 %) | obchodů 0, úspěšnost 0 %, PF 0.00, max propad 2.3 %, poplatky $0.0
+   otevřeno IBIT: nákup 36.3648, teď 30.555 (-16.0 %) - pravidelné spoření: první týdenní nákup
+   otevřeno VOO: nákup 674.51, teď 679.75 (+0.8 %) - pravidelné spoření: první týdenní nákup
 
-Portfolio [ALIVE] $49836.52 (-0.33 %) | obchodů 9, úspěšnost 44 %, PF 0.55, max propad 1.6 %, poplatky $0.0
-   otevřeno MSFT: nákup 484.633, teď 466.42 (-3.8 %) - výběr velkých firem: čistá marže 41 %, zisk na akcii +31 %, cloud a AI
-   otevřeno V: nákup 427.183, teď 429.65 (+0.6 %) - výběr velkých firem: čistá marže 51 %, výnos z kapitálu 65 %, platby p
-   otevřeno AMZN: nákup 255.648, teď 258.44 (+1.1 %) - výběr velkých firem: zisk na akcii +29 %, cloud AWS; teď hodně investu
-   otevřeno JPM: nákup 324.562, teď 320.115 (-1.4 %) - výběr velkých firem: největší banka USA, P/E ~13,5, dividenda ~2 % (cí
-   otevřeno META: nákup 639.279, teď 633.98 (-0.8 %) - výběr velkých firem: tržby +22 %, P/E ~21; velké investice do AI (cíl 
-   otevřeno NVDA: nákup 152.282, teď 150.785 (-1.0 %) - výběr velkých firem: tržby +65 %, marže 62 %, P/E ~16; nejvíc kolísá (
-   otevřeno AAPL: nákup 350.811, teď 344.42 (-1.8 %) - jedna z 15 největších firem světa, váha podle tržní hodnoty (cíl 15.8 
-   otevřeno AMD: nákup 456.238, teď 484.09 (+6.1 %) - jedna z 15 největších firem světa, váha podle tržní hodnoty (cíl 2.4 %
-   otevřeno AVGO: nákup 337.879, teď 341.065 (+0.9 %) - jedna z 15 největších firem světa, váha podle tržní hodnoty (cíl 5.0 %
-   otevřeno BRK.B: nákup 571.215, teď 568.96 (-0.4 %) - jedna z 15 největších firem světa, váha podle tržní hodnoty (cíl 3.8 %
-   otevřeno GOOGL: nákup 295.063, teď 290.915 (-1.4 %) - jedna z 15 největších firem světa, váha podle tržní hodnoty (cíl 11.3 
-   otevřeno LLY: nákup 1409.49, teď 1377.32 (-2.3 %) - jedna z 15 největších firem světa, váha podle tržní hodnoty (cíl 3.9 %
-   otevřeno TSLA: nákup 416.408, teď 425.06 (+2.1 %) - jedna z 15 největších firem světa, váha podle tržní hodnoty (cíl 5.2 %
-   otevřeno TSM: nákup 372.498, teď 378.23 (+1.5 %) - jedna z 15 největších firem světa, váha podle tržní hodnoty (cíl 6.1 %
-   otevřeno WMT: nákup 127.634, teď 125.88 (-1.4 %) - jedna z 15 největších firem světa, váha podle tržní hodnoty (cíl 3.1 %
+Portfolio [ALIVE] $49930.39 (-0.14 %) | obchodů 9, úspěšnost 44 %, PF 0.55, max propad 1.6 %, poplatky $0.0
+   otevřeno MSFT: nákup 484.633, teď 468.18 (-3.4 %) - výběr velkých firem: čistá marže 41 %, zisk na akcii +31 %, cloud a AI
+   otevřeno V: nákup 427.183, teď 429.43 (+0.5 %) - výběr velkých firem: čistá marže 51 %, výnos z kapitálu 65 %, platby p
+   otevřeno AMZN: nákup 255.648, teď 259.22 (+1.4 %) - výběr velkých firem: zisk na akcii +29 %, cloud AWS; teď hodně investu
+   otevřeno JPM: nákup 324.562, teď 321.645 (-0.9 %) - výběr velkých firem: největší banka USA, P/E ~13,5, dividenda ~2 % (cí
+   otevřeno META: nákup 639.279, teď 632.08 (-1.1 %) - výběr velkých firem: tržby +22 %, P/E ~21; velké investice do AI (cíl 
+   otevřeno NVDA: nákup 152.282, teď 151.12 (-0.8 %) - výběr velkých firem: tržby +65 %, marže 62 %, P/E ~16; nejvíc kolísá (
+   otevřeno AAPL: nákup 350.811, teď 344.96 (-1.7 %) - jedna z 15 největších firem světa, váha podle tržní hodnoty (cíl 15.8 
+   otevřeno AMD: nákup 456.238, teď 490.7 (+7.6 %) - jedna z 15 největších firem světa, váha podle tržní hodnoty (cíl 2.4 %
+   otevřeno AVGO: nákup 337.879, teď 343.39 (+1.6 %) - jedna z 15 největších firem světa, váha podle tržní hodnoty (cíl 5.0 %
+   otevřeno BRK.B: nákup 571.215, teď 570.855 (-0.1 %) - jedna z 15 největších firem světa, váha podle tržní hodnoty (cíl 3.8 %
+   otevřeno GOOGL: nákup 295.063, teď 290.85 (-1.4 %) - jedna z 15 největších firem světa, váha podle tržní hodnoty (cíl 11.3 
+   otevřeno LLY: nákup 1409.49, teď 1379.03 (-2.2 %) - jedna z 15 největších firem světa, váha podle tržní hodnoty (cíl 3.9 %
+   otevřeno TSLA: nákup 416.408, teď 428.78 (+3.0 %) - jedna z 15 největších firem světa, váha podle tržní hodnoty (cíl 5.2 %
+   otevřeno TSM: nákup 372.498, teď 378.4 (+1.6 %) - jedna z 15 největších firem světa, váha podle tržní hodnoty (cíl 6.1 %
+   otevřeno WMT: nákup 127.634, teď 125.75 (-1.5 %) - jedna z 15 největších firem světa, váha podle tržní hodnoty (cíl 3.1 %
    2026-12-02T14:40 JNJ: -20.51 $ (-1.3 %) přestavba portfolia: už v něm nemá místo
    2026-12-02T14:40 PDBC: +24.48 $ (+1.0 %) přestavba portfolia: už v něm nemá místo
    2026-12-02T14:40 SHV: -26.68 $ (-0.1 %) přestavba portfolia: už v něm nemá místo
@@ -50,8 +50,8 @@ Stín Opatrný [ALIVE] $901.75 (-9.83 %) | obchodů 10, úspěšnost 10 %, PF 0.
    2026-12-03T10:00 CRV/USD: -15.70 $ (-10.0 %) stop-loss
    2026-12-03T10:00 SUSHI/USD: -15.38 $ (-9.9 %) stop-loss
 
-Stín Rychlý [ALIVE] $891.09 (-10.89 %) | obchodů 16, úspěšnost 25 %, PF 0.17, max propad 11.5 %, poplatky $4.88
-   SHORT BONK/USD: prodáno za 1.98901e-06, teď 2.08e-06 (-4.6 %) - sestupný trend, -8.7 % za 24 h · paměť: podobné obchody -1.0 % -> sázk
+Stín Rychlý [INJURED] $888.03 (-11.20 %) | obchodů 16, úspěšnost 25 %, PF 0.17, max propad 11.8 %, poplatky $4.88
+   SHORT BONK/USD: prodáno za 1.98901e-06, teď 2.11e-06 (-6.1 %) - sestupný trend, -8.7 % za 24 h · paměť: podobné obchody -1.0 % -> sázk
    2026-12-03T08:00 BTC/USD: +4.44 $ (+1.9 %) trailing stop
    2026-12-03T08:00 CRV/USD: -1.97 $ (-0.9 %) stop-loss
    2026-12-03T10:00 SUSHI/USD: -19.31 $ (-9.9 %) stop-loss
@@ -65,12 +65,11 @@ Stín Velký [ALIVE] $994.76 (-0.52 %) | obchodů 7, úspěšnost 43 %, PF 0.88,
    2026-12-03T13:00 LINK/USD: +10.17 $ (+4.2 %) trailing stop
    2026-12-03T14:00 AVAX/USD: +15.62 $ (+6.5 %) trailing stop
 
-CELKEM (živí boti) $56536.26 z $57000 (-0.81 %)
+CELKEM (živí boti) $56630.74 z $57000 (-0.65 %)
 HŘBITOV: Orbit ($1001, 2 obch.), Trendy ($996, 12 obch.), Memec ($993, 39 obch.), Vlna ($976, 14 obch.), Šeptač ($999, 0 obch.), Medvěd ($935, 18 obch.), Kapitán ($999, 0 obch.), Degen II ($996, 5 obch.), Lovec ($965, 10 obch.), Stín ($949, 75 obch.), Věštec ($999, 0 obch.)
-SROVNÁNÍ S TRHEM od 2026-11-02 (kdyby se jen drželo): S&P 500 -2.2 %, bitcoin -32.6 %
+SROVNÁNÍ S TRHEM od 2026-11-02 (kdyby se jen drželo): S&P 500 -1.7 %, bitcoin -29.9 %
 
 POSLEDNÍ UDÁLOSTI:
-   2026-12-03T08:00:51+00:00 🛡️ Stín Rychlý: max 25% peněženky v jednom symbolu - nákup DOT/USD zmenšila z $300 na $227
    2026-12-03T08:00:51+00:00 🐻 Stín Rychlý (simulace) otevřel short DOT/USD za $227 @ 0.638146, stop 0.663672 - sestupný trend, -4.0 % za 24 h · paměť: podobné obc
    2026-12-03T08:00:51+00:00 🐻 Stín Rychlý (simulace) otevřel short SUSHI/USD za $194 @ 0.145725, stop 0.160298 - sestupný trend, -4.2 % za 24 h · paměť: podobné o
    2026-12-03T08:00:51+00:00 🛡️ Stín Rychlý: max 25% peněženky v jednom symbolu - nákup WIF/USD zmenšila z $300 na $227
@@ -85,5 +84,6 @@ POSLEDNÍ UDÁLOSTI:
    2026-12-03T13:00:56+00:00 ✅ Stín Velký (simulace) uzavřel short LINK/USD: +10.17 $ (+4.2 %) - trailing stop
    2026-12-03T14:00:59+00:00 ✅ Stín Velký (simulace) uzavřel short AVAX/USD: +15.62 $ (+6.5 %) - trailing stop
    2026-12-03T15:01:11+00:00 ✅ Stín Rychlý (simulace) uzavřel short DOT/USD: +10.80 $ (+4.7 %) - trailing stop
+   2026-12-03T16:01:26+00:00 🤕 Stín Rychlý dnes ztratil 5.2 % - do zítřka nesmí obchodovat
 
 GROK (radar trendů): Grok odmítl klíč, pauza do 2026-12-03T21:07 - HTTP 400: {"code":"invalid-argument","error":"Incorrect API key provided. You can obtain an API key 
