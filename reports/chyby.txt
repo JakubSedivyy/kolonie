@@ -1,3 +1,1 @@
-Dec 03 10:00:04 ubuntu-1gb-hel1-1 python[685805]: 2026-12-03 10:00:04,032 WARNING colony.trends: radar google_news: 429 -> pauza 60 min
-Dec 03 10:10:46 ubuntu-1gb-hel1-1 python[685805]: 2026-12-03 10:10:46,375 WARNING colony.trends: radar gdelt: 429 -> pauza 60 min
-Dec 03 10:41:21 ubuntu-1gb-hel1-1 python[685805]: 2026-12-03 10:41:21,168 WARNING colony.trends: radar dex_metas: HTTPSConnectionPool(host='api.dexscreener.com', port=443): Read timed out. (read timeout=20)
+Dec 03 11:21:42 ubuntu-1gb-hel1-1 python[685805]: 2026-12-03 11:21:42,335 WARNING colony.trends: radar gdelt: 429 -> pauza 60 min
