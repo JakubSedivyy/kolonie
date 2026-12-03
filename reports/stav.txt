@@ -50,32 +50,28 @@ Stín Opatrný [ALIVE] $901.75 (-9.83 %) | obchodů 10, úspěšnost 10 %, PF 0.
    2026-12-03T10:00 CRV/USD: -15.70 $ (-10.0 %) stop-loss
    2026-12-03T10:00 SUSHI/USD: -15.38 $ (-9.9 %) stop-loss
 
-Stín Rychlý [ALIVE] $907.11 (-9.29 %) | obchodů 14, úspěšnost 21 %, PF 0.08, max propad 10.4 %, poplatky $4.48
-   SHORT DOT/USD: prodáno za 0.637827, teď 0.604485 (+5.2 %) - sestupný trend, -4.0 % za 24 h · paměť: podobné obchody -1.6 % -> sázk
-   SHORT WIF/USD: prodáno za 0.133463, teď 0.130525 (+2.2 %) - sestupný trend, -2.7 % za 24 h · paměť: podobné obchody -1.6 % -> sázk
-   2026-12-03T05:00 TRUMP/USD: -20.41 $ (-9.4 %) stop-loss
+Stín Rychlý [ALIVE] $904.83 (-9.52 %) | obchodů 15, úspěšnost 20 %, PF 0.08, max propad 10.4 %, poplatky $4.74
+   SHORT DOT/USD: prodáno za 0.637827, teď 0.5944 (+6.8 %) - sestupný trend, -4.0 % za 24 h · paměť: podobné obchody -1.6 % -> sázk
+   SHORT BONK/USD: prodáno za 1.98901e-06, teď 1.99e-06 (-0.1 %) - sestupný trend, -8.7 % za 24 h · paměť: podobné obchody -1.0 % -> sázk
    2026-12-03T08:00 BONK/USD: -6.80 $ (-3.0 %) stop-loss
    2026-12-03T08:00 BTC/USD: +4.44 $ (+1.9 %) trailing stop
    2026-12-03T08:00 CRV/USD: -1.97 $ (-0.9 %) stop-loss
    2026-12-03T10:00 SUSHI/USD: -19.31 $ (-9.9 %) stop-loss
+   2026-12-03T13:00 WIF/USD: -0.78 $ (-0.3 %) stop-loss
 
-Stín Velký [ALIVE] $1002.02 (+0.20 %) | obchodů 5, úspěšnost 20 %, PF 0.26, max propad 5.0 %, poplatky $2.11
-   SHORT LINK/USD: prodáno za 8.9004, teď 8.3335 (+6.4 %) - sestupný trend, -5.3 % za 24 h
-   SHORT AVAX/USD: prodáno za 6.46127, teď 5.97275 (+7.6 %) - sestupný trend, -2.4 % za 24 h · paměť: podobné obchody -1.4 % -> sázk
-   2026-11-30T09:00 DOT/USD: -8.78 $ (-2.7 %) stop-loss
+Stín Velký [ALIVE] $999.41 (-0.06 %) | obchodů 6, úspěšnost 33 %, PF 0.51, max propad 5.0 %, poplatky $2.26
+   SHORT AVAX/USD: prodáno za 6.46127, teď 5.91001 (+8.5 %) - sestupný trend, -2.4 % za 24 h · paměť: podobné obchody -1.4 % -> sázk
    2026-11-30T23:00 ADA/USD: -11.37 $ (-3.4 %) stop-loss
    2026-11-30T23:00 AVAX/USD: -10.51 $ (-3.2 %) stop-loss
    2026-12-01T03:00 LINK/USD: -11.23 $ (-3.6 %) stop-loss
    2026-12-03T09:00 LTC/USD: +11.06 $ (+4.6 %) trailing stop
+   2026-12-03T13:00 LINK/USD: +10.17 $ (+4.2 %) trailing stop
 
-CELKEM (živí boti) $56763.09 z $57000 (-0.42 %)
+CELKEM (živí boti) $56758.20 z $57000 (-0.42 %)
 HŘBITOV: Orbit ($1001, 2 obch.), Trendy ($996, 12 obch.), Memec ($993, 39 obch.), Vlna ($976, 14 obch.), Šeptač ($999, 0 obch.), Medvěd ($935, 18 obch.), Kapitán ($999, 0 obch.), Degen II ($996, 5 obch.), Lovec ($965, 10 obch.), Stín ($949, 75 obch.), Věštec ($999, 0 obch.)
-SROVNÁNÍ S TRHEM od 2026-11-02 (kdyby se jen drželo): S&P 500 -1.8 %, bitcoin -33.2 %
+SROVNÁNÍ S TRHEM od 2026-11-02 (kdyby se jen drželo): S&P 500 -1.8 %, bitcoin -33.9 %
 
 POSLEDNÍ UDÁLOSTI:
-   2026-12-03T08:00:41+00:00 🔻 Stín Opatrný (simulace) uzavřel short PEPE/USD: -1.31 $ (-0.6 %) - stop-loss
-   2026-12-03T08:00:41+00:00 🐻 Stín Opatrný (simulace) otevřel short SUSHI/USD za $155 @ 0.145725, stop 0.160298 - sestupný trend, -4.2 % za 24 h · paměť: podobné 
-   2026-12-03T08:00:50+00:00 🔻 Stín Rychlý (simulace) uzavřel short BONK/USD: -6.80 $ (-3.0 %) - stop-loss
    2026-12-03T08:00:50+00:00 ✅ Stín Rychlý (simulace) uzavřel short BTC/USD: +4.44 $ (+1.9 %) - trailing stop
    2026-12-03T08:00:50+00:00 🔻 Stín Rychlý (simulace) uzavřel short CRV/USD: -1.97 $ (-0.9 %) - stop-loss
    2026-12-03T08:00:51+00:00 🛡️ Stín Rychlý: max 25% peněženky v jednom symbolu - nákup DOT/USD zmenšila z $300 na $227
@@ -88,5 +84,8 @@ POSLEDNÍ UDÁLOSTI:
    2026-12-03T10:00:42+00:00 🔻 Stín Opatrný (simulace) uzavřel short SUSHI/USD: -15.38 $ (-9.9 %) - stop-loss
    2026-12-03T10:00:52+00:00 🔻 Stín Rychlý (simulace) uzavřel short SUSHI/USD: -19.31 $ (-9.9 %) - stop-loss
    2026-12-03T10:00:55+00:00 🧠 Stín Opatrný se poučil: když nálada trhu = neutral, prodělal 8x (průměr -4.2 %) - příště to nekoupí
+   2026-12-03T13:00:51+00:00 🐻 Stín Rychlý (simulace) otevřel short BONK/USD za $203 @ 1.99e-06, stop 2.189e-06 - sestupný trend, -8.7 % za 24 h · paměť: podobné o
+   2026-12-03T13:00:52+00:00 🔻 Stín Rychlý (simulace) uzavřel short WIF/USD: -0.78 $ (-0.3 %) - stop-loss
+   2026-12-03T13:00:56+00:00 ✅ Stín Velký (simulace) uzavřel short LINK/USD: +10.17 $ (+4.2 %) - trailing stop
 
 GROK (radar trendů): Grok odmítl klíč, pauza do 2026-12-03T13:06 - HTTP 400: {"code":"invalid-argument","error":"Incorrect API key provided. You can obtain an API key 
