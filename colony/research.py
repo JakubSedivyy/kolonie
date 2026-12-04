@@ -6,7 +6,7 @@ Co sbírá (jen zdroje zdarma, každé ~2 hodiny, ve vlastním vlákně - nesmí
   * velké firmy (stejný seznam jako Lev): kdo je nejsilnější a kdo je v rostoucím trendu krátce vyprodaný
   * ekonomika z FRED (americká centrální databáze, CSV bez klíče): úroky, inflace, nezaměstnanost,
     výnosová křivka, VIX (strach na trhu), rizikové prémie dluhopisů
-  * zprávy z ekonomických RSS (CNBC, MarketWatch, Yahoo Finance)
+  * zprávy z ekonomických RSS (BBC Business, MarketWatch, Guardian Business)
 
 Z toho pravidla poskládají "body k zamyšlení" - každý s důvodem a rizikem. NENÍ to investiční
 doporučení: jsou to fakta a signály, rozhoduje Jakub. Žádný bot podle toho neobchoduje.
@@ -58,9 +58,10 @@ FRED = {   # id -> (název, jednotka, převod) ; převod "yoy" = meziroční zm�
     "VIXCLS": ("VIX - index strachu na akciích", "", None),
     "BAMLH0A0HYM2": ("Riziková prémie rizikových dluhopisů", "%", None),
 }
-NEWS = {"CNBC": "https://www.cnbc.com/id/100003114/device/rss/rss.html",
+# 4. 12. 2026: CNBC (403) a Yahoo Finance (429) server na Hetzneru trvale blokovaly -> BBC a Guardian
+NEWS = {"BBC Business": "https://feeds.bbci.co.uk/news/business/rss.xml",
         "MarketWatch": "https://feeds.content.dowjones.io/public/rss/mw_topstories",
-        "Yahoo Finance": "https://finance.yahoo.com/news/rssindex"}
+        "Guardian Business": "https://www.theguardian.com/business/rss"}
 
 
 # ---------------------------------------------------------------------- výpočty (bez internetu - testované)

@@ -1684,6 +1684,13 @@ def test_research_describe_macro_news_and_ideas():
     news = R.parse_rss(rss, "CNBC")
     assert news == [{"title": "Fed holds rates", "source": "CNBC", "url": "https://x/1", "time": "2026-11-27T14:00:00+00:00"}]
     assert R.parse_rss("<rozbité", "X") == []
+    # 4. 12. 2026: CNBC/Yahoo server blokovaly -> BBC/Guardian; jejich RSS má CDATA a jmenné prostory
+    assert not any(h in u for u in R.NEWS.values() for h in ("cnbc.com", "finance.yahoo.com"))
+    bbc = ('<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/"><channel>'
+           '<item><title><![CDATA[Oil prices fall]]></title><link>https://b/2</link>'
+           '<pubDate>Thu, 03 Dec 2026 09:30:00 GMT</pubDate><dc:creator>X</dc:creator></item></channel></rss>')
+    assert R.parse_rss(bbc, "BBC Business") == [{"title": "Oil prices fall", "source": "BBC Business",
+                                                  "url": "https://b/2", "time": "2026-12-03T09:30:00+00:00"}]
     markets = [{"symbol": "SPY", "group": "trhy", "name": "S&P 500", **down},
                {"symbol": "XLE", "group": "sektory", "name": "Energie", **up},
                {"symbol": "XLK", "group": "sektory", "name": "Technologie", **down}]
