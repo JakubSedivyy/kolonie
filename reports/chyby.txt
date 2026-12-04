@@ -1,1 +1,2 @@
-Dec 03 22:27:53 ubuntu-1gb-hel1-1 python[685805]: 2026-12-03 22:27:53,492 WARNING colony.trends: radar gdelt: 429 -> pauza 60 min
+Dec 03 23:09:13 ubuntu-1gb-hel1-1 python[685805]: 2026-12-03 23:09:13,663 WARNING colony.grok: grok: neplatný XAI_API_KEY - pauza 6 h (oprav klíč v .env na serveru): HTTP 400: {"code":"invalid-argument","error":"Incorrect API key provided. You can obtain an API key from https://console.x.ai."}
+Dec 03 23:39:53 ubuntu-1gb-hel1-1 python[685805]: 2026-12-03 23:39:53,507 WARNING colony.trends: radar gdelt: 429 -> pauza 60 min
