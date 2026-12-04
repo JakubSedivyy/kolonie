@@ -1,3 +1,0 @@
-Dec 04 06:14:33 ubuntu-1gb-hel1-1 python[700363]: 2026-12-04 06:14:33,742 WARNING colony.trends: radar gdelt: 429 -> pauza 60 min
-Dec 04 06:14:33 ubuntu-1gb-hel1-1 python[700363]: 2026-12-04 06:14:33,855 WARNING colony.trends: radar stocktwits: 403 -> pauza 360 min
-Dec 04 06:14:35 ubuntu-1gb-hel1-1 python[700363]: 2026-12-04 06:14:35,194 WARNING colony.grok: grok: neplatný XAI_API_KEY - pauza 6 h (oprav klíč v .env na serveru): HTTP 400: {"code":"invalid-argument","error":"Incorrect API key provided. You can obtain an API key from https://console.x.ai."}
