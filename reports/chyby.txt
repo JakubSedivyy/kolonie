@@ -1,2 +1,6 @@
-Dec 04 13:30:46 ubuntu-1gb-hel1-1 python[701070]: 2026-12-04 13:30:46,466 WARNING colony.trends: radar gdelt: 429 -> pauza 60 min
-Dec 04 13:41:02 ubuntu-1gb-hel1-1 python[701070]: 2026-12-04 13:41:02,568 WARNING colony.trends: radar google_news: 429 -> pauza 60 min
+Dec 04 14:30:50 ubuntu-1gb-hel1-1 python[701070]: 2026-12-04 14:30:50,243 WARNING colony.broker: order a03b227f-844b-4288-b0dd-cc32021b3de7 IBIT nevyplněn do 30s -> zrušen, vyplněno 0.0 ks (OrderStatus.CANCELED)
+Dec 04 14:31:30 ubuntu-1gb-hel1-1 python[701070]: 2026-12-04 14:31:30,278 WARNING colony.broker: order cfdd616e-163b-4b57-99d1-f884221d4f0d AAPL nevyplněn do 30s -> zrušen, vyplněno 0.0 ks (OrderStatus.CANCELED)
+Dec 04 14:32:01 ubuntu-1gb-hel1-1 python[701070]: 2026-12-04 14:32:01,976 WARNING colony.broker: order 98ce715a-bcbc-4324-8e23-c9057e32a940 AMZN nevyplněn do 30s -> zrušen, vyplněno 0.0 ks (OrderStatus.CANCELED)
+Dec 04 14:32:32 ubuntu-1gb-hel1-1 python[701070]: 2026-12-04 14:32:32,519 WARNING colony.broker: order d461338a-a3f7-4d0a-8dfb-5fad83fed0a4 MSFT nevyplněn do 30s -> zrušen, vyplněno 0.0 ks (OrderStatus.CANCELED)
+Dec 04 14:32:47 ubuntu-1gb-hel1-1 python[701070]: 2026-12-04 14:32:47,553 WARNING colony.trends: radar gdelt: 429 -> pauza 60 min
+Dec 04 14:35:04 ubuntu-1gb-hel1-1 python[701070]: /root/colony/.venv/lib/python3.14/site-packages/pydantic/main.py:520: UserWarning: Pydantic serializer warnings:
