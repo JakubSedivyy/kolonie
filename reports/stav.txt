@@ -57,19 +57,19 @@ Stín Rychlý [ALIVE] $985.62 (-1.44 %) | obchodů 20, úspěšnost 35 %, PF 0.8
    2026-12-05T00:00 BTC/USD: +23.29 $ (+10.5 %) trailing stop
    2026-12-05T01:00 CRV/USD: +38.72 $ (+20.0 %) trailing stop
 
-Stín Velký [ALIVE] $1088.77 (+8.88 %) | obchodů 11, úspěšnost 45 %, PF 2.01, max propad 5.0 %, poplatky $4.13
-   SHORT AVAX/USD: prodáno za 5.40802, teď 5.21258 (+3.6 %) - sestupný trend, -10.8 % za 24 h · paměť: podobné obchody -1.7 % -> sáz
-   SHORT ETH/USD: prodáno za 1393.76, teď 1293.79 (+7.2 %) - sestupný trend, -9.7 % za 24 h · paměť: podobné obchody -1.7 % -> sázk
-   SHORT LINK/USD: prodáno za 7.43748, teď 7.1319 (+4.1 %) - sestupný trend, -11.9 % za 24 h
+Stín Velký [ALIVE] $1086.28 (+8.63 %) | obchodů 11, úspěšnost 45 %, PF 2.01, max propad 5.0 %, poplatky $4.13
+   SHORT AVAX/USD: prodáno za 5.40802, teď 5.21555 (+3.6 %) - sestupný trend, -10.8 % za 24 h · paměť: podobné obchody -1.7 % -> sáz
+   SHORT ETH/USD: prodáno za 1393.76, teď 1309.5 (+6.0 %) - sestupný trend, -9.7 % za 24 h · paměť: podobné obchody -1.7 % -> sázk
+   SHORT LINK/USD: prodáno za 7.43748, teď 7.11141 (+4.4 %) - sestupný trend, -11.9 % za 24 h
    2026-12-03T14:00 AVAX/USD: +15.62 $ (+6.5 %) trailing stop
    2026-12-03T22:00 BTC/USD: -1.86 $ (-0.7 %) stop-loss
    2026-12-04T23:00 ADA/USD: -4.30 $ (-1.7 %) stop-loss
    2026-12-05T00:00 BTC/USD: +26.71 $ (+10.8 %) trailing stop
    2026-12-05T00:00 LINK/USD: +33.15 $ (+13.4 %) trailing stop
 
-CELKEM (živí boti) $55672.18 z $57000 (-2.33 %)
+CELKEM (živí boti) $55669.69 z $57000 (-2.33 %)
 HŘBITOV: Orbit ($1001, 2 obch.), Trendy ($996, 12 obch.), Memec ($993, 39 obch.), Vlna ($976, 14 obch.), Šeptač ($999, 0 obch.), Medvěd ($935, 18 obch.), Kapitán ($999, 0 obch.), Degen II ($996, 5 obch.), Lovec ($965, 10 obch.), Stín ($949, 75 obch.), Věštec ($999, 0 obch.)
-SROVNÁNÍ S TRHEM od 2026-11-02 (kdyby se jen drželo): S&P 500 -3.2 %, bitcoin -45.1 %
+SROVNÁNÍ S TRHEM od 2026-11-02 (kdyby se jen drželo): S&P 500 -3.2 %, bitcoin -45.4 %
 
 POSLEDNÍ UDÁLOSTI:
    2026-12-04T15:09:37+00:00 🌡️ Nálada trhu: neutral → risk_off (BTC ↓, S&P ↓)
@@ -89,4 +89,4 @@ POSLEDNÍ UDÁLOSTI:
    2026-12-05T06:01:02+00:00 🛡️ Stín Velký: max 25% peněženky v jednom symbolu - nákup LINK/USD zmenšila z $359 na $281
    2026-12-05T06:01:02+00:00 🐻 Stín Velký (simulace) otevřel short LINK/USD za $281 @ 7.44121, stop 8.02716 - sestupný trend, -11.9 % za 24 h
 
-GROK (radar trendů): Grok odmítl klíč, pauza do 2026-12-05T13:18 - HTTP 400: {"code":"invalid-argument","error":"Incorrect API key provided. You can obtain an API key 
+GROK (radar trendů): Grok odmítl klíč, pauza do 2026-12-05T21:20 - HTTP 400: {"code":"invalid-argument","error":"Incorrect API key provided. You can obtain an API key 
