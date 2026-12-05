@@ -57,19 +57,19 @@ Stín Rychlý [ALIVE] $985.62 (-1.44 %) | obchodů 20, úspěšnost 35 %, PF 0.8
    2026-12-05T00:00 BTC/USD: +23.29 $ (+10.5 %) trailing stop
    2026-12-05T01:00 CRV/USD: +38.72 $ (+20.0 %) trailing stop
 
-Stín Velký [ALIVE] $1056.20 (+5.62 %) | obchodů 14, úspěšnost 50 %, PF 2.18, max propad 5.0 %, poplatky $5.12
-   SHORT ADA/USD: prodáno za 0.12048, teď 0.12054 (-0.1 %) - sestupný trend, -10.4 % za 24 h
-   SHORT AVAX/USD: prodáno za 5.2975, teď 5.30016 (-0.1 %) - sestupný trend, -10.3 % za 24 h
-   SHORT BTC/USD: prodáno za 43497, teď 43518.8 (-0.1 %) - sestupný trend, -11.0 % za 24 h · paměť: podobné obchody +0.5 % -> sáz
+Stín Velký [ALIVE] $1060.85 (+6.08 %) | obchodů 14, úspěšnost 50 %, PF 2.18, max propad 5.0 %, poplatky $5.12
+   SHORT ADA/USD: prodáno za 0.12048, teď 0.120025 (+0.4 %) - sestupný trend, -10.4 % za 24 h
+   SHORT AVAX/USD: prodáno za 5.2975, teď 5.2785 (+0.4 %) - sestupný trend, -10.3 % za 24 h
+   SHORT BTC/USD: prodáno za 43497, teď 43146.5 (+0.8 %) - sestupný trend, -11.0 % za 24 h · paměť: podobné obchody +0.5 % -> sáz
    2026-12-05T00:00 BTC/USD: +26.71 $ (+10.8 %) trailing stop
    2026-12-05T00:00 LINK/USD: +33.15 $ (+13.4 %) trailing stop
    2026-12-05T18:00 AVAX/USD: -0.52 $ (-0.2 %) stop-loss
    2026-12-05T18:00 ETH/USD: +8.50 $ (+3.1 %) trailing stop
    2026-12-05T18:00 LINK/USD: +0.75 $ (+0.3 %) trailing stop
 
-CELKEM (živí boti) $55639.61 z $57000 (-2.39 %)
+CELKEM (živí boti) $55644.26 z $57000 (-2.38 %)
 HŘBITOV: Orbit ($1001, 2 obch.), Trendy ($996, 12 obch.), Memec ($993, 39 obch.), Vlna ($976, 14 obch.), Šeptač ($999, 0 obch.), Medvěd ($935, 18 obch.), Kapitán ($999, 0 obch.), Degen II ($996, 5 obch.), Lovec ($965, 10 obch.), Stín ($949, 75 obch.), Věštec ($999, 0 obch.)
-SROVNÁNÍ S TRHEM od 2026-11-02 (kdyby se jen drželo): S&P 500 -3.2 %, bitcoin -44.7 %
+SROVNÁNÍ S TRHEM od 2026-11-02 (kdyby se jen drželo): S&P 500 -3.2 %, bitcoin -44.5 %
 
 POSLEDNÍ UDÁLOSTI:
    2026-12-05T00:01:03+00:00 ✅ Stín Velký (simulace) uzavřel short LINK/USD: +33.15 $ (+13.4 %) - trailing stop
