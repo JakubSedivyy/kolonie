@@ -57,23 +57,21 @@ Stín Rychlý [ALIVE] $985.62 (-1.44 %) | obchodů 20, úspěšnost 35 %, PF 0.8
    2026-12-05T00:00 BTC/USD: +23.29 $ (+10.5 %) trailing stop
    2026-12-05T01:00 CRV/USD: +38.72 $ (+20.0 %) trailing stop
 
-Stín Velký [ALIVE] $1048.36 (+4.84 %) | obchodů 11, úspěšnost 45 %, PF 2.01, max propad 5.0 %, poplatky $3.64
+Stín Velký [ALIVE] $1047.46 (+4.75 %) | obchodů 11, úspěšnost 45 %, PF 2.01, max propad 5.0 %, poplatky $4.13
+   SHORT AVAX/USD: prodáno za 5.40802, teď 5.41073 (-0.1 %) - sestupný trend, -10.8 % za 24 h · paměť: podobné obchody -1.7 % -> sáz
+   SHORT ETH/USD: prodáno za 1393.76, teď 1394.45 (-0.1 %) - sestupný trend, -9.7 % za 24 h · paměť: podobné obchody -1.7 % -> sázk
+   SHORT LINK/USD: prodáno za 7.43748, teď 7.44121 (-0.1 %) - sestupný trend, -11.9 % za 24 h
    2026-12-03T14:00 AVAX/USD: +15.62 $ (+6.5 %) trailing stop
    2026-12-03T22:00 BTC/USD: -1.86 $ (-0.7 %) stop-loss
    2026-12-04T23:00 ADA/USD: -4.30 $ (-1.7 %) stop-loss
    2026-12-05T00:00 BTC/USD: +26.71 $ (+10.8 %) trailing stop
    2026-12-05T00:00 LINK/USD: +33.15 $ (+13.4 %) trailing stop
 
-CELKEM (živí boti) $55631.77 z $57000 (-2.40 %)
+CELKEM (živí boti) $55630.87 z $57000 (-2.40 %)
 HŘBITOV: Orbit ($1001, 2 obch.), Trendy ($996, 12 obch.), Memec ($993, 39 obch.), Vlna ($976, 14 obch.), Šeptač ($999, 0 obch.), Medvěd ($935, 18 obch.), Kapitán ($999, 0 obch.), Degen II ($996, 5 obch.), Lovec ($965, 10 obch.), Stín ($949, 75 obch.), Věštec ($999, 0 obch.)
-SROVNÁNÍ S TRHEM od 2026-11-02 (kdyby se jen drželo): S&P 500 -3.2 %, bitcoin -42.6 %
+SROVNÁNÍ S TRHEM od 2026-11-02 (kdyby se jen drželo): S&P 500 -3.2 %, bitcoin -43.0 %
 
 POSLEDNÍ UDÁLOSTI:
-   2026-12-04T06:14:20+00:00 🐣 Kolonie startuje (papírový účet). Boti: Orbit, Trendy, Memec, Vlna, Šeptač, Medvěd, Kapitán, Kompas, Lev, Sokol, Spořič, Portfolio, 
-   2026-12-04T07:09:18+00:00 🐣 Kolonie startuje (papírový účet). Boti: Orbit, Trendy, Memec, Vlna, Šeptač, Medvěd, Kapitán, Kompas, Lev, Sokol, Spořič, Portfolio, 
-   2026-12-04T14:00:52+00:00 🔻 Stín Rychlý (simulace) uzavřel short BONK/USD: -2.55 $ (-1.3 %) - časový limit
-   2026-12-04T15:01:00+00:00 🛡️ Stín Rychlý: max 25% peněženky v jednom symbolu - nákup AAVE/USD zmenšila z $301 na $228
-   2026-12-04T15:01:00+00:00 🐻 Stín Rychlý (simulace) otevřel short AAVE/USD za $228 @ 87.84, stop 91.4072 - sestupný trend, -2.7 % za 24 h · paměť: podobné obchod
    2026-12-04T15:09:37+00:00 🌡️ Nálada trhu: neutral → risk_off (BTC ↓, S&P ↓)
    2026-12-04T21:15:10+00:00 📊 Denní souhrn 04.12. · nálada trhu: risk_off
 💀 Orbit: $1000.91 (+0.1 %) · 2 obch. · úspěšnost 50 % · PF 2.33 · ✝ vyřazen na přání Jak
@@ -85,5 +83,10 @@ POSLEDNÍ UDÁLOSTI:
    2026-12-05T00:01:03+00:00 ✅ Stín Velký (simulace) uzavřel short LINK/USD: +33.15 $ (+13.4 %) - trailing stop
    2026-12-05T01:00:49+00:00 ✅ Stín Opatrný (simulace) uzavřel short AAVE/USD: +26.05 $ (+12.7 %) - trailing stop
    2026-12-05T01:00:59+00:00 ✅ Stín Rychlý (simulace) uzavřel short CRV/USD: +38.72 $ (+20.0 %) - trailing stop
+   2026-12-05T06:01:02+00:00 🛡️ Stín Velký: max 25% peněženky v jednom symbolu - nákup AVAX/USD zmenšila z $271 na $262
+   2026-12-05T06:01:02+00:00 🐻 Stín Velký (simulace) otevřel short AVAX/USD za $262 @ 5.41073, stop 5.84653 - sestupný trend, -10.8 % za 24 h · paměť: podobné obch
+   2026-12-05T06:01:02+00:00 🐻 Stín Velký (simulace) otevřel short ETH/USD za $277 @ 1394.45, stop 1512.35 - sestupný trend, -9.7 % za 24 h · paměť: podobné obchod
+   2026-12-05T06:01:02+00:00 🛡️ Stín Velký: max 25% peněženky v jednom symbolu - nákup LINK/USD zmenšila z $359 na $281
+   2026-12-05T06:01:02+00:00 🐻 Stín Velký (simulace) otevřel short LINK/USD za $281 @ 7.44121, stop 8.02716 - sestupný trend, -11.9 % za 24 h
 
 GROK (radar trendů): Grok odmítl klíč, pauza do 2026-12-05T05:15 - HTTP 400: {"code":"invalid-argument","error":"Incorrect API key provided. You can obtain an API key 
