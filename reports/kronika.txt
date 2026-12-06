@@ -1,16 +1,16 @@
 KRONIKA - posledních 7 dní (archiv od začátku: state/kronika.db)
-Celkem zapsáno: 1227 signálů, 236 obchodů, 822 hodinových snímků radaru, 885 událostí
+Celkem zapsáno: 1227 signálů, 237 obchodů, 823 hodinových snímků radaru, 888 událostí
 
 NEKOUPENÉ SIGNÁLY A JAK BY DOPADLY (stínové obchody):
   Degen II  | paměť: když likvidita = do 150k $             |   5x, vyhrálo by 0, průměr -52.8 %
-  Degen II  | paměť: když stáří coinu = 6-24 h              |   2x, vyhrálo by 2, průměr +1.7 %
+  Degen II  | paměť: když stáří coinu = 6-24 h              |   1x, vyhrálo by 1, průměr +0.6 %
   Stín      | plno pozic                                    |  19x, vyhrálo by 3, průměr -1.6 %
-  Stín      | paměť: když coin = TRUMP/USD                  |   5x, vyhrálo by 0, průměr -6.8 %
-  Stín Opatrný | plno pozic                                    |  64x, vyhrálo by 22, průměr -0.1 %
+  Stín      | paměť: když coin = TRUMP/USD                  |   3x, vyhrálo by 0, průměr -7.2 %
+  Stín Opatrný | plno pozic                                    |  69x, vyhrálo by 27, průměr +0.3 %
   Stín Opatrný | paměť: když nálada trhu = neutral             |  10x, vyhrálo by 8, průměr +11.9 %
   Stín Opatrný | paměť: když denní doba = večer (18-24 UTC)    |   6x, vyhrálo by 4, průměr +7.1 %
   Stín Rychlý | plno pozic                                    |  77x, vyhrálo by 33, průměr +2.5 %
-  Stín Rychlý | paměť: když nálada trhu = risk_off            |  10x, vyhrálo by 2, průměr -5.4 %
+  Stín Rychlý | paměť: když nálada trhu = risk_off            |  12x, vyhrálo by 2, průměr -6.0 %
   Stín Rychlý | paměť: když pád za 24 h = 2-4 %               |   1x, vyhrálo by 0, průměr -4.2 %
   Stín Velký | plno pozic                                    |  12x, vyhrálo by 4, průměr +3.7 %
 
@@ -19,7 +19,7 @@ UZAVŘENÉ OBCHODY:
   Stín      |   9 obchodů, 0 výher, průměr -3.4 %, celkem -87.45 $
   Stín Opatrný |  12 obchodů, 2 výher, průměr -2.3 %, celkem -72.06 $
   Stín Rychlý |  21 obchodů, 7 výher, průměr -0.2 %, celkem -27.96 $
-  Stín Velký |  16 obchodů, 7 výher, průměr +0.9 %, celkem +19.23 $
+  Stín Velký |  17 obchodů, 7 výher, průměr +0.3 %, celkem -3.21 $
 
 NEJČASTĚJŠÍ COINY NA RADARU:
-  BTC (167h), CATE (136h), EVAA (86h), ETH (84h), ZEC (75h), STONK (75h), PENGU (72h), WLFI (66h), SOL (63h), QTC (62h), ALGO (62h), STRK (62h), TRUMP (42h), HYPE (41h), QI (41h), XRP (34h), SUI (33h), XTEN (30h), PQC (30h), STONKS (28h)
+  BTC (167h), CATE (136h), EVAA (86h), ETH (84h), STONK (76h), ZEC (75h), PENGU (72h), WLFI (65h), SOL (64h), QTC (63h), STRK (63h), ALGO (62h), TRUMP (43h), HYPE (41h), QI (41h), XRP (34h), SUI (33h), XTEN (30h), PQC (30h), STONKS (28h)
