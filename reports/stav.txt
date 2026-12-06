@@ -43,8 +43,8 @@ Portfolio [ALIVE] $48771.52 (-2.46 %) | obchodů 9, úspěšnost 44 %, PF 0.55, 
    2026-12-02T14:40 VGIT: -17.60 $ (-0.6 %) přestavba portfolia: už v něm nemá místo
    2026-12-02T14:40 XLRE: +0.74 $ (+0.2 %) přestavba portfolia: už v něm nemá místo
 
-Stín Opatrný [ALIVE] $925.88 (-7.41 %) | obchodů 12, úspěšnost 17 %, PF 0.30, max propad 10.5 %, poplatky $3.7
-   SHORT CRV/USD: prodáno za 0.12751, teď 0.128684 (-0.9 %) - sestupný trend, -2.3 % za 24 h · paměť: podobné obchody -0.6 % -> sázk
+Stín Opatrný [ALIVE] $927.99 (-7.20 %) | obchodů 12, úspěšnost 17 %, PF 0.30, max propad 10.5 %, poplatky $3.7
+   SHORT CRV/USD: prodáno za 0.12751, teď 0.12714 (+0.3 %) - sestupný trend, -2.3 % za 24 h · paměť: podobné obchody -0.6 % -> sázk
    2026-12-03T08:00 PEPE/USD: -1.31 $ (-0.6 %) stop-loss
    2026-12-03T10:00 CRV/USD: -15.70 $ (-10.0 %) stop-loss
    2026-12-03T10:00 SUSHI/USD: -15.38 $ (-9.9 %) stop-loss
@@ -65,9 +65,9 @@ Stín Velký [INJURED] $996.44 (-0.36 %) | obchodů 17, úspěšnost 41 %, PF 0.
    2026-12-06T13:00 BTC/USD: -18.97 $ (-6.7 %) stop-loss
    2026-12-06T16:00 ADA/USD: -22.44 $ (-8.7 %) stop-loss
 
-CELKEM (živí boti) $55527.40 z $57000 (-2.58 %)
+CELKEM (živí boti) $55529.51 z $57000 (-2.58 %)
 HŘBITOV: Orbit ($1001, 2 obch.), Trendy ($996, 12 obch.), Memec ($993, 39 obch.), Vlna ($976, 14 obch.), Šeptač ($999, 0 obch.), Medvěd ($935, 18 obch.), Kapitán ($999, 0 obch.), Degen II ($996, 5 obch.), Lovec ($965, 10 obch.), Stín ($949, 75 obch.), Věštec ($999, 0 obch.)
-SROVNÁNÍ S TRHEM od 2026-11-02 (kdyby se jen drželo): S&P 500 -3.2 %, bitcoin -40.5 %
+SROVNÁNÍ S TRHEM od 2026-11-02 (kdyby se jen drželo): S&P 500 -3.2 %, bitcoin -40.8 %
 
 POSLEDNÍ UDÁLOSTI:
    2026-12-06T03:00:50+00:00 🐻 Stín Rychlý (simulace) otevřel short SUSHI/USD za $246 @ 0.11645, stop 0.128095 - sestupný trend, -2.9 % za 24 h · paměť: podobné ob
