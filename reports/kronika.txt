@@ -1,5 +1,5 @@
 KRONIKA - posledních 7 dní (archiv od začátku: state/kronika.db)
-Celkem zapsáno: 1225 signálů, 233 obchodů, 811 hodinových snímků radaru, 881 událostí
+Celkem zapsáno: 1225 signálů, 233 obchodů, 812 hodinových snímků radaru, 881 událostí
 
 NEKOUPENÉ SIGNÁLY A JAK BY DOPADLY (stínové obchody):
   Degen II  | paměť: když likvidita = do 150k $             |   8x, vyhrálo by 1, průměr -42.8 %
@@ -21,4 +21,4 @@ UZAVŘENÉ OBCHODY:
   Stín Velký |  14 obchodů, 7 výher, průměr +2.0 %, celkem +57.40 $
 
 NEJČASTĚJŠÍ COINY NA RADARU:
-  BTC (167h), CATE (139h), EVAA (88h), ETH (83h), WLFI (77h), STONK (74h), PENGU (72h), ZEC (72h), SOL (55h), QTC (55h), ALGO (52h), STRK (51h), TRUMP (47h), QI (38h), SUI (36h), HYPE (36h), XTEN (30h), PQC (30h), TOSHI (28h), XRP (28h)
+  BTC (167h), CATE (139h), EVAA (88h), ETH (83h), WLFI (76h), STONK (74h), ZEC (72h), PENGU (71h), QTC (56h), SOL (55h), ALGO (53h), STRK (52h), TRUMP (46h), QI (39h), HYPE (36h), SUI (35h), XTEN (30h), PQC (30h), TOSHI (28h), XRP (28h)
