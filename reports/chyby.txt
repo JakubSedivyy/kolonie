@@ -1,7 +1,2 @@
-Dec 07 14:32:00 ubuntu-1gb-hel1-1 python[701070]: 2026-12-07 14:32:00,646 WARNING colony.broker: order 8e509d9f-988d-47ae-9a9e-2e4a0dbaf2ee IBIT nevyplněn do 30s -> zrušen, vyplněno 0.0 ks (OrderStatus.CANCELED)
-Dec 07 14:32:32 ubuntu-1gb-hel1-1 python[701070]: 2026-12-07 14:32:32,106 WARNING colony.broker: order 1b993503-9e14-46aa-b556-de30472afe3b AAPL nevyplněn do 30s -> zrušen, vyplněno 0.0 ks (OrderStatus.CANCELED)
-Dec 07 14:33:03 ubuntu-1gb-hel1-1 python[701070]: 2026-12-07 14:33:03,684 WARNING colony.broker: order 67b25f49-7b87-4e59-b745-f4bf80d70340 AMZN nevyplněn do 30s -> zrušen, vyplněno 0.0 ks (OrderStatus.CANCELED)
-Dec 07 14:33:34 ubuntu-1gb-hel1-1 python[701070]: 2026-12-07 14:33:34,043 WARNING colony.broker: order 8f391cb0-ef56-414e-a892-66a2c394c7b3 MSFT nevyplněn do 30s -> zrušen, vyplněno 0.0 ks (OrderStatus.CANCELED)
-Dec 07 14:35:06 ubuntu-1gb-hel1-1 python[701070]: /root/colony/.venv/lib/python3.14/site-packages/pydantic/main.py:520: UserWarning: Pydantic serializer warnings:
-Dec 07 14:45:49 ubuntu-1gb-hel1-1 python[701070]: 2026-12-07 14:45:49,552 WARNING colony.trends: radar gdelt: 429 -> pauza 60 min
-Dec 07 14:55:37 ubuntu-1gb-hel1-1 python[701070]: 2026-12-07 14:55:37,257 WARNING colony.trends: radar stocktwits: 403 -> pauza 360 min
+Dec 07 15:47:04 ubuntu-1gb-hel1-1 python[701070]: 2026-12-07 15:47:04,363 WARNING colony.grok: grok: neplatný XAI_API_KEY - pauza 6 h (oprav klíč v .env na serveru): HTTP 400: {"code":"invalid-argument","error":"Incorrect API key provided. You can obtain an API key from https://console.x.ai."}
+Dec 07 16:07:49 ubuntu-1gb-hel1-1 python[701070]: 2026-12-07 16:07:49,265 WARNING colony.trends: radar gdelt: 429 -> pauza 60 min
