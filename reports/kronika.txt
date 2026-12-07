@@ -1,16 +1,16 @@
 KRONIKA - posledních 7 dní (archiv od začátku: state/kronika.db)
-Celkem zapsáno: 1229 signálů, 239 obchodů, 829 hodinových snímků radaru, 893 událostí
+Celkem zapsáno: 1229 signálů, 239 obchodů, 830 hodinových snímků radaru, 895 událostí
 
 NEKOUPENÉ SIGNÁLY A JAK BY DOPADLY (stínové obchody):
   Degen II  | paměť: když likvidita = do 150k $             |   5x, vyhrálo by 0, průměr -52.8 %
-  Stín      | plno pozic                                    |  19x, vyhrálo by 3, průměr -1.6 %
+  Stín      | plno pozic                                    |  16x, vyhrálo by 3, průměr -1.2 %
   Stín      | paměť: když coin = TRUMP/USD                  |   1x, vyhrálo by 0, průměr -9.1 %
-  Stín Opatrný | plno pozic                                    |  71x, vyhrálo by 27, průměr +0.1 %
+  Stín Opatrný | plno pozic                                    |  66x, vyhrálo by 27, průměr +0.4 %
   Stín Opatrný | paměť: když nálada trhu = neutral             |  10x, vyhrálo by 8, průměr +11.9 %
   Stín Opatrný | paměť: když denní doba = večer (18-24 UTC)    |   6x, vyhrálo by 4, průměr +7.1 %
-  Stín Rychlý | plno pozic                                    |  77x, vyhrálo by 33, průměr +2.5 %
+  Stín Rychlý | plno pozic                                    |  73x, vyhrálo by 33, průměr +2.9 %
   Stín Rychlý | paměť: když nálada trhu = risk_off            |  12x, vyhrálo by 2, průměr -6.0 %
-  Stín Rychlý | paměť: když denní doba = večer (18-24 UTC)    |   7x, vyhrálo by 0, průměr -7.2 %
+  Stín Rychlý | paměť: když denní doba = večer (18-24 UTC)    |  11x, vyhrálo by 0, průměr -7.7 %
   Stín Rychlý | paměť: když pád za 24 h = 2-4 %               |   1x, vyhrálo by 0, průměr -4.2 %
   Stín Velký | plno pozic                                    |  18x, vyhrálo by 9, průměr +5.1 %
 
@@ -22,4 +22,4 @@ UZAVŘENÉ OBCHODY:
   Stín Velký |  17 obchodů, 7 výher, průměr +0.3 %, celkem -3.21 $
 
 NEJČASTĚJŠÍ COINY NA RADARU:
-  BTC (167h), CATE (135h), ETH (87h), EVAA (84h), STONK (82h), ZEC (77h), PENGU (72h), STRK (69h), ALGO (67h), SOL (66h), QTC (66h), WLFI (59h), TRUMP (49h), HYPE (41h), QI (41h), XRP (37h), SUI (33h), XTEN (30h), PQC (30h), STONKS (28h)
+  BTC (167h), CATE (134h), ETH (88h), EVAA (83h), STONK (83h), ZEC (78h), PENGU (72h), STRK (70h), ALGO (68h), QTC (66h), SOL (65h), WLFI (58h), TRUMP (49h), HYPE (41h), QI (41h), XRP (37h), SUI (33h), XTEN (30h), PQC (30h), STONKS (29h)
