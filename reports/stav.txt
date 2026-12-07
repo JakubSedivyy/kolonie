@@ -43,39 +43,35 @@ Portfolio [ALIVE] $48771.47 (-2.46 %) | obchodů 9, úspěšnost 44 %, PF 0.55, 
    2026-12-02T14:40 VGIT: -17.60 $ (-0.6 %) přestavba portfolia: už v něm nemá místo
    2026-12-02T14:40 XLRE: +0.74 $ (+0.2 %) přestavba portfolia: už v něm nemá místo
 
-Stín Opatrný [ALIVE] $895.26 (-10.47 %) | obchodů 14, úspěšnost 14 %, PF 0.23, max propad 10.6 %, poplatky $4.0
+Stín Opatrný [ALIVE] $895.01 (-10.50 %) | obchodů 14, úspěšnost 14 %, PF 0.23, max propad 10.7 %, poplatky $4.13
+   SHORT DOT/USD: prodáno za 0.513348, teď 0.513605 (-0.1 %) - sestupný trend, -3.0 % za 24 h · paměť: podobné obchody +1.3 % -> sázk
    2026-12-03T10:00 SUSHI/USD: -15.38 $ (-9.9 %) stop-loss
    2026-12-04T23:00 BCH/USD: -0.06 $ (-0.0 %) trailing stop
    2026-12-05T01:00 AAVE/USD: +26.05 $ (+12.7 %) trailing stop
    2026-12-07T05:00 TRUMP/USD: -15.78 $ (-8.9 %) stop-loss
    2026-12-07T06:00 CRV/USD: -16.50 $ (-9.5 %) stop-loss
 
-Stín Rychlý [ALIVE] $914.34 (-8.57 %) | obchodů 24, úspěšnost 29 %, PF 0.56, max propad 11.8 %, poplatky $6.95
+Stín Rychlý [ALIVE] $914.09 (-8.59 %) | obchodů 24, úspěšnost 29 %, PF 0.56, max propad 11.8 %, poplatky $7.09
+   SHORT DOT/USD: prodáno za 0.513348, teď 0.513605 (-0.1 %) - sestupný trend, -3.0 % za 24 h · paměť: podobné obchody +1.5 % -> sázk
    2026-12-05T01:00 CRV/USD: +38.72 $ (+20.0 %) trailing stop
    2026-12-06T13:00 LTC/USD: -13.88 $ (-5.6 %) stop-loss
    2026-12-06T21:00 SUSHI/USD: -24.49 $ (-10.0 %) stop-loss
    2026-12-06T22:00 BAT/USD: -12.02 $ (-4.9 %) stop-loss
    2026-12-07T05:00 TRUMP/USD: -20.80 $ (-8.9 %) stop-loss
 
-Stín Velký [ALIVE] $996.39 (-0.36 %) | obchodů 17, úspěšnost 41 %, PF 0.97, max propad 9.6 %, poplatky $5.58
+Stín Velký [ALIVE] $996.11 (-0.39 %) | obchodů 17, úspěšnost 41 %, PF 0.97, max propad 9.7 %, poplatky $5.72
+   SHORT DOT/USD: prodáno za 0.513348, teď 0.513605 (-0.1 %) - sestupný trend, -3.0 % za 24 h · paměť: podobné obchody +3.9 % -> sázk
    2026-12-05T18:00 ETH/USD: +8.50 $ (+3.1 %) trailing stop
    2026-12-05T18:00 LINK/USD: +0.75 $ (+0.3 %) trailing stop
    2026-12-06T13:00 AVAX/USD: -19.19 $ (-6.9 %) stop-loss
    2026-12-06T13:00 BTC/USD: -18.97 $ (-6.7 %) stop-loss
    2026-12-06T16:00 ADA/USD: -22.44 $ (-8.7 %) stop-loss
 
-CELKEM (živí boti) $55475.64 z $57000 (-2.67 %)
+CELKEM (živí boti) $55474.86 z $57000 (-2.68 %)
 HŘBITOV: Orbit ($1001, 2 obch.), Trendy ($996, 12 obch.), Memec ($993, 39 obch.), Vlna ($976, 14 obch.), Šeptač ($999, 0 obch.), Medvěd ($935, 18 obch.), Kapitán ($999, 0 obch.), Degen II ($996, 5 obch.), Lovec ($965, 10 obch.), Stín ($949, 75 obch.), Věštec ($999, 0 obch.)
-SROVNÁNÍ S TRHEM od 2026-11-02 (kdyby se jen drželo): S&P 500 -3.2 %, bitcoin -39.5 %
+SROVNÁNÍ S TRHEM od 2026-11-02 (kdyby se jen drželo): S&P 500 -3.2 %, bitcoin -40.2 %
 
 POSLEDNÍ UDÁLOSTI:
-   2026-12-06T21:00:55+00:00 🔻 Stín Rychlý (simulace) uzavřel short SUSHI/USD: -24.49 $ (-10.0 %) - stop-loss
-   2026-12-06T21:00:59+00:00 🤕 Stín Rychlý dnes ztratil 5.1 % - do zítřka nesmí obchodovat
-   2026-12-06T21:15:07+00:00 📊 Denní souhrn 06.12. · nálada trhu: neutral
-💀 Orbit: $1000.91 (+0.1 %) · 2 obch. · úspěšnost 50 % · PF 2.33 · ✝ vyřazen na přání Jaku
-   2026-12-06T22:00:54+00:00 🔻 Stín Rychlý (simulace) uzavřel short BAT/USD: -12.02 $ (-4.9 %) - stop-loss
-   2026-12-07T00:00:06+00:00 💪 Stín Rychlý se vyléčil a zase obchoduje
-   2026-12-07T00:00:07+00:00 💪 Stín Velký se vyléčil a zase obchoduje
    2026-12-07T00:11:07+00:00 💼 Portfolio (15 největších firem světa, váhy podle tržní hodnoty) 2026-50: AAPL 16.2 %, GOOGL 11.2 %, MSFT 10.8 %, NVDA 10.8 %, AMZN 8
    2026-12-07T01:00:46+00:00 🐻 Stín Opatrný (simulace) otevřel short TRUMP/USD za $177 @ 0.725719, stop 0.79829 - sestupný trend, -3.1 % za 24 h
    2026-12-07T01:00:56+00:00 🛡️ Stín Rychlý: max 25% peněženky v jednom symbolu - nákup TRUMP/USD zmenšila z $247 na $234
@@ -85,5 +81,11 @@ POSLEDNÍ UDÁLOSTI:
    2026-12-07T05:00:50+00:00 🔻 Stín Opatrný (simulace) uzavřel short TRUMP/USD: -15.78 $ (-8.9 %) - stop-loss
    2026-12-07T05:00:59+00:00 🔻 Stín Rychlý (simulace) uzavřel short TRUMP/USD: -20.80 $ (-8.9 %) - stop-loss
    2026-12-07T06:00:49+00:00 🔻 Stín Opatrný (simulace) uzavřel short CRV/USD: -16.50 $ (-9.5 %) - stop-loss
+   2026-12-07T13:00:34+00:00 🛡️ Stín Opatrný: max 25% peněženky v jednom symbolu - nákup DOT/USD zmenšila z $365 na $224
+   2026-12-07T13:00:34+00:00 🐻 Stín Opatrný (simulace) otevřel short DOT/USD za $224 @ 0.513605, stop 0.542034 - sestupný trend, -3.0 % za 24 h · paměť: podobné ob
+   2026-12-07T13:00:44+00:00 🛡️ Stín Rychlý: max 25% peněženky v jednom symbolu - nákup DOT/USD zmenšila z $302 na $229
+   2026-12-07T13:00:44+00:00 🐻 Stín Rychlý (simulace) otevřel short DOT/USD za $229 @ 0.513605, stop 0.534149 - sestupný trend, -3.0 % za 24 h · paměť: podobné obc
+   2026-12-07T13:00:48+00:00 🛡️ Stín Velký: max 25% peněženky v jednom symbolu - nákup DOT/USD zmenšila z $329 na $249
+   2026-12-07T13:00:48+00:00 🐻 Stín Velký (simulace) otevřel short DOT/USD za $249 @ 0.513605, stop 0.537296 - sestupný trend, -3.0 % za 24 h · paměť: podobné obch
 
 GROK (radar trendů): Grok odmítl klíč, pauza do 2026-12-07T13:45 - HTTP 400: {"code":"invalid-argument","error":"Incorrect API key provided. You can obtain an API key 
