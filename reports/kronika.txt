@@ -1,18 +1,18 @@
 KRONIKA - posledních 7 dní (archiv od začátku: state/kronika.db)
-Celkem zapsáno: 1237 signálů, 242 obchodů, 850 hodinových snímků radaru, 919 událostí
+Celkem zapsáno: 1237 signálů, 242 obchodů, 851 hodinových snímků radaru, 919 událostí
 
 NEKOUPENÉ SIGNÁLY A JAK BY DOPADLY (stínové obchody):
   Degen II  | paměť: když likvidita = do 150k $             |   4x, vyhrálo by 0, průměr -43.5 %
-  Stín      | plno pozic                                    |   7x, vyhrálo by 2, průměr +2.1 %
-  Stín Opatrný | plno pozic                                    |  57x, vyhrálo by 26, průměr +1.1 %
+  Stín      | plno pozic                                    |   6x, vyhrálo by 2, průměr +3.1 %
+  Stín Opatrný | plno pozic                                    |  56x, vyhrálo by 26, průměr +1.1 %
   Stín Opatrný | paměť: když nálada trhu = neutral             |  10x, vyhrálo by 8, průměr +11.9 %
   Stín Opatrný | paměť: když denní doba = večer (18-24 UTC)    |   6x, vyhrálo by 4, průměr +7.1 %
   Stín Opatrný | paměť: když nálada trhu = risk_off            |   2x, vyhrálo by 0, průměr -10.2 %
-  Stín Rychlý | plno pozic                                    |  65x, vyhrálo by 33, průměr +3.7 %
+  Stín Rychlý | plno pozic                                    |  64x, vyhrálo by 33, průměr +3.8 %
   Stín Rychlý | paměť: když nálada trhu = risk_off            |  12x, vyhrálo by 2, průměr -6.0 %
   Stín Rychlý | paměť: když denní doba = večer (18-24 UTC)    |  12x, vyhrálo by 0, průměr -7.9 %
   Stín Rychlý | paměť: když pád za 24 h = 2-4 %               |   1x, vyhrálo by 0, průměr -4.2 %
-  Stín Velký | plno pozic                                    |  25x, vyhrálo by 16, průměr +6.0 %
+  Stín Velký | plno pozic                                    |  24x, vyhrálo by 16, průměr +6.5 %
 
 UZAVŘENÉ OBCHODY:
   Portfolio |   9 obchodů, 4 výher, průměr -0.1 %, celkem -32.99 $
@@ -22,4 +22,4 @@ UZAVŘENÉ OBCHODY:
   Stín Velký |  16 obchodů, 7 výher, průměr +0.5 %, celkem +5.57 $
 
 NEJČASTĚJŠÍ COINY NA RADARU:
-  BTC (167h), CATE (131h), ETH (96h), ZEC (92h), STONK (89h), STRK (89h), QTC (75h), ALGO (74h), PENGU (70h), SOL (70h), EVAA (63h), TRUMP (46h), XRP (44h), HYPE (44h), WLFI (41h), QI (41h), SUI (35h), STONKS (31h), PQC (30h), QRL (30h)
+  BTC (167h), CATE (131h), ETH (96h), ZEC (93h), STRK (90h), STONK (89h), QTC (75h), ALGO (74h), PENGU (70h), SOL (70h), EVAA (62h), TRUMP (47h), XRP (44h), HYPE (44h), QI (41h), WLFI (40h), SUI (35h), STONKS (31h), PQC (30h), QRL (30h)
