@@ -1,10 +1,6 @@
 
 [notice] A new release of pip is available: 26.2.2 -> 26.3
 [notice] To update, run: /root/colony/.venv/bin/python3 -m pip install --upgrade pip
-2026-11-22T07:07:51Z nasazena verze 3c397bf: Hlášení: po vyřazení Věštce ukazuje stav Groka pod radarem trendů
-
-[notice] A new release of pip is available: 26.2.2 -> 26.3
-[notice] To update, run: /root/colony/.venv/bin/python3 -m pip install --upgrade pip
 2026-11-22T16:01:31Z nasazena verze 6582bb5: Orbit, Trendy, Vlna a Medvěd na hřbitov po pětiletém testu (na přání Jakuba)
 
 [notice] A new release of pip is available: 26.2.2 -> 26.3
@@ -58,3 +54,7 @@
 [notice] A new release of pip is available: 26.2.2 -> 26.3
 [notice] To update, run: /root/colony/.venv/bin/python3 -m pip install --upgrade pip
 2026-12-04T07:09:18Z nasazena verze 6e747ed: Výzkum: zprávy z BBC a Guardianu místo zablokovaného CNBC a Yahoo
+
+[notice] A new release of pip is available: 26.2.2 -> 26.3
+[notice] To update, run: /root/colony/.venv/bin/python3 -m pip install --upgrade pip
+2026-12-07T16:34:51Z nasazena verze a3e0c65: Portfolio: bitcoin 10 %, graf po rozkliknutí, dokoupení se zkusí znovu

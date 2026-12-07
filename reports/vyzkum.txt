@@ -1,48 +1,47 @@
-VÝZKUM 2026-12-07T14:24:22+00:00 | Fakta a signály z dat, ne investiční doporučení. Rozhodnutí je na tobě.
+VÝZKUM 2026-12-07T16:24:37+00:00 | Fakta a signály z dat, ne investiční doporučení. Rozhodnutí je na tobě.
 
-[opatrnost] Americké akcie jsou pod 200denním průměrem - S&P 500 je pod dlouhým průměrem (měsíc -1.0 %). Historicky jsou pak propady hlubší. (riziko: Pod průměrem často vznikají i nejlepší nákupní příležitosti - jen s větším kolísáním.)
+[opatrnost] Americké akcie jsou pod 200denním průměrem - S&P 500 je pod dlouhým průměrem (měsíc -1.9 %). Historicky jsou pak propady hlubší. (riziko: Pod průměrem často vznikají i nejlepší nákupní příležitosti - jen s větším kolísáním.)
 [trh] Šíře trhu: 8 z 11 sektorů roste v dlouhém trendu - Když roste většina sektorů, růst stojí na širokých základech. Když jen pár, je křehčí. (riziko: Jen orientační ukazatel, ne signál k nákupu.)
 [příležitost] Silný sektor: Zdravotnictví (XLV) - Mezi nejsilnějšími sektory (3/6/12 měs. průměrně +18 %) a nad 200denním průměrem. (riziko: Silné sektory bývají už drahé; momentum se otáčí rychle.)
 [příležitost] Silný sektor: Energie (XLE) - Mezi nejsilnějšími sektory (3/6/12 měs. průměrně +16 %) a nad 200denním průměrem. (riziko: Silné sektory bývají už drahé; momentum se otáčí rychle.)
-[opatrnost] Nejslabší sektor: Technologie (XLK) - Dlouhodobě ztrácí (průměrně -5 %). (riziko: Dlouho padající sektor se může prudce odrazit - nákup 'na dně' je sázka.)
-[příležitost] Nejsilnější velké firmy za 6 měsíců - TMO +51 %, ACN +49 %, MA +38 %, V +35 %, DIS +33 % - všechny nad 200denním průměrem (podle tohohle vybírá i Lev). (riziko: Lev s tímhle pravidlem měl v historii propad až 33 %; jednotlivé akcie kolísají víc než index.)
-[příležitost] Krátký pokles v rostoucím trendu - AAPL, MSFT - nad 200denním průměrem, ale pár dní prudce dolů (RSI 2 pod 10; na indexech tohle hledá Sokol). (riziko: Pokles může mít důvod (výsledky, zprávy) - zkontroluj zprávy, než něco uděláš.)
+[opatrnost] Nejslabší sektor: Technologie (XLK) - Dlouhodobě ztrácí (průměrně -8 %). (riziko: Dlouho padající sektor se může prudce odrazit - nákup 'na dně' je sázka.)
+[příležitost] Nejsilnější velké firmy za 6 měsíců - TMO +51 %, ACN +46 %, MA +40 %, V +37 %, DIS +35 % - všechny nad 200denním průměrem (podle tohohle vybírá i Lev). (riziko: Lev s tímhle pravidlem měl v historii propad až 33 %; jednotlivé akcie kolísají víc než index.)
 [trh] Inflace v USA 4.1 % a roste - Před rokem 3.0 %. Rostoucí inflace může Fed přimět držet úroky výš (horší pro akcie i dluhopisy). (riziko: Data jsou měsíc stará.)
 [opatrnost] Dlouhé dluhopisy jsou v poklesu - TLT je pod 200denním průměrem - rostoucí úroky srážejí ceny dlouhých dluhopisů. (riziko: Když úroky začnou klesat, dlouhé dluhopisy rostou nejvíc.)
-[opatrnost] Bitcoin pod 200denním průměrem - Měsíc -38.5 %, 12 měsíců -48 %, od maxima -46 %. (riziko: Bitcoin v historii padal až o 67 % (v našem testu 2022).)
+[opatrnost] Bitcoin pod 200denním průměrem - Měsíc -37.0 %, 12 měsíců -47 %, od maxima -45 %. (riziko: Bitcoin v historii padal až o 67 % (v našem testu 2022).)
 
-SPY      S&P 500 (500 největších US fir měsíc    -1.0 % | 12 měs.    +7 % | pod 200d průměrem
-QQQ      Nasdaq 100 (technologie)       měsíc    -0.3 % | 12 měs.    +5 % | pod 200d průměrem
-IWM      Russell 2000 (malé US firmy)   měsíc    +0.8 % | 12 měs.   +11 % | pod 200d průměrem
-DIA      Dow Jones                      měsíc    -0.7 % | 12 měs.    +7 % | nad 200d průměrem
-VEA      Vyspělé trhy mimo USA          měsíc    +0.1 % | 12 měs.   +12 % | pod 200d průměrem
-VWO      Rozvíjející se trhy            měsíc    -1.9 % | 12 měs.    +2 % | pod 200d průměrem
-XLK      Technologie                    měsíc    -2.4 % | 12 měs.   +10 % | pod 200d průměrem
-XLF      Banky a finance                měsíc    -1.3 % | 12 měs.    +7 % | nad 200d průměrem
-XLE      Energie                        měsíc    +2.0 % | 12 měs.   +41 % | nad 200d průměrem
-XLV      Zdravotnictví                  měsíc    +0.3 % | 12 měs.   +23 % | nad 200d průměrem
-XLY      Zbytné spotřební zboží         měsíc    +2.0 % | 12 měs.    +1 % | nad 200d průměrem
+SPY      S&P 500 (500 největších US fir měsíc    -1.9 % | 12 měs.    +6 % | pod 200d průměrem
+QQQ      Nasdaq 100 (technologie)       měsíc    -1.9 % | 12 měs.    +3 % | pod 200d průměrem
+IWM      Russell 2000 (malé US firmy)   měsíc    -0.5 % | 12 měs.   +10 % | pod 200d průměrem
+DIA      Dow Jones                      měsíc    -1.2 % | 12 měs.    +7 % | pod 200d průměrem
+VEA      Vyspělé trhy mimo USA          měsíc    -0.4 % | 12 měs.   +12 % | pod 200d průměrem
+VWO      Rozvíjející se trhy            měsíc    -3.1 % | 12 měs.    +1 % | pod 200d průměrem
+XLK      Technologie                    měsíc    -4.9 % | 12 měs.    +7 % | pod 200d průměrem
+XLF      Banky a finance                měsíc    -1.2 % | 12 měs.    +7 % | nad 200d průměrem
+XLE      Energie                        měsíc    +1.9 % | 12 měs.   +41 % | nad 200d průměrem
+XLV      Zdravotnictví                  měsíc    -0.0 % | 12 měs.   +23 % | nad 200d průměrem
+XLY      Zbytné spotřební zboží         měsíc    +0.2 % | 12 měs.    -1 % | nad 200d průměrem
 XLP      Základní spotřeba              měsíc    +2.8 % | 12 měs.   +21 % | nad 200d průměrem
-XLI      Průmysl                        měsíc    +4.9 % | 12 měs.   +12 % | pod 200d průměrem
-XLB      Materiály                      měsíc    +1.2 % | 12 měs.   +21 % | nad 200d průměrem
-XLU      Energetické sítě a vodárny     měsíc    +2.9 % | 12 měs.    +5 % | nad 200d průměrem
+XLI      Průmysl                        měsíc    +2.8 % | 12 měs.    +9 % | pod 200d průměrem
+XLB      Materiály                      měsíc    -0.1 % | 12 měs.   +20 % | nad 200d průměrem
+XLU      Energetické sítě a vodárny     měsíc    +2.1 % | 12 měs.    +5 % | nad 200d průměrem
 XLRE     Nemovitosti                    měsíc    +0.8 % | 12 měs.   +12 % | nad 200d průměrem
-XLC      Komunikace a média             měsíc    +3.1 % | 12 měs.    -7 % | pod 200d průměrem
-GLD      Zlato                          měsíc    -6.9 % | 12 měs.   -10 % | pod 200d průměrem
-SLV      Stříbro                        měsíc   -11.0 % | 12 měs.   -21 % | pod 200d průměrem
+XLC      Komunikace a média             měsíc    +5.3 % | 12 měs.    -5 % | pod 200d průměrem
+GLD      Zlato                          měsíc    -7.5 % | 12 měs.   -11 % | pod 200d průměrem
+SLV      Stříbro                        měsíc   -13.5 % | 12 měs.   -23 % | pod 200d průměrem
 TLT      Dlouhé US dluhopisy            měsíc    -1.3 % | 12 měs.    -4 % | pod 200d průměrem
 IEF      Střední US dluhopisy           měsíc    -0.7 % | 12 měs.    -2 % | pod 200d průměrem
-DBC      Suroviny                       měsíc    -5.6 % | 12 měs.   +32 % | pod 200d průměrem
-USO      Ropa                           měsíc    -6.6 % | 12 měs.   +93 % | nad 200d průměrem
-UUP      Americký dolar                 měsíc    +3.0 % | 12 měs.   +10 % | nad 200d průměrem
-BTC/USD  Bitcoin                        měsíc   -38.5 % | 12 měs.   -48 % | pod 200d průměrem
-ETH/USD  Ethereum                       měsíc   -34.8 % | 12 měs.   -52 % | pod 200d průměrem
-SOL/USD  Solana                         měsíc   -32.1 % | 12 měs.   -54 % | pod 200d průměrem
+DBC      Suroviny                       měsíc    -6.2 % | 12 měs.   +31 % | pod 200d průměrem
+USO      Ropa                           měsíc    -7.2 % | 12 měs.   +92 % | nad 200d průměrem
+UUP      Americký dolar                 měsíc    +2.7 % | 12 měs.   +10 % | nad 200d průměrem
+BTC/USD  Bitcoin                        měsíc   -37.0 % | 12 měs.   -47 % | pod 200d průměrem
+ETH/USD  Ethereum                       měsíc   -34.5 % | 12 měs.   -52 % | pod 200d průměrem
+SOL/USD  Solana                         měsíc   -32.3 % | 12 měs.   -54 % | pod 200d průměrem
 
 Úrok centrální banky USA (Fed): 3.88 % (2026-11-01, před rokem 3.88)
 Inflace v USA (meziročně): 4.08 % (2026-10-01, před rokem 3.02)
 Nezaměstnanost v USA: 4.0 % (2026-11-01, před rokem 4.5)
 Výnos 10letého dluhopisu USA: 5.08 % (2026-12-03, před rokem 4.17)
 Výnosová křivka (10 let minus 2 roky): 0.22 b. (2026-12-04, před rokem 0.57)
-VIX - index strachu na akciích: 18.46  (2026-12-03, před rokem 16.66)
-Riziková prémie rizikových dluhopisů: 3.48 % (2026-12-03, před rokem 2.89)
+VIX - index strachu na akciích: 21.67  (2026-12-04, před rokem 16.93)
+Riziková prémie rizikových dluhopisů: 3.55 % (2026-12-04, před rokem 2.89)
