@@ -974,6 +974,9 @@ class PortfolioAgent(DailyAgent):
         "META": 1656, "AVGO": 1607, "LLY": 1257, "BRK.B": 1223, "WMT": 1014, "JPM": 860, "V": 793, "AMD": 761,
     }
     giants_ref = "2026-12-01"
+    # 7. 12. 2026 (Jakub): k gigantům bitcoin, pevně 10 % portfolia přes bitcoinové ETF IBIT (bez krypto poplatků,
+    # obchoduje se jako akcie). Giganti dostanou zbytek ve stejném poměru. Jen v režimu gigantů (ne v dlouhodobém testu).
+    btc, w_btc = "IBIT", 0.10
     core, safe = "ITOT", "SHV"
     # stejné druhy jako Kompas (VTI, XLK, VEA, VWO, GLD, TLT, IEF, VNQ, DBC), jen jiní správci
     basket = ["ITOT", "VGT", "IEFA", "IEMG", "IAU", "VGLT", "VGIT", "XLRE", "PDBC"]
@@ -1009,7 +1012,7 @@ class PortfolioAgent(DailyAgent):
 
     def universe(self, ctx):
         if self.giants:
-            return list(self.giants)
+            return list(self.giants) + ([self.btc] if self.w_btc > 0 else [])
         return list(dict.fromkeys([self.core] + self.basket + self.shield + [self.safe] + list(self.research_picks)))
 
     def giant_weights(self, bars: dict) -> dict[str, float]:
@@ -1025,7 +1028,13 @@ class PortfolioAgent(DailyAgent):
             p0 = float(before.iloc[-1]) if len(before) else float(c.iloc[0])
             cap[s] = mc * float(c.iloc[-1]) / p0 if p0 > 0 else mc
         tot = sum(cap.values())
-        return {s: round(v / tot * self.invest, 4) for s, v in cap.items()} if tot > 0 else {}
+        if tot <= 0:
+            return {}
+        k = self.invest * (1 - self.w_btc)
+        out = {s: round(v / tot * k, 4) for s, v in cap.items()}
+        if self.w_btc > 0 and self.btc in bars and len(bars[self.btc]):
+            out[self.btc] = round(self.invest * self.w_btc, 4)
+        return out
 
     @staticmethod
     def above_sma(close, n=200) -> bool | None:
@@ -1084,7 +1093,7 @@ class PortfolioAgent(DailyAgent):
             self.week = week
             if {s: round(w, 2) for s, w in old.items()} != {s: round(w, 2) for s, w in self.targets.items()}:
                 parts = ", ".join(f"{s} {w*100:.1f} %" for s, w in sorted(self.targets.items(), key=lambda kv: -kv[1]))
-                self.news = f"💼 Portfolio (15 největších firem světa, váhy podle tržní hodnoty) {week}: {parts}"
+                self.news = f"💼 Portfolio (15 největších firem světa podle tržní hodnoty + bitcoin) {week}: {parts}"
             return
         if self.core not in bars or len(bars[self.core]) < 200:
             return
@@ -1098,11 +1107,13 @@ class PortfolioAgent(DailyAgent):
 
     def state(self):
         return {"week": self.week, "month": self.month, "targets": self.targets, "picks": self.picks, "scale": self.scale,
-                "mode": self.mode}
+                "mode": self.mode, "btc": self.w_btc if self.giants else 0}
 
     def restore(self, st):
         if st.get("mode", "pravidla") != self.mode:
             return                                       # změna režimu (1. 12.: na giganty) -> přepočítat hned
+        if self.giants and st.get("btc", 0) != self.w_btc:
+            return                                       # 7. 12.: přibyl bitcoin -> přepočítat hned, ne až příští týden
         self.week, self.month = st.get("week", ""), st.get("month", "")
         self.targets, self.picks, self.scale = st.get("targets", {}), st.get("picks", []), st.get("scale", 1.0)
 
@@ -1121,6 +1132,9 @@ class PortfolioAgent(DailyAgent):
         self._sym = s
         if self.targets.get(s, 0.0) <= 0:
             return None
+        if self.giants and s == self.btc:
+            return Entry(stop=df["close"].iloc[i] * 0.05,
+                         reason=f"bitcoin přes ETF IBIT, pevně {self.w_btc*100:.0f} % portfolia (cíl {self.targets[s]*100:.1f} %)")
         if self.giants:                                  # jako ETF: bez stop-lossu (stop jen formálně, -95 %)
             return Entry(stop=df["close"].iloc[i] * 0.05,
                          reason=f"jedna z 15 největších firem světa, váha podle tržní hodnoty (cíl {self.targets[s]*100:.1f} %)")

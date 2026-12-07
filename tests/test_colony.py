@@ -953,6 +953,19 @@ def test_live_colony_ticks():
     assert set(sav3.wallet.lots) == {"VOO", "IBIT"} and "Spořič" not in c3.retry_bar, (sav3.wallet.lots, c3.retry_bar)
     c3.run_bar_agent(sav3, now)                                   # povedlo se -> už nic
     assert all(abs(l.cost - 200) < 1 for l in sav3.wallet.lots.values())
+    # 7. 12. 2026: nevyplněné DOKOUPENÍ k pozici se taky zkusí znovu týž den (Portfolio zůstalo na 28 % hotovosti)
+    for l in sav3.wallet.lots.values():
+        l.meta["topup_key"] = "2000-01"                           # minulý týden -> je čas přikoupit
+    c3.exec.broker.buy_usd = lambda *a, **k: None
+    c3.last_bar, c3.retry_bar = {}, {}
+    c3.run_bar_agent(sav3, now)
+    assert c3.retry_bar.get("Spořič", (0, 0))[1] == 1, c3.retry_bar
+    assert all(abs(l.cost - 200) < 1 for l in sav3.wallet.lots.values())
+    c3.exec.broker.buy_usd = real_buy
+    c3.retry_bar["Spořič"] = (c3.retry_bar["Spořič"][0], 1, now - timedelta(seconds=1))
+    c3.run_bar_agent(sav3, now)
+    assert all(l.cost > 300 for l in sav3.wallet.lots.values()) and "Spořič" not in c3.retry_bar, \
+        ({s: l.cost for s, l in sav3.wallet.lots.items()}, c3.retry_bar)
     c3.exec.broker.buy_usd = lambda *a, **k: None                 # pokusy mají strop
     sav3.wallet.lots.clear(); c3.retry_bar = {}
     for _ in range(6):
@@ -2011,16 +2024,24 @@ def test_portfolio_giants_like_an_etf():
     Váhy se hýbou s cenou od 1. 12., bez stop-lossu, starý režim se po restartu nepřevezme."""
     from colony.agents.strategies import PortfolioAgent
     a = PortfolioAgent()
-    assert a.mode == "giganti" and len(a.universe({})) == 15 and "ITOT" not in a.universe({})
+    assert a.mode == "giganti" and len(a.universe({})) == 16 and "ITOT" not in a.universe({}) and "IBIT" in a.universe({})
     idx = pd.date_range("2026-11-20", "2026-12-10", freq="B", tz="UTC")
     bars = {s: pd.DataFrame({"open": 100.0, "high": 100.0, "low": 100.0, "close": 100.0, "volume": 1.0}, index=idx)
-            for s in a.giants}
+            for s in list(a.giants) + ["IBIT"]}
     bars["NVDA"].loc[bars["NVDA"].index > "2026-12-02", "close"] = 200.0      # Nvidia se po 1. 12. zdvojnásobila
+    bars["IBIT"].loc[bars["IBIT"].index > "2026-12-02", "close"] = 50.0       # bitcoin spadl - podíl zůstává pevný
     a.on_bars(bars, datetime(2026, 12, 10, tzinfo=timezone.utc))
     t = a.targets
-    assert abs(sum(t.values()) - a.invest) < 1e-3 and set(t) == set(a.giants)
+    assert abs(sum(t.values()) - a.invest) < 1e-3 and set(t) == set(a.giants) | {"IBIT"}
+    assert abs(t["IBIT"] - 0.10 * a.invest) < 1e-3                              # 7. 12.: bitcoin pevně 10 %
     tot = sum(a.giants.values()) + a.giants["NVDA"]
-    assert abs(t["NVDA"] - 2 * a.giants["NVDA"] / tot * a.invest) < 1e-3       # váha roste s cenou
+    assert abs(t["NVDA"] - 2 * a.giants["NVDA"] / tot * a.invest * 0.9) < 1e-3  # váha roste s cenou
+    e = a.entry(bars["IBIT"], len(idx) - 1, {"symbol": "IBIT"})
+    assert e and e.stop < 10 and "bitcoin" in e.reason
+    c = PortfolioAgent(); c.restore(a.state())                                  # stejný stav přežije restart
+    assert c.targets == a.targets
+    c = PortfolioAgent(); c.restore({**a.state(), "btc": 0})                   # uloženo ještě bez bitcoinu
+    assert c.targets == {} and c.week == ""                                     # -> přepočítat hned
     assert t["AAPL"] > t["AMD"]
     e = a.entry(bars["AAPL"], len(idx) - 1, {"symbol": "AAPL"})
     assert e and e.stop < 10 and "největších" in e.reason                       # bez stop-lossu

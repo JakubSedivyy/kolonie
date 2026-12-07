@@ -117,7 +117,11 @@ th:first-child, td:first-child { padding-left: 0 } th:last-child, td:last-child 
 td.t { font-family: var(--sans); white-space: normal; min-width: 220px; color: var(--ink2); text-align: left; font-size: 12px }
 tbody tr { transition: background .15s } tbody tr:hover { background: var(--s2) }
 tbody tr:last-child td { border-bottom: 0 }
-tr.click { cursor: pointer } tr.sel { background: var(--s2); box-shadow: inset 2px 0 0 var(--ink) }
+tr.click { cursor: pointer }
+.pfcaret { font-size: 10px } .pfchartrow td { padding: 6px 0 14px; background: var(--s1, transparent) }
+.pfchead { display: flex; gap: 6px; align-items: center; margin-bottom: 6px; flex-wrap: wrap }
+.pfchead button { font: inherit; font-size: 11px; padding: 2px 8px; border: 1px solid var(--s3); background: transparent; color: inherit; border-radius: 3px; cursor: pointer }
+.pfchead button[aria-pressed="true"] { background: var(--s3) } .pfcandles { height: 320px; width: min(100%, calc(100vw - 48px)); position: sticky; left: 0 } tr.sel { background: var(--s2); box-shadow: inset 2px 0 0 var(--ink) }
 .key { display: inline-block; width: 10px; height: 2px; border-radius: 1px; background: var(--k); vertical-align: middle; margin-right: 8px }
 .who { display: flex; align-items: center; gap: 9px; min-width: 150px }
 .mono2 { width: 26px; height: 26px; border-radius: 6px; display: grid; place-items: center; font: 600 10.5px var(--mono); color: var(--ink);
@@ -991,7 +995,7 @@ document.addEventListener("keydown", e => {
 // ---------------------------------------------------------------- PORTFOLIO
 const PF_ROLE = { ITOT: "celý americký akciový trh", SHV: "krátké státní dluhopisy USA (skoro bez kolísání, úrok)", IAU: "zlato", VGIT: "střední státní dluhopisy USA",
   VGT: "technologické firmy USA", IEFA: "akcie vyspělého světa (Evropa, Japonsko…)", IEMG: "akcie rozvíjejících se trhů", VGLT: "dlouhé státní dluhopisy USA",
-  XLRE: "nemovitostní firmy USA", PDBC: "suroviny (ropa, kovy, zemědělství)" };
+  XLRE: "nemovitostní firmy USA", PDBC: "suroviny (ropa, kovy, zemědělství)", IBIT: "bitcoin (ETF od BlackRocku), pevně 10 % portfolia" };
 function pfPart(sym, P) {
   const p = [];
   if ((P.research || {})[sym]) p.push("výběr firem");
@@ -999,6 +1003,7 @@ function pfPart(sym, P) {
   if ((P.picks || []).includes(sym)) p.push("rotace");
   if (["IAU", "VGIT"].includes(sym)) p.push("pojistka");
   if (sym === "SHV") p.push("bezpečí");
+  if (sym === "IBIT") p.push("bitcoin");
   return p.join(" + ") || "–";
 }
 function renderHoldings(P) {
@@ -1014,23 +1019,67 @@ function renderHoldings(P) {
   $("pfInvSub").innerHTML = held ? `<span class="pill">${Math.round(inv / eq * 100)} % peněz</span><span class="${cls(pnl)}">${susd(pnl)} na pozicích</span>`
     : `<span class="pill">${Math.round(Object.values(T).reduce((a, w) => a + w, 0) * 100)} % peněz</span><span class="dim">nakoupí po otevření burzy (15:30 Praha)</span>`;
   $("pfKv").innerHTML = [["Hodnota portfolia", usd(eq)], ["Výnos", bot ? `<span class="${cls(bot.return)}">${sgn(bot.return, 2)}</span>` : "–"],
-    ["Hotovost", usd(cash, 0)], ["Pozic", `${pos.size} <span class="dim">z ${Object.keys(T).length} plánovaných</span>`]]
+    ["Bitcoin", pos.has("IBIT") ? `${usd(pos.get("IBIT").qty * pos.get("IBIT").last, 0)} <span class="dim">${Math.round(pos.get("IBIT").qty * pos.get("IBIT").last / eq * 100)} %</span>` : T.IBIT ? `<span class="dim">koupí ${Math.round(T.IBIT * 100)} %</span>` : "–"], ["Pozic", `${pos.size} <span class="dim">z ${Object.keys(T).length} plánovaných</span>`]]
     .map(([k, v]) => `<div><div class="k">${k}</div><div class="v">${v}</div></div>`).join("");
   if (!syms.length) { $("pfalloc").innerHTML = `<div class="empty">Plán se spočítá při první kontrole trhu (do hodiny po zapojení).</div>`; $("pfholdings").innerHTML = ""; return; }
   const colOf = new Map(syms.map((s, i) => [s, SLOT[i % SLOT.length]]));
   const parts = syms.map(s => ({ label: s, v: held ? (pos.has(s) ? pos.get(s).qty * pos.get(s).last : 0) : (T[s] || 0) * eq, color: colOf.get(s), dark: colOf.get(s) === "#d28e05" })).filter(p => p.v > 0);
-  if (held && cash > 5) parts.push({ label: "hotovost", v: cash, color: "#474a51" });
   const tot = parts.reduce((a, p) => a + p.v, 0) || 1;
   $("pfalloc").innerHTML = `<div class="segbar">${parts.map(p => `<div style="flex-grow:${p.v};background:${p.color}${p.dark ? ";color:#0b0c0e" : ""}" ${dt(usd(p.v, 0) + " · " + Math.round(p.v / tot * 100) + " %", p.label, (P.research || {})[p.label] || PF_ROLE[p.label] || "")}>
       ${p.v / tot > .07 ? `<b>${esc(p.label)}</b><small>${Math.round(p.v / tot * 100)} %</small>` : ""}</div>`).join("")}</div>`;
-  $("pfholdings").innerHTML = `<table><thead><tr><th class="l">ETF</th><th class="l">Co to je</th><th class="l">Část</th><th class="l">Teď / cíl</th><th>Cíl</th><th>Teď</th><th>Kolik $</th><th>Zisk</th></tr></thead><tbody>` +
+  $("pfholdings").innerHTML = `<table><thead><tr><th class="l">Akcie / ETF</th><th class="l">Co to je</th><th class="l">Část</th><th class="l">Teď / cíl</th><th>Cíl</th><th>Teď</th><th>Kolik $</th><th>Zisk</th></tr></thead><tbody>` +
     syms.map(s => { const p = pos.get(s), tgt = T[s] || 0, val = p ? p.qty * p.last : 0, now = val / eq, c = colOf.get(s);
-      return `<tr><td class="l"><span class="key" style="--k:${c}"></span><b>${esc(s)}</b></td><td class="l mut t" style="min-width:260px">${esc((P.research || {})[s] || PF_ROLE[s] || "")}</td><td class="l"><span class="part">${esc(pfPart(s, P))}</span></td>
+      const open = s === pfOpen;
+      return `<tr class="click pfrow${open ? " sel" : ""}" data-s="${esc(s)}" tabindex="0" aria-expanded="${open}" title="Klikni pro graf ${esc(s)}"><td class="l"><span class="key" style="--k:${c}"></span><b>${esc(s)}</b> <span class="dim pfcaret">${open ? "▾" : "▸"}</span></td><td class="l mut t" style="min-width:260px">${esc((P.research || {})[s] || PF_ROLE[s] || "")}</td><td class="l"><span class="part">${esc(pfPart(s, P))}</span></td>
         <td class="l"><span class="wbar" ${dt("teď " + Math.round(now * 100) + " % · cíl " + Math.round(tgt * 100) + " %", s)}><i style="width:${Math.min(100, now / .55 * 100)}%;background:${c}"></i><b style="left:${Math.min(100, tgt / .55 * 100)}%"></b></span></td>
         <td>${Math.round(tgt * 100)} %</td><td>${held ? Math.round(now * 100) + " %" : "–"}</td><td>${held ? usd(val, 0) : `<span class="dim">${usd(tgt * eq, 0)}</span>`}</td>
-        <td class="${p ? cls(p.pnl) : ""}">${p ? `${susd(p.pnl)} <span class="dim">(${sgn(p.pnl_pct)})</span>` : "–"}</td></tr>`; }).join("") +
-    (held ? `<tr><td class="l"><span class="key" style="--k:#474a51"></span><b>hotovost</b></td><td class="l mut">rezerva na dorovnání</td><td></td><td></td><td>${Math.round((1 - Object.values(T).reduce((a, w) => a + w, 0)) * 100)} %</td><td>${Math.round(cash / eq * 100)} %</td><td>${usd(cash, 0)}</td><td></td></tr>` : "") + `</tbody></table>` +
-    `<div class="note">Čárka v pruhu = cíl. Když se pozice od cíle odchýlí o víc než 4 body, portfolio ji při týdenním přepočtu dorovná.</div>`;
+        <td class="${p ? cls(p.pnl) : ""}">${p ? `${susd(p.pnl)} <span class="dim">(${sgn(p.pnl_pct)})</span>` : "–"}</td></tr>` +
+        (open ? `<tr class="pfchartrow"><td colspan="8"><div class="pfchead"><span class="lbl">${esc(s)} · svíčka</span>${["1440", "60"].map(t => `<button type="button" aria-pressed="${t === pfTf}" data-t="${t}">${t === "1440" ? "den" : "hodina"}</button>`).join("")}<span class="dim pfcmsg" id="pfcmsg"></span></div><div id="pfcandles" class="pfcandles"></div></td></tr>` : ""); }).join("") +
+    `</tbody></table>` +
+    `<div class="note">Klikni na řádek pro graf ceny. Čárka v pruhu = cíl. Když se pozice od cíle odchýlí o víc než 4 body, portfolio ji při týdenním přepočtu dorovná.</div>`;
+  $("pfholdings").querySelectorAll("tr.pfrow").forEach(el => {
+    const go = () => { pfOpen = pfOpen === el.dataset.s ? null : el.dataset.s; renderHoldings(P); };
+    el.onclick = go; el.onkeydown = e => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), go());
+  });
+  $("pfholdings").querySelectorAll(".pfchead button").forEach(b => b.onclick = e => { e.stopPropagation(); pfTf = b.dataset.t; renderHoldings(P); });
+  if (pfChart) { pfChart.remove(); pfChart = null; }
+  if (pfOpen && $("pfcandles")) drawPfChart(pfOpen, pos.get(pfOpen), colOf.get(pfOpen) || "#338ced");
+}
+let pfOpen = null, pfTf = "1440", pfChart = null;
+const pfCache = {};
+async function drawPfChart(sym, pos, c) {
+  const key = sym + "|" + pfTf, msg = t => { const m = $("pfcmsg"); if (m) m.textContent = t || ""; };
+  if (!window.LightweightCharts) { msg("Knihovna grafů se nenačetla."); return; }
+  let hit = pfCache[key];
+  if (!hit || Date.now() - hit.at > 300000) {
+    msg("načítám…");
+    let data;
+    try {
+      if (window.__SAMPLE__) data = (window.__SAMPLE_CANDLES__ || (() => ({ error: "V ukázce grafy nejsou." })))("Portfolio", sym, pfTf);
+      else { const r = await fetch(`api/candles?bot=Portfolio&symbol=${encodeURIComponent(sym)}&tf=${pfTf}`, { cache: "no-store" }); data = await r.json(); }
+    } catch (e) { data = { error: "Graf se nepodařilo načíst." }; }
+    hit = pfCache[key] = { at: Date.now(), data };
+  }
+  const el = $("pfcandles"), data = hit.data;
+  if (!el || pfOpen !== sym || key !== sym + "|" + pfTf) return;          // mezitím rozkliknuto něco jiného
+  if (!data || data.error || !data.bars || !data.bars.length) { msg((data && data.error) || "Pro tenhle symbol nejsou data."); return; }
+  msg("");
+  if (pfChart) { pfChart.remove(); pfChart = null; }
+  pfChart = LightweightCharts.createChart(el, chartTheme({ grid: { vertLines: { color: "#1a1b1e" }, horzLines: { color: "#1a1b1e" } } }));
+  const bars = data.bars.map(x => ({ ...x, time: x.t + TZ })).sort((a, z) => a.time - z.time);
+  const s = pfChart.addCandlestickSeries({ upColor: UP, downColor: DN, borderVisible: false, wickUpColor: UP, wickDownColor: DN });
+  s.setData(bars.map(x => ({ time: x.time, open: x.o, high: x.h, low: x.l, close: x.c })));
+  if (bars.some(x => x.v)) {
+    const vol = pfChart.addHistogramSeries({ priceFormat: { type: "volume" }, priceScaleId: "", lastValueVisible: false, priceLineVisible: false });
+    vol.priceScale().applyOptions({ scaleMargins: { top: .84, bottom: 0 } });
+    vol.setData(bars.map(x => ({ time: x.time, value: x.v || 0, color: x.c >= x.o ? "rgba(10,172,35,.3)" : "rgba(220,60,61,.3)" })));
+  }
+  if (pos) {
+    s.createPriceLine({ price: pos.chart_entry || pos.entry, color: c, lineStyle: 2, lineWidth: 1, title: "průměrný nákup" });
+    const times = bars.map(x => x.time), t0 = toT(pos.opened), at = times.filter(t => t <= t0).pop();
+    if (at) s.setMarkers([{ time: at, position: "belowBar", color: c, shape: "arrowUp", text: "koupeno" }]);
+  }
+  const n = bars.length; pfChart.timeScale().setVisibleLogicalRange({ from: Math.max(0, n - (pfTf === "1440" ? 250 : 160)), to: n + 3 });
 }
 function renderPortfolio() {
   const P = RAW.portfolio || {}, L = RAW.longtest || {};

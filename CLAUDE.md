@@ -45,6 +45,9 @@ Majitel: Jakub (píše česky, neformálně). Odpovídej česky, srozumitelně, 
   hodnoty posunuté o pohyb ceny (jako indexový fond), bez trendu, brzdy a stop-lossu; staré ETF a výběr firem prodá.
   Dlouhodobý test dál testuje původní pravidla (`pf.giants = {}`) - dnešní giganti zpětně = pohled do budoucnosti.
   Seznam gigantů a tržní hodnoty aktualizuj zhruba čtvrtletně (kdo vypadl z top 15).
+  Od 7. 12. 2026 (Jakub): k gigantům BITCOIN pevně 10 % přes ETF IBIT (`PortfolioAgent.btc/w_btc`), giganti dostanou zbytek.
+  IBIT drží i Spořič (sdílení přes `may_share`). 5% rezerva hotovosti z kontroly rizika zůstává (Jakub 7. 12.), jen se na
+  dashboardu neukazuje. Řádky tabulky na stránce Portfolio jdou rozkliknout -> graf ceny (`/api/candles?bot=Portfolio`).
   Hranice smrti zůstává $800 (absolutně) - u $50 000 prakticky nedosažitelná; změna jen se souhlasem Jakuba.
 - DASHBOARD (od 29. 11. nový vzhled "terminál", IBM Plex, vlastní SVG grafy + Lightweight Charts; barvy botů pevné sloty `BOT_SLOT`,
   ověřené validátorem) má 4 stránky: Stíny / Ostatní boti / Portfolio / Výzkum (klávesy 1-4). VÝZKUM (`colony/research.py`, každé ~2 h ve vlákně):

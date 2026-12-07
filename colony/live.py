@@ -409,6 +409,8 @@ class Colony:
                     add = a.topup(df, i, lot, now)          # pravidelné přikupování (Spořič)
                     if add and self.exec.add(a, s, price, add[0], now, add[2]):
                         lot.meta["topup_key"] = add[1]
+                    elif add:                               # 7. 12. 2026: nevyplněné dokoupení (AAPL, AMZN, MSFT
+                        failed = True                       # v 14:32) dřív čekalo do zítřka -> 28 % hotovosti
                 continue
             if self.paused or a.benched or w.status != "ALIVE":
                 continue
