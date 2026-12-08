@@ -1,9 +1,3 @@
-Dec 08 14:31:38 ubuntu-1gb-hel1-1 python[783301]: 2026-12-08 14:31:38,305 WARNING colony.broker: order 160dabfe-09ed-414b-89d9-6ed9504c7f8c IBIT nevyplněn do 30s -> zrušen, vyplněno 0.0 ks (OrderStatus.CANCELED)
-Dec 08 14:31:38 ubuntu-1gb-hel1-1 python[783301]: 2026-12-08 14:31:38,307 WARNING colony: Spořič: nákup neprošel, zkusím znovu za 10 min (pokus 1/3)
-Dec 08 14:32:09 ubuntu-1gb-hel1-1 python[783301]: 2026-12-08 14:32:09,351 WARNING colony.broker: order 83484208-2166-4d97-bb0e-598e48a857a5 AAPL nevyplněn do 30s -> zrušen, vyplněno 0.0 ks (OrderStatus.CANCELED)
-Dec 08 14:32:39 ubuntu-1gb-hel1-1 python[783301]: 2026-12-08 14:32:39,865 WARNING colony.broker: order 6428095d-3166-4f6f-82fd-744840bcbf42 AMZN nevyplněn do 30s -> zrušen, vyplněno 0.0 ks (OrderStatus.CANCELED)
-Dec 08 14:33:10 ubuntu-1gb-hel1-1 python[783301]: 2026-12-08 14:33:10,395 WARNING colony.broker: order fc626a7e-1123-4088-bc42-25a0901db193 MSFT nevyplněn do 30s -> zrušen, vyplněno 6.883753801 ks (OrderStatus.FILLED)
-Dec 08 14:33:40 ubuntu-1gb-hel1-1 python[783301]: 2026-12-08 14:33:40,992 WARNING colony.broker: order 766e7ba3-86c2-4e4b-9c07-8cf9a60e307f IBIT nevyplněn do 30s -> zrušen, vyplněno 0.0 ks (OrderStatus.CANCELED)
-Dec 08 14:33:40 ubuntu-1gb-hel1-1 python[783301]: 2026-12-08 14:33:40,997 WARNING colony: Portfolio: nákup neprošel, zkusím znovu za 10 min (pokus 1/3)
-Dec 08 14:33:55 ubuntu-1gb-hel1-1 python[783301]: 2026-12-08 14:33:55,830 WARNING colony.trends: radar gdelt: 429 -> pauza 60 min
-Dec 08 14:35:12 ubuntu-1gb-hel1-1 python[783301]: /root/colony/.venv/lib/python3.14/site-packages/pydantic/main.py:520: UserWarning: Pydantic serializer warnings:
+Dec 08 15:03:46 ubuntu-1gb-hel1-1 python[783301]: 2026-12-08 15:03:46,131 WARNING colony.grok: grok: neplatný XAI_API_KEY - pauza 6 h (oprav klíč v .env na serveru): HTTP 400: {"code":"invalid-argument","error":"Incorrect API key provided. You can obtain an API key from https://console.x.ai."}
+Dec 08 15:34:27 ubuntu-1gb-hel1-1 python[783301]: 2026-12-08 15:34:27,614 WARNING colony.trends: radar gdelt: 429 -> pauza 60 min
+Dec 08 15:35:44 ubuntu-1gb-hel1-1 python[783301]: 2026-12-08 15:35:44,037 WARNING colony: clock: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
