@@ -1,16 +1,16 @@
 KRONIKA - posledních 7 dní (archiv od začátku: state/kronika.db)
-Celkem zapsáno: 1262 signálů, 251 obchodů, 876 hodinových snímků radaru, 954 událostí
+Celkem zapsáno: 1267 signálů, 251 obchodů, 877 hodinových snímků radaru, 954 událostí
 
 NEKOUPENÉ SIGNÁLY A JAK BY DOPADLY (stínové obchody):
-  Degen II  | paměť: když likvidita = do 150k $             |   2x, vyhrálo by 0, průměr -59.0 %
+  Degen II  | paměť: když likvidita = do 150k $             |   1x, vyhrálo by 0, průměr -90.0 %
   Stín      | plno pozic                                    |   6x, vyhrálo by 2, průměr +3.1 %
   Stín Opatrný | plno pozic                                    |  56x, vyhrálo by 26, průměr +1.1 %
   Stín Opatrný | paměť: když nálada trhu = neutral             |  10x, vyhrálo by 8, průměr +11.9 %
   Stín Opatrný | paměť: když denní doba = večer (18-24 UTC)    |   6x, vyhrálo by 4, průměr +7.1 %
   Stín Opatrný | paměť: když nálada trhu = risk_off            |   5x, vyhrálo by 0, průměr -9.6 %
   Stín Rychlý | plno pozic                                    |  64x, vyhrálo by 33, průměr +3.8 %
+  Stín Rychlý | paměť: když denní doba = večer (18-24 UTC)    |  14x, vyhrálo by 1, průměr -6.8 %
   Stín Rychlý | paměť: když nálada trhu = risk_off            |  12x, vyhrálo by 2, průměr -6.0 %
-  Stín Rychlý | paměť: když denní doba = večer (18-24 UTC)    |  12x, vyhrálo by 0, průměr -7.9 %
   Stín Rychlý | paměť: když pád za 24 h = 2-4 %               |   1x, vyhrálo by 0, průměr -4.2 %
   Stín Velký | plno pozic                                    |  27x, vyhrálo by 16, průměr +5.0 %
 
@@ -22,4 +22,4 @@ UZAVŘENÉ OBCHODY:
   Stín Velký |  15 obchodů, 7 výher, průměr +0.7 %, celkem +21.48 $
 
 NEJČASTĚJŠÍ COINY NA RADARU:
-  BTC (167h), CATE (131h), STRK (112h), ZEC (103h), ETH (101h), STONK (90h), ALGO (83h), QTC (81h), SOL (71h), PENGU (56h), TRUMP (53h), XRP (50h), QI (41h), EVAA (40h), HYPE (39h), SUI (33h), STONKS (32h), QRL (31h), PQC (30h), RITUAL (28h)
+  BTC (167h), CATE (131h), STRK (113h), ZEC (102h), ETH (102h), STONK (90h), ALGO (83h), QTC (81h), SOL (72h), PENGU (55h), TRUMP (53h), XRP (49h), QI (41h), HYPE (40h), EVAA (40h), SUI (33h), STONKS (31h), QRL (31h), PQC (30h), RITUAL (28h)
