@@ -1,10 +1,6 @@
 
 [notice] A new release of pip is available: 26.2.2 -> 26.3
 [notice] To update, run: /root/colony/.venv/bin/python3 -m pip install --upgrade pip
-2026-11-22T16:01:31Z nasazena verze 6582bb5: Orbit, Trendy, Vlna a Medvěd na hřbitov po pětiletém testu (na přání Jakuba)
-
-[notice] A new release of pip is available: 26.2.2 -> 26.3
-[notice] To update, run: /root/colony/.venv/bin/python3 -m pip install --upgrade pip
 2026-11-22T16:16:38Z nasazena verze d878741: Poctivý test Lva, nový kandidát Želva, Stín na 5 letech, pravidlo pro nové boty
 
 [notice] A new release of pip is available: 26.2.2 -> 26.3
@@ -58,3 +54,7 @@
 [notice] A new release of pip is available: 26.2.2 -> 26.3
 [notice] To update, run: /root/colony/.venv/bin/python3 -m pip install --upgrade pip
 2026-12-07T16:34:51Z nasazena verze a3e0c65: Portfolio: bitcoin 10 %, graf po rozkliknutí, dokoupení se zkusí znovu
+
+[notice] A new release of pip is available: 26.2.2 -> 26.3
+[notice] To update, run: /root/colony/.venv/bin/python3 -m pip install --upgrade pip
+2026-12-08T07:01:16Z nasazena verze 4e480bd: Portfolio: nový týdenní plán se nakoupí ještě týž den
