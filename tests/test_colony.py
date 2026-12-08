@@ -1915,6 +1915,14 @@ def test_portfolio_research_picks_capital_and_sharing():
     st.data, st.ctx = D(), {}
     live.Colony.plan_portfolio(st, now)
     assert pf.targets and pf.week == "2026-49" and any("Portfolio na týden" in m for m in sent)
+    # 8. 12. 2026: nový plán smaže značku "dnes už proběhlo" -> nakoupí se ještě týž den (restart po ranním běhu)
+    st.last_bar, st.retry_bar = {"Portfolio": "2026-11-30T00:00:00+00:00", "Lev": "x"}, {"Portfolio": (1, 1, now)}
+    pf.week = "2026-48"
+    live.Colony.plan_portfolio(st, now)
+    assert st.last_bar == {"Lev": "x"} and not st.retry_bar, (st.last_bar, st.retry_bar)
+    st.last_bar = {"Portfolio": "k"}
+    live.Colony.plan_portfolio(st, now)                              # plán tohoto týdne už je -> nic se nemaže
+    assert st.last_bar == {"Portfolio": "k"}
     # sdílení: portfolio smí nakoupit MSFT, i když ho drží Lev; ostatní boti ne
     assert PortfolioAgent.may_share and not getattr(LeaderAgent, "may_share", False)
 

@@ -645,6 +645,12 @@ class Colony:
         bars = self.data.bars(pf.universe(self.ctx), 1440, now - timedelta(days=pf.lookback_bars))
         closed = {s: r[r.index + pd.Timedelta(days=1) <= pd.Timestamp(now)] for s, r in bars.items()}
         pf.on_bars({s: r for s, r in closed.items() if len(r)}, now)
+        if pf.week == pd.Timestamp(now).strftime("%G-%V"):
+            # 8. 12. 2026: nový plán ať se nakoupí hned při otevřené burze, ne až zítra. 7. 12. restart v 16:34
+            # (po ranním běhu) spočítal plán s bitcoinem, ale značka "dnes už proběhlo" nákup IBIT odložila o den.
+            # Bezpečné: dokoupení/zmenšení má vlastní týdenní značku, takže se nic nezopakuje dvakrát.
+            getattr(self, "last_bar", {}).pop(pf.name, None)
+            getattr(self, "retry_bar", {}).pop(pf.name, None)
         if getattr(pf, "news", ""):
             self.tg.send(pf.news)
             pf.news = ""
