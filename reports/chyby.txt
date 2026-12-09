@@ -1,2 +1,12 @@
-Dec 09 19:39:42 ubuntu-1gb-hel1-1 python[783301]: 2026-12-09 19:39:42,796 WARNING colony.trends: radar gdelt: 429 -> pauza 60 min
-Dec 09 19:50:02 ubuntu-1gb-hel1-1 python[783301]: 2026-12-09 19:50:02,090 WARNING colony.trends: radar stocktwits: 403 -> pauza 360 min
+Dec 09 20:20:29 ubuntu-1gb-hel1-1 python[783301]: 2026-12-09 20:20:29,881 WARNING colony.trends: radar dex_metas: HTTPSConnectionPool(host='api.dexscreener.com', port=443): Read timed out. (read timeout=20)
+Dec 09 20:20:49 ubuntu-1gb-hel1-1 python[783301]: 2026-12-09 20:20:49,923 WARNING colony.trends: radar dex_boosts: HTTPSConnectionPool(host='api.dexscreener.com', port=443): Read timed out. (read timeout=20)
+Dec 09 20:30:44 ubuntu-1gb-hel1-1 python[783301]: 2026-12-09 20:30:44,105 WARNING colony.trends: radar dex_metas: HTTPSConnectionPool(host='api.dexscreener.com', port=443): Read timed out. (read timeout=20)
+Dec 09 20:31:04 ubuntu-1gb-hel1-1 python[783301]: 2026-12-09 20:31:04,147 WARNING colony.trends: radar dex_boosts: HTTPSConnectionPool(host='api.dexscreener.com', port=443): Read timed out. (read timeout=20)
+Dec 09 20:31:06 ubuntu-1gb-hel1-1 python[783301]: 2026-12-09 20:31:06,407 WARNING colony.trends: radar google_news: 429 -> pauza 60 min
+Dec 09 20:40:58 ubuntu-1gb-hel1-1 python[783301]: 2026-12-09 20:40:58,675 WARNING colony.trends: radar dex_metas: HTTPSConnectionPool(host='api.dexscreener.com', port=443): Read timed out. (read timeout=20)
+Dec 09 20:41:18 ubuntu-1gb-hel1-1 python[783301]: 2026-12-09 20:41:18,704 WARNING colony.trends: radar dex_boosts: HTTPSConnectionPool(host='api.dexscreener.com', port=443): Read timed out. (read timeout=20)
+Dec 09 20:41:30 ubuntu-1gb-hel1-1 python[783301]: 2026-12-09 20:41:30,297 WARNING colony.trends: radar gdelt: 429 -> pauza 60 min
+Dec 09 20:51:25 ubuntu-1gb-hel1-1 python[783301]: 2026-12-09 20:51:25,113 WARNING colony.trends: radar dex_metas: HTTPSConnectionPool(host='api.dexscreener.com', port=443): Read timed out. (read timeout=20)
+Dec 09 20:51:45 ubuntu-1gb-hel1-1 python[783301]: 2026-12-09 20:51:45,155 WARNING colony.trends: radar dex_boosts: HTTPSConnectionPool(host='api.dexscreener.com', port=443): Read timed out. (read timeout=20)
+Dec 09 21:01:39 ubuntu-1gb-hel1-1 python[783301]: 2026-12-09 21:01:39,804 WARNING colony.trends: radar dex_metas: HTTPSConnectionPool(host='api.dexscreener.com', port=443): Read timed out. (read timeout=20)
+Dec 09 21:01:59 ubuntu-1gb-hel1-1 python[783301]: 2026-12-09 21:01:59,833 WARNING colony.trends: radar dex_boosts: HTTPSConnectionPool(host='api.dexscreener.com', port=443): Read timed out. (read timeout=20)
