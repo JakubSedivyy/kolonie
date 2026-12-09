@@ -1,3 +1,2 @@
-Dec 09 13:01:29 ubuntu-1gb-hel1-1 python[783301]: 2026-12-09 13:01:29,642 WARNING colony.trends: radar google_news: 429 -> pauza 60 min
-Dec 09 13:22:36 ubuntu-1gb-hel1-1 python[783301]: 2026-12-09 13:22:36,289 WARNING colony.trends: radar gdelt: 429 -> pauza 60 min
-Dec 09 13:42:24 ubuntu-1gb-hel1-1 python[783301]: 2026-12-09 13:42:24,933 WARNING colony.trends: radar stocktwits: 403 -> pauza 360 min
+Dec 09 14:23:36 ubuntu-1gb-hel1-1 python[783301]: 2026-12-09 14:23:36,537 WARNING colony.trends: radar gdelt: 429 -> pauza 60 min
+Dec 09 14:35:23 ubuntu-1gb-hel1-1 python[783301]: /root/colony/.venv/lib/python3.14/site-packages/pydantic/main.py:520: UserWarning: Pydantic serializer warnings:
