@@ -1,11 +1,11 @@
-VÝZKUM 2026-12-09T02:26:26+00:00 | Fakta a signály z dat, ne investiční doporučení. Rozhodnutí je na tobě.
+VÝZKUM 2026-12-09T04:26:53+00:00 | Fakta a signály z dat, ne investiční doporučení. Rozhodnutí je na tobě.
 
 [opatrnost] Americké akcie jsou pod 200denním průměrem - S&P 500 je pod dlouhým průměrem (měsíc -1.5 %). Historicky jsou pak propady hlubší. (riziko: Pod průměrem často vznikají i nejlepší nákupní příležitosti - jen s větším kolísáním.)
 [trh] Šíře trhu: 8 z 11 sektorů roste v dlouhém trendu - Když roste většina sektorů, růst stojí na širokých základech. Když jen pár, je křehčí. (riziko: Jen orientační ukazatel, ne signál k nákupu.)
 [příležitost] Silný sektor: Zdravotnictví (XLV) - Mezi nejsilnějšími sektory (3/6/12 měs. průměrně +19 %) a nad 200denním průměrem. (riziko: Silné sektory bývají už drahé; momentum se otáčí rychle.)
-[příležitost] Silný sektor: Energie (XLE) - Mezi nejsilnějšími sektory (3/6/12 měs. průměrně +17 %) a nad 200denním průměrem. (riziko: Silné sektory bývají už drahé; momentum se otáčí rychle.)
-[opatrnost] Nejslabší sektor: Technologie (XLK) - Dlouhodobě ztrácí (průměrně -6 %). (riziko: Dlouho padající sektor se může prudce odrazit - nákup 'na dně' je sázka.)
-[příležitost] Nejsilnější velké firmy za 6 měsíců - ACN +47 %, TMO +45 %, MA +37 %, DIS +35 %, V +35 % - všechny nad 200denním průměrem (podle tohohle vybírá i Lev). (riziko: Lev s tímhle pravidlem měl v historii propad až 33 %; jednotlivé akcie kolísají víc než index.)
+[příležitost] Silný sektor: Energie (XLE) - Mezi nejsilnějšími sektory (3/6/12 měs. průměrně +16 %) a nad 200denním průměrem. (riziko: Silné sektory bývají už drahé; momentum se otáčí rychle.)
+[opatrnost] Nejslabší sektor: Technologie (XLK) - Dlouhodobě ztrácí (průměrně -5 %). (riziko: Dlouho padající sektor se může prudce odrazit - nákup 'na dně' je sázka.)
+[příležitost] Nejsilnější velké firmy za 6 měsíců - ACN +50 %, TMO +48 %, MA +39 %, DIS +36 %, V +36 % - všechny nad 200denním průměrem (podle tohohle vybírá i Lev). (riziko: Lev s tímhle pravidlem měl v historii propad až 33 %; jednotlivé akcie kolísají víc než index.)
 [trh] Inflace v USA 4.1 % a roste - Před rokem 3.0 %. Rostoucí inflace může Fed přimět držet úroky výš (horší pro akcie i dluhopisy). (riziko: Data jsou měsíc stará.)
 [opatrnost] Dlouhé dluhopisy jsou v poklesu - TLT je pod 200denním průměrem - rostoucí úroky srážejí ceny dlouhých dluhopisů. (riziko: Když úroky začnou klesat, dlouhé dluhopisy rostou nejvíc.)
 [opatrnost] Bitcoin pod 200denním průměrem - Měsíc -37.1 %, 12 měsíců -49 %, od maxima -45 %. (riziko: Bitcoin v historii padal až o 67 % (v našem testu 2022).)
@@ -35,8 +35,8 @@ DBC      Suroviny                       měsíc    -6.3 % | 12 měs.   +32 % | p
 USO      Ropa                           měsíc    -7.6 % | 12 měs.   +95 % | nad 200d průměrem
 UUP      Americký dolar                 měsíc    +2.7 % | 12 měs.   +10 % | nad 200d průměrem
 BTC/USD  Bitcoin                        měsíc   -37.1 % | 12 měs.   -49 % | pod 200d průměrem
-ETH/USD  Ethereum                       měsíc   -33.1 % | 12 měs.   -57 % | pod 200d průměrem
-SOL/USD  Solana                         měsíc   -31.2 % | 12 měs.   -57 % | pod 200d průměrem
+ETH/USD  Ethereum                       měsíc   -33.5 % | 12 měs.   -57 % | pod 200d průměrem
+SOL/USD  Solana                         měsíc   -31.4 % | 12 měs.   -57 % | pod 200d průměrem
 
 Úrok centrální banky USA (Fed): 3.88 % (2026-11-01, před rokem 3.88)
 Inflace v USA (meziročně): 4.08 % (2026-10-01, před rokem 3.02)
