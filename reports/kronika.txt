@@ -1,8 +1,8 @@
 KRONIKA - posledních 7 dní (archiv od začátku: state/kronika.db)
-Celkem zapsáno: 1294 signálů, 263 obchodů, 903 hodinových snímků radaru, 988 událostí
+Celkem zapsáno: 1295 signálů, 263 obchodů, 904 hodinových snímků radaru, 990 událostí
 
 NEKOUPENÉ SIGNÁLY A JAK BY DOPADLY (stínové obchody):
-  Stín Opatrný | plno pozic                                    |  45x, vyhrálo by 20, průměr +0.8 %
+  Stín Opatrný | plno pozic                                    |  46x, vyhrálo by 21, průměr +0.9 %
   Stín Opatrný | paměť: když nálada trhu = neutral             |  10x, vyhrálo by 8, průměr +11.9 %
   Stín Opatrný | paměť: když denní doba = večer (18-24 UTC)    |   6x, vyhrálo by 4, průměr +7.1 %
   Stín Opatrný | paměť: když nálada trhu = risk_off            |   5x, vyhrálo by 0, průměr -9.6 %
@@ -18,4 +18,4 @@ UZAVŘENÉ OBCHODY:
   Stín Velký |  18 obchodů, 7 výher, průměr +0.2 %, celkem +3.84 $
 
 NEJČASTĚJŠÍ COINY NA RADARU:
-  BTC (168h), STRK (132h), CATE (130h), ETH (116h), ZEC (93h), STONK (84h), SOL (84h), ALGO (83h), QTC (82h), PENGU (64h), XRP (52h), TRUMP (46h), HYPE (41h), QI (41h), SUI (35h), QRL (31h), TOSHI (30h), PQC (30h), NEAR (30h), ZETA (29h)
+  BTC (168h), STRK (132h), CATE (130h), ETH (117h), ZEC (93h), SOL (84h), STONK (83h), ALGO (83h), QTC (82h), PENGU (64h), XRP (52h), TRUMP (46h), HYPE (41h), QI (41h), SUI (35h), QRL (31h), TOSHI (30h), PQC (30h), NEAR (30h), ZETA (29h)
