@@ -44,36 +44,35 @@ Portfolio [ALIVE] $48185.95 (-3.63 %) | obchodů 9, úspěšnost 44 %, PF 0.55, 
    2026-12-02T14:40 VGIT: -17.60 $ (-0.6 %) přestavba portfolia: už v něm nemá místo
    2026-12-02T14:40 XLRE: +0.74 $ (+0.2 %) přestavba portfolia: už v něm nemá místo
 
-Stín Opatrný [ALIVE] $867.21 (-13.28 %) | obchodů 20, úspěšnost 15 %, PF 0.19, max propad 13.8 %, poplatky $5.71
-   SHORT BAT/USD: prodáno za 0.0575562, teď 0.0566958 (+1.5 %) - sestupný trend, -3.5 % za 24 h · paměť: podobné obchody -0.5 % -> sázk
+Stín Opatrný [ALIVE] $865.72 (-13.43 %) | obchodů 20, úspěšnost 15 %, PF 0.19, max propad 13.8 %, poplatky $5.71
+   SHORT BAT/USD: prodáno za 0.0575562, teď 0.0570847 (+0.8 %) - sestupný trend, -3.5 % za 24 h · paměť: podobné obchody -0.5 % -> sázk
    2026-12-09T07:00 BAT/USD: +2.28 $ (+1.0 %) trailing stop
    2026-12-09T08:00 BONK/USD: -9.46 $ (-4.2 %) stop-loss
    2026-12-09T15:00 LINK/USD: -3.02 $ (-1.4 %) stop-loss
    2026-12-09T22:00 WIF/USD: -1.88 $ (-0.9 %) stop-loss
    2026-12-10T08:00 WIF/USD: -10.39 $ (-4.7 %) stop-loss
 
-Stín Rychlý [ALIVE] $850.02 (-15.00 %) | obchodů 36, úspěšnost 22 %, PF 0.43, max propad 15.6 %, poplatky $10.26
-   SHORT PEPE/USD: prodáno za 3.57821e-06, teď 3.615e-06 (-1.0 %) - sestupný trend, -2.3 % za 24 h
+Stín Rychlý [ALIVE] $845.85 (-15.41 %) | obchodů 36, úspěšnost 22 %, PF 0.43, max propad 16.0 %, poplatky $10.26
+   SHORT PEPE/USD: prodáno za 3.57821e-06, teď 3.685e-06 (-3.0 %) - sestupný trend, -2.3 % za 24 h
    2026-12-09T14:00 GRT/USD: -5.74 $ (-2.6 %) stop-loss
    2026-12-09T15:00 BAT/USD: -10.73 $ (-4.9 %) stop-loss
    2026-12-09T15:00 SUSHI/USD: -6.62 $ (-2.9 %) stop-loss
    2026-12-09T22:00 WIF/USD: -2.49 $ (-1.1 %) stop-loss
    2026-12-10T05:00 WIF/USD: -5.86 $ (-2.7 %) stop-loss
 
-Stín Velký [ALIVE] $961.41 (-3.86 %) | obchodů 22, úspěšnost 32 %, PF 0.74, max propad 12.8 %, poplatky $7.04
+Stín Velký [ALIVE] $961.15 (-3.89 %) | obchodů 22, úspěšnost 32 %, PF 0.74, max propad 12.8 %, poplatky $7.18
+   SHORT BCH/USD: prodáno za 183.98, teď 184.072 (-0.1 %) - sestupný trend, -2.8 % za 24 h · paměť: podobné obchody +0.8 % -> sázk
    2026-12-07T22:00 DOT/USD: -9.41 $ (-3.8 %) stop-loss
    2026-12-08T19:00 SOL/USD: -7.78 $ (-3.2 %) stop-loss
    2026-12-09T11:00 ETH/USD: -7.78 $ (-3.2 %) stop-loss
    2026-12-09T13:00 LINK/USD: -1.05 $ (-0.4 %) stop-loss
    2026-12-09T15:00 DOT/USD: -8.81 $ (-3.6 %) stop-loss
 
-CELKEM (živí boti) $54784.58 z $57000 (-3.89 %)
+CELKEM (živí boti) $54778.66 z $57000 (-3.90 %)
 HŘBITOV: Orbit ($1001, 2 obch.), Trendy ($996, 12 obch.), Memec ($993, 39 obch.), Vlna ($976, 14 obch.), Šeptač ($999, 0 obch.), Medvěd ($935, 18 obch.), Kapitán ($999, 0 obch.), Degen II ($996, 5 obch.), Lovec ($965, 10 obch.), Stín ($949, 75 obch.), Věštec ($999, 0 obch.)
-SROVNÁNÍ S TRHEM od 2026-11-02 (kdyby se jen drželo): S&P 500 -3.6 %, bitcoin -38.4 %
+SROVNÁNÍ S TRHEM od 2026-11-02 (kdyby se jen drželo): S&P 500 -3.6 %, bitcoin -38.5 %
 
 POSLEDNÍ UDÁLOSTI:
-   2026-12-09T15:01:02+00:00 🔻 Stín Velký (simulace) uzavřel short DOT/USD: -8.81 $ (-3.6 %) - stop-loss
-   2026-12-09T16:00:55+00:00 🛡️ Stín Opatrný: max 25% peněženky v jednom symbolu - nákup WIF/USD zmenšila z $393 na $218
    2026-12-09T16:00:55+00:00 🐻 Stín Opatrný (simulace) otevřel short WIF/USD za $218 @ 0.115964, stop 0.121483 - sestupný trend, -4.1 % za 24 h · paměť: podobné ob
    2026-12-09T21:15:02+00:00 📊 Denní souhrn 09.12. · nálada trhu: neutral
 💀 Orbit: $1000.91 (+0.1 %) · 2 obch. · úspěšnost 50 % · PF 2.33 · ✝ vyřazen na přání Jaku
@@ -88,5 +87,7 @@ POSLEDNÍ UDÁLOSTI:
    2026-12-10T06:37:12+00:00 🐣 Kolonie startuje (papírový účet). Boti: Orbit, Trendy, Memec, Vlna, Šeptač, Medvěd, Kapitán, Kompas, Lev, Sokol, Spořič, Portfolio, 
    2026-12-10T06:37:14+00:00 🌡️ Nálada trhu: neutral → risk_off (BTC ↓, S&P ↓)
    2026-12-10T08:00:37+00:00 🔻 Stín Opatrný (simulace) uzavřel short WIF/USD: -10.39 $ (-4.7 %) - stop-loss
+   2026-12-10T14:01:01+00:00 🛡️ Stín Velký: max 25% peněženky v jednom symbolu - nákup BCH/USD zmenšila z $317 na $240
+   2026-12-10T14:01:01+00:00 🐻 Stín Velký (simulace) otevřel short BCH/USD za $240 @ 184.072, stop 194.877 - sestupný trend, -2.8 % za 24 h · paměť: podobné obchod
 
 GROK (radar trendů): Grok odmítl klíč, pauza do 2026-12-10T12:37 - HTTP 400: {"code":"invalid-argument","error":"Incorrect API key provided. You can obtain an API key 
