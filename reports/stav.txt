@@ -44,16 +44,17 @@ Portfolio [ALIVE] $48185.95 (-3.63 %) | obchodů 9, úspěšnost 44 %, PF 0.55, 
    2026-12-02T14:40 VGIT: -17.60 $ (-0.6 %) přestavba portfolia: už v něm nemá místo
    2026-12-02T14:40 XLRE: +0.74 $ (+0.2 %) přestavba portfolia: už v něm nemá místo
 
-Stín Opatrný [ALIVE] $872.07 (-12.79 %) | obchodů 19, úspěšnost 16 %, PF 0.21, max propad 13.0 %, poplatky $5.58
-   SHORT BAT/USD: prodáno za 0.0575562, teď 0.0575115 (+0.1 %) - sestupný trend, -3.5 % za 24 h · paměť: podobné obchody -0.5 % -> sázk
-   SHORT WIF/USD: prodáno za 0.114543, teď 0.115728 (-1.0 %) - sestupný trend, -4.7 % za 24 h
+Stín Opatrný [ALIVE] $875.95 (-12.41 %) | obchodů 19, úspěšnost 16 %, PF 0.21, max propad 13.0 %, poplatky $5.58
+   SHORT BAT/USD: prodáno za 0.0575562, teď 0.0570099 (+0.9 %) - sestupný trend, -3.5 % za 24 h · paměť: podobné obchody -0.5 % -> sázk
+   SHORT WIF/USD: prodáno za 0.114543, teď 0.114708 (-0.1 %) - sestupný trend, -4.7 % za 24 h
    2026-12-08T06:00 DOT/USD: -8.60 $ (-3.8 %) trend se otočil nahoru
    2026-12-09T07:00 BAT/USD: +2.28 $ (+1.0 %) trailing stop
    2026-12-09T08:00 BONK/USD: -9.46 $ (-4.2 %) stop-loss
    2026-12-09T15:00 LINK/USD: -3.02 $ (-1.4 %) stop-loss
    2026-12-09T22:00 WIF/USD: -1.88 $ (-0.9 %) stop-loss
 
-Stín Rychlý [ALIVE] $858.20 (-14.18 %) | obchodů 35, úspěšnost 23 %, PF 0.44, max propad 15.0 %, poplatky $9.88
+Stín Rychlý [ALIVE] $857.96 (-14.20 %) | obchodů 35, úspěšnost 23 %, PF 0.44, max propad 15.0 %, poplatky $10.0
+   SHORT WIF/USD: prodáno za 0.114651, teď 0.114708 (-0.1 %) - sestupný trend, -4.3 % za 24 h · paměť: podobné obchody +0.9 % -> sázk
    2026-12-09T11:00 LINK/USD: -4.36 $ (-2.0 %) stop-loss
    2026-12-09T14:00 GRT/USD: -5.74 $ (-2.6 %) stop-loss
    2026-12-09T15:00 BAT/USD: -10.73 $ (-4.9 %) stop-loss
@@ -67,13 +68,11 @@ Stín Velký [ALIVE] $961.41 (-3.86 %) | obchodů 22, úspěšnost 32 %, PF 0.74
    2026-12-09T13:00 LINK/USD: -1.05 $ (-0.4 %) stop-loss
    2026-12-09T15:00 DOT/USD: -8.81 $ (-3.6 %) stop-loss
 
-CELKEM (živí boti) $54797.62 z $57000 (-3.86 %)
+CELKEM (živí boti) $54801.26 z $57000 (-3.86 %)
 HŘBITOV: Orbit ($1001, 2 obch.), Trendy ($996, 12 obch.), Memec ($993, 39 obch.), Vlna ($976, 14 obch.), Šeptač ($999, 0 obch.), Medvěd ($935, 18 obch.), Kapitán ($999, 0 obch.), Degen II ($996, 5 obch.), Lovec ($965, 10 obch.), Stín ($949, 75 obch.), Věštec ($999, 0 obch.)
-SROVNÁNÍ S TRHEM od 2026-11-02 (kdyby se jen drželo): S&P 500 -3.6 %, bitcoin -35.8 %
+SROVNÁNÍ S TRHEM od 2026-11-02 (kdyby se jen drželo): S&P 500 -3.6 %, bitcoin -36.5 %
 
 POSLEDNÍ UDÁLOSTI:
-   2026-12-09T12:00:44+00:00 🐻 Stín Rychlý (simulace) otevřel short BAT/USD za $221 @ 0.056958, stop 0.0596195 - sestupný trend, -4.2 % za 24 h · paměť: podobné ob
-   2026-12-09T13:00:46+00:00 🔻 Stín Velký (simulace) uzavřel short LINK/USD: -1.05 $ (-0.4 %) - stop-loss
    2026-12-09T14:00:45+00:00 🔻 Stín Rychlý (simulace) uzavřel short GRT/USD: -5.74 $ (-2.6 %) - stop-loss
    2026-12-09T14:00:46+00:00 🛡️ Stín Rychlý: max 25% peněženky v jednom symbolu - nákup WIF/USD zmenšila z $288 na $218
    2026-12-09T14:00:46+00:00 🐻 Stín Rychlý (simulace) otevřel short WIF/USD za $218 @ 0.11481, stop 0.119402 - sestupný trend, -6.7 % za 24 h · paměť: podobné obch
@@ -88,5 +87,7 @@ POSLEDNÍ UDÁLOSTI:
    2026-12-09T22:00:45+00:00 🔻 Stín Opatrný (simulace) uzavřel short WIF/USD: -1.88 $ (-0.9 %) - stop-loss
    2026-12-09T22:00:57+00:00 🔻 Stín Rychlý (simulace) uzavřel short WIF/USD: -2.49 $ (-1.1 %) - stop-loss
    2026-12-09T23:00:42+00:00 🐻 Stín Opatrný (simulace) otevřel short WIF/USD za $219 @ 0.1146, stop 0.121409 - sestupný trend, -4.7 % za 24 h
+   2026-12-10T01:00:51+00:00 🛡️ Stín Rychlý: max 25% peněženky v jednom symbolu - nákup WIF/USD zmenšila z $283 na $215
+   2026-12-10T01:00:52+00:00 🐻 Stín Rychlý (simulace) otevřel short WIF/USD za $215 @ 0.114708, stop 0.119296 - sestupný trend, -4.3 % za 24 h · paměť: podobné obc
 
 GROK (radar trendů): Grok odmítl klíč, pauza do 2026-12-10T05:25 - HTTP 400: {"code":"invalid-argument","error":"Incorrect API key provided. You can obtain an API key 
