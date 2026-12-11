@@ -1,4 +1,4 @@
-VÝZKUM 2026-12-11T10:29:58+00:00 | Fakta a signály z dat, ne investiční doporučení. Rozhodnutí je na tobě.
+VÝZKUM 2026-12-11T12:29:58+00:00 | Fakta a signály z dat, ne investiční doporučení. Rozhodnutí je na tobě.
 
 [opatrnost] Americké akcie jsou pod 200denním průměrem - S&P 500 je pod dlouhým průměrem (měsíc -7.4 %). Historicky jsou pak propady hlubší. (riziko: Pod průměrem často vznikají i nejlepší nákupní příležitosti - jen s větším kolísáním.)
 [trh] Šíře trhu: 5 z 11 sektorů roste v dlouhém trendu - Když roste většina sektorů, růst stojí na širokých základech. Když jen pár, je křehčí. (riziko: Jen orientační ukazatel, ne signál k nákupu.)
@@ -36,8 +36,8 @@ DBC      Suroviny                       měsíc    -4.9 % | 12 měs.   +31 % | p
 USO      Ropa                           měsíc    -3.6 % | 12 měs.   +97 % | nad 200d průměrem
 UUP      Americký dolar                 měsíc    +3.1 % | 12 měs.   +12 % | nad 200d průměrem
 BTC/USD  Bitcoin                        měsíc   -36.7 % | 12 měs.   -49 % | pod 200d průměrem
-ETH/USD  Ethereum                       měsíc   -29.1 % | 12 měs.   -55 % | pod 200d průměrem
-SOL/USD  Solana                         měsíc   -31.1 % | 12 měs.   -58 % | pod 200d průměrem
+ETH/USD  Ethereum                       měsíc   -29.3 % | 12 měs.   -55 % | pod 200d průměrem
+SOL/USD  Solana                         měsíc   -31.0 % | 12 měs.   -58 % | pod 200d průměrem
 
 Úrok centrální banky USA (Fed): 3.88 % (2026-11-01, před rokem 3.88)
 Inflace v USA (meziročně): 3.73 % (2026-11-01, před rokem 2.99)
