@@ -44,8 +44,8 @@ Portfolio [ALIVE] $46622.59 (-6.75 %) | obchodů 9, úspěšnost 44 %, PF 0.55, 
    2026-12-02T14:40 VGIT: -17.60 $ (-0.6 %) přestavba portfolia: už v něm nemá místo
    2026-12-02T14:40 XLRE: +0.74 $ (+0.2 %) přestavba portfolia: už v něm nemá místo
 
-Stín Opatrný [ALIVE] $876.33 (-12.37 %) | obchodů 20, úspěšnost 15 %, PF 0.19, max propad 13.8 %, poplatky $5.71
-   SHORT BAT/USD: prodáno za 0.0575562, teď 0.0543105 (+5.6 %) - sestupný trend, -3.5 % za 24 h · paměť: podobné obchody -0.5 % -> sázk
+Stín Opatrný [ALIVE] $876.89 (-12.31 %) | obchodů 20, úspěšnost 15 %, PF 0.19, max propad 13.8 %, poplatky $5.71
+   SHORT BAT/USD: prodáno za 0.0575562, teď 0.0541638 (+5.9 %) - sestupný trend, -3.5 % za 24 h · paměť: podobné obchody -0.5 % -> sázk
    2026-12-09T07:00 BAT/USD: +2.28 $ (+1.0 %) trailing stop
    2026-12-09T08:00 BONK/USD: -9.46 $ (-4.2 %) stop-loss
    2026-12-09T15:00 LINK/USD: -3.02 $ (-1.4 %) stop-loss
@@ -59,19 +59,19 @@ Stín Rychlý [ALIVE] $844.79 (-15.52 %) | obchodů 37, úspěšnost 22 %, PF 0.
    2026-12-10T05:00 WIF/USD: -5.86 $ (-2.7 %) stop-loss
    2026-12-11T01:00 PEPE/USD: -7.50 $ (-3.5 %) stop-loss
 
-Stín Velký [ALIVE] $982.74 (-1.73 %) | obchodů 22, úspěšnost 32 %, PF 0.74, max propad 12.8 %, poplatky $7.47
-   SHORT BCH/USD: prodáno za 183.98, teď 180.885 (+1.7 %) - sestupný trend, -2.8 % za 24 h · paměť: podobné obchody +0.8 % -> sázk
-   SHORT LINK/USD: prodáno za 7.32026, teď 7.02008 (+4.1 %) - sestupný trend, -4.2 % za 24 h · paměť: podobné obchody +1.3 % -> sázk
-   SHORT SOL/USD: prodáno za 59.569, teď 57.622 (+3.3 %) - sestupný trend, -5.3 % za 24 h · paměť: podobné obchody +1.4 % -> sázk
+Stín Velký [ALIVE] $990.50 (-0.95 %) | obchodů 22, úspěšnost 32 %, PF 0.74, max propad 12.8 %, poplatky $7.47
+   SHORT BCH/USD: prodáno za 183.98, teď 178.764 (+2.8 %) - sestupný trend, -2.8 % za 24 h · paměť: podobné obchody +0.8 % -> sázk
+   SHORT LINK/USD: prodáno za 7.32026, teď 6.99295 (+4.5 %) - sestupný trend, -4.2 % za 24 h · paměť: podobné obchody +1.3 % -> sázk
+   SHORT SOL/USD: prodáno za 59.569, teď 56.6135 (+5.0 %) - sestupný trend, -5.3 % za 24 h · paměť: podobné obchody +1.4 % -> sázk
    2026-12-07T22:00 DOT/USD: -9.41 $ (-3.8 %) stop-loss
    2026-12-08T19:00 SOL/USD: -7.78 $ (-3.2 %) stop-loss
    2026-12-09T11:00 ETH/USD: -7.78 $ (-3.2 %) stop-loss
    2026-12-09T13:00 LINK/USD: -1.05 $ (-0.4 %) stop-loss
    2026-12-09T15:00 DOT/USD: -8.81 $ (-3.6 %) stop-loss
 
-CELKEM (živí boti) $53176.64 z $57000 (-6.71 %)
+CELKEM (živí boti) $53184.96 z $57000 (-6.69 %)
 HŘBITOV: Orbit ($1001, 2 obch.), Trendy ($996, 12 obch.), Memec ($993, 39 obch.), Vlna ($976, 14 obch.), Šeptač ($999, 0 obch.), Medvěd ($935, 18 obch.), Kapitán ($999, 0 obch.), Degen II ($996, 5 obch.), Lovec ($965, 10 obch.), Stín ($949, 75 obch.), Věštec ($999, 0 obch.)
-SROVNÁNÍ S TRHEM od 2026-11-02 (kdyby se jen drželo): S&P 500 -6.5 %, bitcoin -40.2 %
+SROVNÁNÍ S TRHEM od 2026-11-02 (kdyby se jen drželo): S&P 500 -6.5 %, bitcoin -40.4 %
 
 POSLEDNÍ UDÁLOSTI:
    2026-12-10T01:00:52+00:00 🐻 Stín Rychlý (simulace) otevřel short WIF/USD za $215 @ 0.114708, stop 0.119296 - sestupný trend, -4.3 % za 24 h · paměť: podobné obc
