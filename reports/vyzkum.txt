@@ -1,15 +1,15 @@
-VÝZKUM 2026-12-11T02:29:03+00:00 | Fakta a signály z dat, ne investiční doporučení. Rozhodnutí je na tobě.
+VÝZKUM 2026-12-11T04:29:03+00:00 | Fakta a signály z dat, ne investiční doporučení. Rozhodnutí je na tobě.
 
 [opatrnost] Americké akcie jsou pod 200denním průměrem - S&P 500 je pod dlouhým průměrem (měsíc -6.2 %). Historicky jsou pak propady hlubší. (riziko: Pod průměrem často vznikají i nejlepší nákupní příležitosti - jen s větším kolísáním.)
 [trh] Šíře trhu: 5 z 11 sektorů roste v dlouhém trendu - Když roste většina sektorů, růst stojí na širokých základech. Když jen pár, je křehčí. (riziko: Jen orientační ukazatel, ne signál k nákupu.)
-[příležitost] Silný sektor: Zdravotnictví (XLV) - Mezi nejsilnějšími sektory (3/6/12 měs. průměrně +15 %) a nad 200denním průměrem. (riziko: Silné sektory bývají už drahé; momentum se otáčí rychle.)
+[příležitost] Silný sektor: Zdravotnictví (XLV) - Mezi nejsilnějšími sektory (3/6/12 měs. průměrně +16 %) a nad 200denním průměrem. (riziko: Silné sektory bývají už drahé; momentum se otáčí rychle.)
 [příležitost] Silný sektor: Energie (XLE) - Mezi nejsilnějšími sektory (3/6/12 měs. průměrně +14 %) a nad 200denním průměrem. (riziko: Silné sektory bývají už drahé; momentum se otáčí rychle.)
-[opatrnost] Nejslabší sektor: Technologie (XLK) - Dlouhodobě ztrácí (průměrně -9 %). (riziko: Dlouho padající sektor se může prudce odrazit - nákup 'na dně' je sázka.)
-[příležitost] Nejsilnější velké firmy za 6 měsíců - ACN +46 %, TMO +42 %, MA +37 %, V +35 %, DIS +33 % - všechny nad 200denním průměrem (podle tohohle vybírá i Lev). (riziko: Lev s tímhle pravidlem měl v historii propad až 33 %; jednotlivé akcie kolísají víc než index.)
-[příležitost] Krátký pokles v rostoucím trendu - TMO, PG, LLY, MRK, CVX, COST - nad 200denním průměrem, ale pár dní prudce dolů (RSI 2 pod 10; na indexech tohle hledá Sokol). (riziko: Pokles může mít důvod (výsledky, zprávy) - zkontroluj zprávy, než něco uděláš.)
+[opatrnost] Nejslabší sektor: Technologie (XLK) - Dlouhodobě ztrácí (průměrně -10 %). (riziko: Dlouho padající sektor se může prudce odrazit - nákup 'na dně' je sázka.)
+[příležitost] Nejsilnější velké firmy za 6 měsíců - TMO +44 %, ACN +43 %, MA +36 %, V +34 %, DIS +33 % - všechny nad 200denním průměrem (podle tohohle vybírá i Lev). (riziko: Lev s tímhle pravidlem měl v historii propad až 33 %; jednotlivé akcie kolísají víc než index.)
+[příležitost] Krátký pokles v rostoucím trendu - TMO, LLY, MRK, PG, CVX, COST - nad 200denním průměrem, ale pár dní prudce dolů (RSI 2 pod 10; na indexech tohle hledá Sokol). (riziko: Pokles může mít důvod (výsledky, zprávy) - zkontroluj zprávy, než něco uděláš.)
 [trh] Inflace v USA 3.7 % a roste - Před rokem 3.0 %. Rostoucí inflace může Fed přimět držet úroky výš (horší pro akcie i dluhopisy). (riziko: Data jsou měsíc stará.)
 [opatrnost] Dlouhé dluhopisy jsou v poklesu - TLT je pod 200denním průměrem - rostoucí úroky srážejí ceny dlouhých dluhopisů. (riziko: Když úroky začnou klesat, dlouhé dluhopisy rostou nejvíc.)
-[opatrnost] Bitcoin pod 200denním průměrem - Měsíc -36.3 %, 12 měsíců -49 %, od maxima -46 %. (riziko: Bitcoin v historii padal až o 67 % (v našem testu 2022).)
+[opatrnost] Bitcoin pod 200denním průměrem - Měsíc -36.5 %, 12 měsíců -49 %, od maxima -46 %. (riziko: Bitcoin v historii padal až o 67 % (v našem testu 2022).)
 
 SPY      S&P 500 (500 největších US fir měsíc    -6.2 % | 12 měs.    +3 % | pod 200d průměrem
 QQQ      Nasdaq 100 (technologie)       měsíc    -6.3 % | 12 měs.    +1 % | pod 200d průměrem
@@ -35,7 +35,7 @@ IEF      Střední US dluhopisy           měsíc    +0.9 % | 12 měs.    -1 % |
 DBC      Suroviny                       měsíc    -4.7 % | 12 měs.   +31 % | pod 200d průměrem
 USO      Ropa                           měsíc    -3.6 % | 12 měs.   +93 % | nad 200d průměrem
 UUP      Americký dolar                 měsíc    +3.8 % | 12 měs.   +12 % | nad 200d průměrem
-BTC/USD  Bitcoin                        měsíc   -36.3 % | 12 měs.   -49 % | pod 200d průměrem
+BTC/USD  Bitcoin                        měsíc   -36.5 % | 12 měs.   -49 % | pod 200d průměrem
 ETH/USD  Ethereum                       měsíc   -29.1 % | 12 měs.   -55 % | pod 200d průměrem
 SOL/USD  Solana                         měsíc   -30.0 % | 12 měs.   -57 % | pod 200d průměrem
 
