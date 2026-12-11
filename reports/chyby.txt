@@ -1,3 +1,4 @@
-Dec 11 13:19:11 ubuntu-1gb-hel1-1 python[816423]: 2026-12-11 13:19:11,741 WARNING colony.trends: radar gdelt: 429 -> pauza 60 min
-Dec 11 13:19:11 ubuntu-1gb-hel1-1 python[816423]: 2026-12-11 13:19:11,949 WARNING colony.trends: radar stocktwits: 403 -> pauza 360 min
-Dec 11 13:20:28 ubuntu-1gb-hel1-1 python[816423]: 2026-12-11 13:20:28,576 WARNING colony: clock: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+Dec 11 14:21:20 ubuntu-1gb-hel1-1 python[816423]: 2026-12-11 14:21:20,763 WARNING colony.trends: radar gdelt: 429 -> pauza 60 min
+Dec 11 14:30:09 ubuntu-1gb-hel1-1 python[816423]: 2026-12-11 14:30:09,990 WARNING colony.agent: Lev sell MSFT failed: {"code":50010000,"message":"internal server error occurred"}
+Dec 11 14:31:09 ubuntu-1gb-hel1-1 python[816423]: 2026-12-11 14:31:09,891 WARNING colony.trends: radar google_news: 429 -> pauza 60 min
+Dec 11 14:35:06 ubuntu-1gb-hel1-1 python[816423]: /root/colony/.venv/lib/python3.14/site-packages/pydantic/main.py:520: UserWarning: Pydantic serializer warnings:
