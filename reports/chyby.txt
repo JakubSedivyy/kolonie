@@ -1,2 +1,2 @@
-Dec 11 00:29:34 ubuntu-1gb-hel1-1 python[816423]: 2026-12-11 00:29:34,163 WARNING colony.trends: radar gdelt: 429 -> pauza 60 min
-Dec 11 01:00:24 ubuntu-1gb-hel1-1 python[816423]: 2026-12-11 01:00:24,458 WARNING colony.trends: radar stocktwits: 403 -> pauza 360 min
+Dec 11 01:31:19 ubuntu-1gb-hel1-1 python[816423]: 2026-12-11 01:31:19,738 WARNING colony.trends: radar gdelt: 429 -> pauza 60 min
+Dec 11 02:02:06 ubuntu-1gb-hel1-1 python[816423]: 2026-12-11 02:02:06,055 WARNING colony.trends: radar google_news: 429 -> pauza 60 min
