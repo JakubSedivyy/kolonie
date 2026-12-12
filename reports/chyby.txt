@@ -1,3 +1,2 @@
-Dec 12 06:56:38 ubuntu-1gb-hel1-1 python[816423]: 2026-12-12 06:56:38,807 WARNING colony.grok: grok: neplatný XAI_API_KEY - pauza 6 h (oprav klíč v .env na serveru): HTTP 400: {"code":"invalid-argument","error":"Incorrect API key provided. You can obtain an API key from https://console.x.ai."}
-Dec 12 07:06:49 ubuntu-1gb-hel1-1 python[816423]: 2026-12-12 07:06:49,968 WARNING colony.trends: radar gdelt: 429 -> pauza 60 min
-Dec 12 07:38:07 ubuntu-1gb-hel1-1 python[816423]: 2026-12-12 07:38:07,838 WARNING colony.trends: radar stocktwits: 403 -> pauza 360 min
+Dec 12 08:18:50 ubuntu-1gb-hel1-1 python[816423]: 2026-12-12 08:18:50,749 WARNING colony.trends: radar gdelt: 429 -> pauza 60 min
+Dec 12 08:20:07 ubuntu-1gb-hel1-1 python[816423]: 2026-12-12 08:20:07,082 WARNING colony: clock: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
