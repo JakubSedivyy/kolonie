@@ -44,36 +44,35 @@ Portfolio [ALIVE] $46920.76 (-6.16 %) | obchodů 9, úspěšnost 44 %, PF 0.55, 
    2026-12-02T14:40 VGIT: -17.60 $ (-0.6 %) přestavba portfolia: už v něm nemá místo
    2026-12-02T14:40 XLRE: +0.74 $ (+0.2 %) přestavba portfolia: už v něm nemá místo
 
-Stín Opatrný [ALIVE] $862.05 (-13.80 %) | obchodů 23, úspěšnost 17 %, PF 0.25, max propad 14.4 %, poplatky $6.5
-   SHORT WIF/USD: prodáno za 0.111859, teď 0.1128 (-0.8 %) - sestupný trend, -3.5 % za 24 h · paměť: podobné obchody -1.0 % -> sázk
+Stín Opatrný [ALIVE] $862.67 (-13.73 %) | obchodů 23, úspěšnost 17 %, PF 0.25, max propad 14.4 %, poplatky $6.5
+   SHORT WIF/USD: prodáno za 0.111859, teď 0.11248 (-0.6 %) - sestupný trend, -3.5 % za 24 h · paměť: podobné obchody -1.0 % -> sázk
    2026-12-09T22:00 WIF/USD: -1.88 $ (-0.9 %) stop-loss
    2026-12-10T08:00 WIF/USD: -10.39 $ (-4.7 %) stop-loss
    2026-12-11T09:00 BAT/USD: +11.24 $ (+5.1 %) časový limit
    2026-12-12T21:20 AAVE/USD: -5.18 $ (-2.4 %) stop-loss
    2026-12-13T04:00 GRT/USD: -5.94 $ (-2.6 %) stop-loss
 
-Stín Rychlý [ALIVE] $824.89 (-17.51 %) | obchodů 41, úspěšnost 20 %, PF 0.39, max propad 18.3 %, poplatky $11.52
-   SHORT CRV/USD: prodáno za 0.126188, teď 0.126183 (+0.0 %) - sestupný trend, -2.2 % za 24 h
+Stín Rychlý [ALIVE] $825.76 (-17.42 %) | obchodů 41, úspěšnost 20 %, PF 0.39, max propad 18.3 %, poplatky $11.52
+   SHORT CRV/USD: prodáno za 0.126188, teď 0.125657 (+0.4 %) - sestupný trend, -2.2 % za 24 h
    2026-12-11T01:00 PEPE/USD: -7.50 $ (-3.5 %) stop-loss
    2026-12-12T08:00 PEPE/USD: -4.12 $ (-1.9 %) trend se otočil nahoru
    2026-12-12T21:20 AAVE/USD: -5.00 $ (-2.4 %) stop-loss
    2026-12-13T03:00 GRT/USD: -4.82 $ (-2.2 %) časový limit
    2026-12-13T07:00 WIF/USD: -5.74 $ (-2.7 %) stop-loss
 
-Stín Velký [ALIVE] $956.57 (-4.34 %) | obchodů 26, úspěšnost 35 %, PF 0.72, max propad 13.5 %, poplatky $8.33
-   SHORT ADA/USD: prodáno za 0.124583, teď 0.12385 (+0.6 %) - sestupný trend, -2.1 % za 24 h · paměť: podobné obchody -1.0 % -> sázk
+Stín Velký [ALIVE] $956.88 (-4.31 %) | obchodů 26, úspěšnost 35 %, PF 0.72, max propad 13.5 %, poplatky $8.33
+   SHORT ADA/USD: prodáno za 0.124583, teď 0.12369 (+0.7 %) - sestupný trend, -2.1 % za 24 h · paměť: podobné obchody -1.0 % -> sázk
    2026-12-09T15:00 DOT/USD: -8.81 $ (-3.6 %) stop-loss
    2026-12-11T18:00 BCH/USD: -7.18 $ (-3.0 %) stop-loss
    2026-12-11T18:00 LINK/USD: +4.13 $ (+1.7 %) trailing stop
    2026-12-12T15:00 SOL/USD: +5.15 $ (+2.1 %) trailing stop
    2026-12-13T06:00 XRP/USD: -8.06 $ (-3.4 %) trend se otočil nahoru
 
-CELKEM (živí boti) $53404.34 z $57000 (-6.31 %)
+CELKEM (živí boti) $53406.14 z $57000 (-6.31 %)
 HŘBITOV: Orbit ($1001, 2 obch.), Trendy ($996, 12 obch.), Memec ($993, 39 obch.), Vlna ($976, 14 obch.), Šeptač ($999, 0 obch.), Medvěd ($935, 18 obch.), Kapitán ($999, 0 obch.), Degen II ($996, 5 obch.), Lovec ($965, 10 obch.), Stín ($949, 75 obch.), Věštec ($999, 0 obch.)
-SROVNÁNÍ S TRHEM od 2026-11-02 (kdyby se jen drželo): S&P 500 -6.2 %, bitcoin -38.7 %
+SROVNÁNÍ S TRHEM od 2026-11-02 (kdyby se jen drželo): S&P 500 -6.2 %, bitcoin -39.0 %
 
 POSLEDNÍ UDÁLOSTI:
-   2026-12-12T21:28:15+00:00 🔻 Stín Rychlý (simulace) uzavřel short AAVE/USD: -5.00 $ (-2.4 %) - stop-loss
    2026-12-12T21:28:19+00:00 📊 Denní souhrn 12.12. · nálada trhu: neutral
 💀 Orbit: $1000.91 (+0.1 %) · 2 obch. · úspěšnost 50 % · PF 2.33 · ✝ vyřazen na přání Jaku
    2026-12-13T00:00:31+00:00 🛡️ Stín Opatrný: max 25% peněženky v jednom symbolu - nákup WIF/USD zmenšila z $391 na $218
@@ -90,5 +89,6 @@ POSLEDNÍ UDÁLOSTI:
    2026-12-13T17:28:27+00:00 🌡️ Nálada trhu: risk_off → neutral (BTC ↑, S&P ↓)
    2026-12-13T21:15:22+00:00 📊 Denní souhrn 13.12. · nálada trhu: neutral
 💀 Orbit: $1000.91 (+0.1 %) · 2 obch. · úspěšnost 50 % · PF 2.33 · ✝ vyřazen na přání Jaku
+   2026-12-13T22:28:52+00:00 🌡️ Nálada trhu: neutral → risk_off (BTC ↓, S&P ↓)
 
-GROK (radar trendů): Grok odmítl klíč, pauza do 2026-12-13T21:13 - HTTP 400: {"code":"invalid-argument","error":"Incorrect API key provided. You can obtain an API key 
+GROK (radar trendů): Grok odmítl klíč, pauza do 2026-12-14T05:15 - HTTP 400: {"code":"invalid-argument","error":"Incorrect API key provided. You can obtain an API key 
