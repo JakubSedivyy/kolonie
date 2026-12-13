@@ -44,40 +44,38 @@ Portfolio [ALIVE] $46920.76 (-6.16 %) | obchodů 9, úspěšnost 44 %, PF 0.55, 
    2026-12-02T14:40 VGIT: -17.60 $ (-0.6 %) přestavba portfolia: už v něm nemá místo
    2026-12-02T14:40 XLRE: +0.74 $ (+0.2 %) přestavba portfolia: už v něm nemá místo
 
-Stín Opatrný [ALIVE] $865.89 (-13.41 %) | obchodů 22, úspěšnost 18 %, PF 0.25, max propad 13.8 %, poplatky $6.37
-   SHORT GRT/USD: prodáno za 0.0142289, teď 0.0143545 (-0.9 %) - sestupný trend, -2.6 % za 24 h · paměť: podobné obchody -0.8 % -> sázk
-   SHORT WIF/USD: prodáno za 0.111859, teď 0.112785 (-0.8 %) - sestupný trend, -3.5 % za 24 h · paměť: podobné obchody -1.0 % -> sázk
+Stín Opatrný [ALIVE] $861.00 (-13.90 %) | obchodů 22, úspěšnost 18 %, PF 0.25, max propad 14.1 %, poplatky $6.37
+   SHORT GRT/USD: prodáno za 0.0142289, teď 0.014516 (-2.0 %) - sestupný trend, -2.6 % za 24 h · paměť: podobné obchody -0.8 % -> sázk
+   SHORT WIF/USD: prodáno za 0.111859, teď 0.113975 (-1.9 %) - sestupný trend, -3.5 % za 24 h · paměť: podobné obchody -1.0 % -> sázk
    2026-12-09T15:00 LINK/USD: -3.02 $ (-1.4 %) stop-loss
    2026-12-09T22:00 WIF/USD: -1.88 $ (-0.9 %) stop-loss
    2026-12-10T08:00 WIF/USD: -10.39 $ (-4.7 %) stop-loss
    2026-12-11T09:00 BAT/USD: +11.24 $ (+5.1 %) časový limit
    2026-12-12T21:20 AAVE/USD: -5.18 $ (-2.4 %) stop-loss
 
-Stín Rychlý [ALIVE] $832.24 (-16.78 %) | obchodů 39, úspěšnost 21 %, PF 0.40, max propad 17.7 %, poplatky $11.27
-   SHORT GRT/USD: prodáno za 0.0142289, teď 0.0143545 (-0.9 %) - sestupný trend, -2.6 % za 24 h
-   SHORT WIF/USD: prodáno za 0.112299, teď 0.112785 (-0.4 %) - sestupný trend, -2.1 % za 24 h
-   SHORT CRV/USD: prodáno za 0.126188, teď 0.126258 (-0.1 %) - sestupný trend, -2.2 % za 24 h
-   2026-12-09T22:00 WIF/USD: -2.49 $ (-1.1 %) stop-loss
+Stín Rychlý [ALIVE] $826.95 (-17.30 %) | obchodů 40, úspěšnost 20 %, PF 0.40, max propad 17.9 %, poplatky $11.4
+   SHORT WIF/USD: prodáno za 0.112299, teď 0.113975 (-1.5 %) - sestupný trend, -2.1 % za 24 h
+   SHORT CRV/USD: prodáno za 0.126188, teď 0.12643 (-0.2 %) - sestupný trend, -2.2 % za 24 h
    2026-12-10T05:00 WIF/USD: -5.86 $ (-2.7 %) stop-loss
    2026-12-11T01:00 PEPE/USD: -7.50 $ (-3.5 %) stop-loss
    2026-12-12T08:00 PEPE/USD: -4.12 $ (-1.9 %) trend se otočil nahoru
    2026-12-12T21:20 AAVE/USD: -5.00 $ (-2.4 %) stop-loss
+   2026-12-13T03:00 GRT/USD: -4.82 $ (-2.2 %) časový limit
 
-Stín Velký [ALIVE] $959.64 (-4.04 %) | obchodů 25, úspěšnost 36 %, PF 0.76, max propad 13.4 %, poplatky $8.19
-   SHORT ADA/USD: prodáno za 0.124583, teď 0.12386 (+0.6 %) - sestupný trend, -2.1 % za 24 h · paměť: podobné obchody -1.0 % -> sázk
-   SHORT XRP/USD: prodáno za 0.766077, teď 0.781651 (-2.0 %) - sestupný trend, -3.6 % za 24 h · paměť: podobné obchody -0.5 % -> sázk
+Stín Velký [ALIVE] $959.32 (-4.07 %) | obchodů 25, úspěšnost 36 %, PF 0.76, max propad 13.4 %, poplatky $8.19
+   SHORT ADA/USD: prodáno za 0.124583, teď 0.12411 (+0.4 %) - sestupný trend, -2.1 % za 24 h · paměť: podobné obchody -1.0 % -> sázk
+   SHORT XRP/USD: prodáno za 0.766077, teď 0.78111 (-2.0 %) - sestupný trend, -3.6 % za 24 h · paměť: podobné obchody -0.5 % -> sázk
    2026-12-09T13:00 LINK/USD: -1.05 $ (-0.4 %) stop-loss
    2026-12-09T15:00 DOT/USD: -8.81 $ (-3.6 %) stop-loss
    2026-12-11T18:00 BCH/USD: -7.18 $ (-3.0 %) stop-loss
    2026-12-11T18:00 LINK/USD: +4.13 $ (+1.7 %) trailing stop
    2026-12-12T15:00 SOL/USD: +5.15 $ (+2.1 %) trailing stop
 
-CELKEM (živí boti) $53418.60 z $57000 (-6.28 %)
+CELKEM (živí boti) $53408.10 z $57000 (-6.30 %)
 HŘBITOV: Orbit ($1001, 2 obch.), Trendy ($996, 12 obch.), Memec ($993, 39 obch.), Vlna ($976, 14 obch.), Šeptač ($999, 0 obch.), Medvěd ($935, 18 obch.), Kapitán ($999, 0 obch.), Degen II ($996, 5 obch.), Lovec ($965, 10 obch.), Stín ($949, 75 obch.), Věštec ($999, 0 obch.)
-SROVNÁNÍ S TRHEM od 2026-11-02 (kdyby se jen drželo): S&P 500 -6.2 %, bitcoin -38.9 %
+SROVNÁNÍ S TRHEM od 2026-11-02 (kdyby se jen drželo): S&P 500 -6.2 %, bitcoin -38.8 %
 
 POSLEDNÍ UDÁLOSTI:
-   2026-12-12T02:00:58+00:00 🛡️ Stín Rychlý: max 25% peněženky v jednom symbolu - nákup GRT/USD zmenšila z $287 na $217
    2026-12-12T02:00:58+00:00 🐻 Stín Rychlý (simulace) otevřel short GRT/USD za $217 @ 0.014236, stop 0.0148054 - sestupný trend, -2.6 % za 24 h
    2026-12-12T02:00:58+00:00 🛡️ Stín Rychlý: max 25% peněženky v jednom symbolu - nákup PEPE/USD zmenšila z $286 na $217
    2026-12-12T02:00:58+00:00 🐻 Stín Rychlý (simulace) otevřel short PEPE/USD za $217 @ 3.585e-06, stop 3.7284e-06 - sestupný trend, -2.6 % za 24 h
@@ -93,5 +91,6 @@ POSLEDNÍ UDÁLOSTI:
    2026-12-13T00:00:31+00:00 🐻 Stín Opatrný (simulace) otevřel short WIF/USD za $218 @ 0.111915, stop 0.116392 - sestupný trend, -3.5 % za 24 h · paměť: podobné ob
    2026-12-13T00:00:42+00:00 🛡️ Stín Rychlý: max 25% peněženky v jednom symbolu - nákup CRV/USD zmenšila z $276 na $209
    2026-12-13T00:00:42+00:00 🐻 Stín Rychlý (simulace) otevřel short CRV/USD za $209 @ 0.126251, stop 0.131301 - sestupný trend, -2.2 % za 24 h
+   2026-12-13T03:00:39+00:00 🔻 Stín Rychlý (simulace) uzavřel short GRT/USD: -4.82 $ (-2.2 %) - časový limit
 
 GROK (radar trendů): Grok odmítl klíč, pauza do 2026-12-13T05:05 - HTTP 400: {"code":"invalid-argument","error":"Incorrect API key provided. You can obtain an API key 
