@@ -24,12 +24,12 @@ Kopírák-Akre: SEC nedostupné (SEC said 403 Forbidden for https://data.sec.gov
   2. export SEC_USER_AGENT="Your Name you@example.com"
   3. pass --user-agent "Your Name you@example.com") - vynechán, zkusí se zítra
 
-VÍCELETÝ TEST 2021-12-12..2026-12-06 (po čtvrtletích; rozhoduje poctivé přehrání - nastavení vybrané jen z minulosti) | dokončen 2026-12-06
-Stín    NEPROŠEL ❌ | poctivě -100.0 % (v plusu 0/16 čtvrtletí s obchody) | nejodolnější {'atr_mult': 2.0} v plusu 1/20, 3670 obch.
-        čtvrtletí %: -8 +8 -34 -21 -44 -90 -31 -31 -28 -35 -30 -45 -66 -72 -48 -40 -87 -47 -33 -24
-Stín Opatrný NEPROŠEL ❌ | poctivě -100.0 % (v plusu 0/16 čtvrtletí s obchody) | nejodolnější {} v plusu 1/20, 2349 obch.
-        čtvrtletí %: -5 +10 -26 -24 -27 -84 -21 -30 -20 -36 -25 -30 -19 -50 -38 -28 -77 -38 -28 -22
-Stín Rychlý NEPROŠEL ❌ | poctivě -100.0 % (v plusu 0/16 čtvrtletí s obchody) | nejodolnější {} v plusu 1/20, 4691 obch.
-        čtvrtletí %: -4 +1 -28 -21 -38 -92 -41 -36 -31 -35 -27 -49 -67 -76 -47 -46 -89 -51 -38 -29
-Stín Velký NEPROŠEL ❌ | poctivě -100.0 % (v plusu 0/16 čtvrtletí s obchody) | nejodolnější {} v plusu 1/20, 2676 obch.
-        čtvrtletí %: -17 +28 -15 -7 -38 -70 -25 -26 -20 -55 -28 -38 -50 -54 -36 -30 -68 -17 -8 -7
+VÍCELETÝ TEST 2021-12-19..2026-12-13 (po čtvrtletích; rozhoduje poctivé přehrání - nastavení vybrané jen z minulosti) | dokončen 2026-12-13
+Stín    NEPROŠEL ❌ | poctivě -100.0 % (v plusu 0/16 čtvrtletí s obchody) | nejodolnější {'atr_mult': 2.0} v plusu 1/20, 3724 obch.
+        čtvrtletí %: -9 +16 -43 -7 -58 -94 -23 -33 -25 -35 -22 -40 -73 -57 -51 -57 -83 -50 -25 -31
+Stín Opatrný NEPROŠEL ❌ | poctivě -100.0 % (v plusu 0/16 čtvrtletí s obchody) | nejodolnější {} v plusu 1/20, 2366 obch.
+        čtvrtletí %: -0 +21 -36 -7 -48 -86 -23 -28 -25 -30 -17 -26 -48 -47 -42 -39 -68 -47 -25 -35
+Stín Rychlý NEPROŠEL ❌ | poctivě -100.0 % (v plusu 0/16 čtvrtletí s obchody) | nejodolnější {} v plusu 1/20, 4728 obch.
+        čtvrtletí %: -8 +13 -47 -1 -59 -94 -36 -36 -37 -40 -18 -43 -79 -64 -53 -58 -87 -50 -35 -33
+Stín Velký NEPROŠEL ❌ | poctivě -100.0 % (v plusu 0/16 čtvrtletí s obchody) | nejodolnější {} v plusu 2/20, 2715 obch.
+        čtvrtletí %: -14 +42 -21 +15 -49 -77 -18 -27 -31 -61 -25 -41 -62 -48 -36 -42 -64 -19 -10 -14
