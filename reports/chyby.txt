@@ -1,2 +1,3 @@
-Dec 14 12:45:13 ubuntu-1gb-hel1-1 python[889228]: 2026-12-14 12:45:13,850 WARNING colony.trends: radar stocktwits: 403 -> pauza 360 min
-Dec 14 13:05:26 ubuntu-1gb-hel1-1 python[889228]: 2026-12-14 13:05:26,608 WARNING colony.trends: radar gdelt: 429 -> pauza 60 min
+Dec 14 14:06:24 ubuntu-1gb-hel1-1 python[889228]: 2026-12-14 14:06:24,990 WARNING colony.trends: radar gdelt: 429 -> pauza 60 min
+Dec 14 14:31:55 ubuntu-1gb-hel1-1 python[889228]: 2026-12-14 14:31:55,861 WARNING colony.broker: order 84871145-3d8d-426a-959e-a093b3f467e1 IBIT nevyplněn do 30s -> zrušen, vyplněno 0.0 ks (OrderStatus.CANCELED)
+Dec 14 14:31:55 ubuntu-1gb-hel1-1 python[889228]: 2026-12-14 14:31:55,863 WARNING colony: Spořič: nákup neprošel, zkusím znovu za 10 min (pokus 1/3)
