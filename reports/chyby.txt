@@ -1,3 +1,1 @@
-Dec 14 14:35:28 ubuntu-1gb-hel1-1 python[889228]: /root/colony/.venv/lib/python3.14/site-packages/pydantic/main.py:520: UserWarning: Pydantic serializer warnings:
-Dec 14 14:37:01 ubuntu-1gb-hel1-1 python[889228]: 2026-12-14 14:37:01,192 WARNING colony.grok: grok: neplatný XAI_API_KEY - pauza 6 h (oprav klíč v .env na serveru): HTTP 400: {"code":"invalid-argument","error":"Incorrect API key provided. You can obtain an API key from https://console.x.ai."}
-Dec 14 15:07:45 ubuntu-1gb-hel1-1 python[889228]: 2026-12-14 15:07:45,834 WARNING colony.trends: radar gdelt: 429 -> pauza 60 min
+Dec 14 16:09:14 ubuntu-1gb-hel1-1 python[889228]: 2026-12-14 16:09:14,117 WARNING colony.trends: radar gdelt: 429 -> pauza 60 min
