@@ -58,21 +58,19 @@ Stín Rychlý [ALIVE] $825.50 (-17.45 %) | obchodů 42, úspěšnost 21 %, PF 0.
    2026-12-13T07:00 WIF/USD: -5.74 $ (-2.7 %) stop-loss
    2026-12-14T00:00 CRV/USD: +0.54 $ (+0.3 %) časový limit
 
-Stín Velký [ALIVE] $953.22 (-4.68 %) | obchodů 26, úspěšnost 35 %, PF 0.72, max propad 13.6 %, poplatky $8.33
-   SHORT ADA/USD: prodáno za 0.124583, teď 0.125542 (-0.8 %) - sestupný trend, -2.1 % za 24 h · paměť: podobné obchody -1.0 % -> sázk
+Stín Velký [ALIVE] $953.35 (-4.67 %) | obchodů 26, úspěšnost 35 %, PF 0.72, max propad 13.6 %, poplatky $8.33
+   SHORT ADA/USD: prodáno za 0.124583, teď 0.125479 (-0.7 %) - sestupný trend, -2.1 % za 24 h · paměť: podobné obchody -1.0 % -> sázk
    2026-12-09T15:00 DOT/USD: -8.81 $ (-3.6 %) stop-loss
    2026-12-11T18:00 BCH/USD: -7.18 $ (-3.0 %) stop-loss
    2026-12-11T18:00 LINK/USD: +4.13 $ (+1.7 %) trailing stop
    2026-12-12T15:00 SOL/USD: +5.15 $ (+2.1 %) trailing stop
    2026-12-13T06:00 XRP/USD: -8.06 $ (-3.4 %) trend se otočil nahoru
 
-CELKEM (živí boti) $53394.41 z $57000 (-6.33 %)
+CELKEM (živí boti) $53394.54 z $57000 (-6.33 %)
 HŘBITOV: Orbit ($1001, 2 obch.), Trendy ($996, 12 obch.), Memec ($993, 39 obch.), Vlna ($976, 14 obch.), Šeptač ($999, 0 obch.), Medvěd ($935, 18 obch.), Kapitán ($999, 0 obch.), Degen II ($996, 5 obch.), Lovec ($965, 10 obch.), Stín ($949, 75 obch.), Věštec ($999, 0 obch.)
-SROVNÁNÍ S TRHEM od 2026-11-02 (kdyby se jen drželo): S&P 500 -6.2 %, bitcoin -39.5 %
+SROVNÁNÍ S TRHEM od 2026-11-02 (kdyby se jen drželo): S&P 500 -6.2 %, bitcoin -39.3 %
 
 POSLEDNÍ UDÁLOSTI:
-   2026-12-13T03:00:39+00:00 🔻 Stín Rychlý (simulace) uzavřel short GRT/USD: -4.82 $ (-2.2 %) - časový limit
-   2026-12-13T04:00:30+00:00 🔻 Stín Opatrný (simulace) uzavřel short GRT/USD: -5.94 $ (-2.6 %) - stop-loss
    2026-12-13T06:00:43+00:00 🔻 Stín Velký (simulace) uzavřel short XRP/USD: -8.06 $ (-3.4 %) - trend se otočil nahoru
    2026-12-13T07:00:40+00:00 🔻 Stín Rychlý (simulace) uzavřel short WIF/USD: -5.74 $ (-2.7 %) - stop-loss
    2026-12-13T12:28:22+00:00 🌡️ Nálada trhu: neutral → risk_off (BTC ↓, S&P ↓)
@@ -87,5 +85,7 @@ POSLEDNÍ UDÁLOSTI:
    2026-12-14T00:28:52+00:00 🌡️ Nálada trhu: risk_off → neutral (BTC ↑, S&P ↓)
    2026-12-14T01:28:52+00:00 🌡️ Nálada trhu: neutral → risk_off (BTC ↓, S&P ↓)
    2026-12-14T06:00:31+00:00 🔻 Stín Opatrný (simulace) uzavřel short WIF/USD: -8.85 $ (-4.1 %) - stop-loss
+   2026-12-14T06:36:03+00:00 🐣 Kolonie startuje (papírový účet). Boti: Orbit, Trendy, Memec, Vlna, Šeptač, Medvěd, Kapitán, Kompas, Lev, Sokol, Spořič, Portfolio, 
+   2026-12-14T06:36:05+00:00 🌡️ Nálada trhu: neutral → risk_off (BTC ↓, S&P ↓)
 
-GROK (radar trendů): Grok odmítl klíč, pauza do 2026-12-14T05:15 - HTTP 400: {"code":"invalid-argument","error":"Incorrect API key provided. You can obtain an API key 
+GROK (radar trendů): Grok odmítl klíč, pauza do 2026-12-14T12:36 - HTTP 400: {"code":"invalid-argument","error":"Incorrect API key provided. You can obtain an API key 
