@@ -58,19 +58,19 @@ Stín Rychlý [ALIVE] $825.50 (-17.45 %) | obchodů 42, úspěšnost 21 %, PF 0.
    2026-12-13T07:00 WIF/USD: -5.74 $ (-2.7 %) stop-loss
    2026-12-14T00:00 CRV/USD: +0.54 $ (+0.3 %) časový limit
 
-Stín Velký [ALIVE] $973.26 (-2.67 %) | obchodů 27, úspěšnost 37 %, PF 0.78, max propad 13.6 %, poplatky $8.91
-   SHORT BTC/USD: prodáno za 47286, teď 46352.4 (+2.0 %) - sestupný trend, -2.7 % za 24 h
-   SHORT AVAX/USD: prodáno za 5.71164, teď 5.617 (+1.7 %) - sestupný trend, -2.2 % za 24 h
-   SHORT BCH/USD: prodáno za 182.808, teď 182.53 (+0.2 %) - sestupný trend, -2.5 % za 24 h · paměť: podobné obchody -0.9 % -> sázk
+Stín Velký [ALIVE] $986.65 (-1.33 %) | obchodů 27, úspěšnost 37 %, PF 0.78, max propad 13.6 %, poplatky $8.91
+   SHORT BTC/USD: prodáno za 47286, teď 45290.5 (+4.2 %) - sestupný trend, -2.7 % za 24 h
+   SHORT AVAX/USD: prodáno za 5.71164, teď 5.5095 (+3.5 %) - sestupný trend, -2.2 % za 24 h
+   SHORT BCH/USD: prodáno za 182.808, teď 179.845 (+1.6 %) - sestupný trend, -2.5 % za 24 h · paměť: podobné obchody -0.9 % -> sázk
    2026-12-11T18:00 BCH/USD: -7.18 $ (-3.0 %) stop-loss
    2026-12-11T18:00 LINK/USD: +4.13 $ (+1.7 %) trailing stop
    2026-12-12T15:00 SOL/USD: +5.15 $ (+2.1 %) trailing stop
    2026-12-13T06:00 XRP/USD: -8.06 $ (-3.4 %) trend se otočil nahoru
    2026-12-14T21:00 ADA/USD: +9.44 $ (+3.9 %) časový limit
 
-CELKEM (živí boti) $52811.88 z $57000 (-7.35 %)
+CELKEM (živí boti) $52825.27 z $57000 (-7.32 %)
 HŘBITOV: Orbit ($1001, 2 obch.), Trendy ($996, 12 obch.), Memec ($993, 39 obch.), Vlna ($976, 14 obch.), Šeptač ($999, 0 obch.), Medvěd ($935, 18 obch.), Kapitán ($999, 0 obch.), Degen II ($996, 5 obch.), Lovec ($965, 10 obch.), Stín ($949, 75 obch.), Věštec ($999, 0 obch.)
-SROVNÁNÍ S TRHEM od 2026-11-02 (kdyby se jen drželo): S&P 500 -7.3 %, bitcoin -41.6 %
+SROVNÁNÍ S TRHEM od 2026-11-02 (kdyby se jen drželo): S&P 500 -7.3 %, bitcoin -41.7 %
 
 POSLEDNÍ UDÁLOSTI:
    2026-12-14T00:28:52+00:00 🌡️ Nálada trhu: risk_off → neutral (BTC ↑, S&P ↓)
