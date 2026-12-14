@@ -1,5 +1,5 @@
 KRONIKA - posledních 7 dní (archiv od začátku: state/kronika.db)
-Celkem zapsáno: 1391 signálů, 279 obchodů, 1012 hodinových snímků radaru, 1055 událostí
+Celkem zapsáno: 1392 signálů, 280 obchodů, 1013 hodinových snímků radaru, 1057 událostí
 
 NEKOUPENÉ SIGNÁLY A JAK BY DOPADLY (stínové obchody):
   Stín Opatrný | plno pozic                                    |  19x, vyhrálo by 4, průměr -2.9 %
@@ -11,9 +11,10 @@ NEKOUPENÉ SIGNÁLY A JAK BY DOPADLY (stínové obchody):
   Stín Velký | plno pozic                                    |   6x, vyhrálo by 1, průměr -2.2 %
 
 UZAVŘENÉ OBCHODY:
+  Lev       |   1 obchodů, 0 výher, průměr -15.8 %, celkem -29.93 $
   Stín Opatrný |  10 obchodů, 2 výher, průměr -1.8 %, celkem -39.80 $
   Stín Rychlý |  18 obchodů, 2 výher, průměr -2.2 %, celkem -88.49 $
   Stín Velký |   9 obchodů, 2 výher, průměr -1.9 %, celkem -40.80 $
 
 NEJČASTĚJŠÍ COINY NA RADARU:
-  BTC (168h), CATE (124h), PENGU (111h), ETH (87h), SOL (77h), STRK (70h), TOSHI (70h), XRP (61h), PUNCH (56h), BTW (50h), HYPE (41h), SUI (40h), PONS (40h), ZEC (35h), STONK (35h), ENA (34h), ZETA (33h), EVAA (32h), TRUMP (29h), KEYCAT (29h)
+  BTC (168h), CATE (123h), PENGU (111h), ETH (87h), SOL (78h), TOSHI (71h), STRK (69h), XRP (60h), PUNCH (56h), BTW (50h), HYPE (41h), SUI (40h), PONS (40h), ZEC (35h), STONK (35h), ENA (34h), ZETA (33h), EVAA (32h), KEYCAT (30h), TRUMP (28h)
