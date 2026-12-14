@@ -44,8 +44,8 @@ Portfolio [ALIVE] $46920.71 (-6.16 %) | obchodů 9, úspěšnost 44 %, PF 0.55, 
    2026-12-02T14:40 VGIT: -17.60 $ (-0.6 %) přestavba portfolia: už v něm nemá místo
    2026-12-02T14:40 XLRE: +0.74 $ (+0.2 %) přestavba portfolia: už v něm nemá místo
 
-Stín Opatrný [ALIVE] $858.42 (-14.16 %) | obchodů 23, úspěšnost 17 %, PF 0.25, max propad 14.4 %, poplatky $6.5
-   SHORT WIF/USD: prodáno za 0.111859, teď 0.114637 (-2.5 %) - sestupný trend, -3.5 % za 24 h · paměť: podobné obchody -1.0 % -> sázk
+Stín Opatrný [ALIVE] $856.55 (-14.35 %) | obchodů 23, úspěšnost 17 %, PF 0.25, max propad 14.5 %, poplatky $6.5
+   SHORT WIF/USD: prodáno za 0.111859, teď 0.1156 (-3.3 %) - sestupný trend, -3.5 % za 24 h · paměť: podobné obchody -1.0 % -> sázk
    2026-12-09T22:00 WIF/USD: -1.88 $ (-0.9 %) stop-loss
    2026-12-10T08:00 WIF/USD: -10.39 $ (-4.7 %) stop-loss
    2026-12-11T09:00 BAT/USD: +11.24 $ (+5.1 %) časový limit
@@ -59,15 +59,15 @@ Stín Rychlý [ALIVE] $825.50 (-17.45 %) | obchodů 42, úspěšnost 21 %, PF 0.
    2026-12-13T07:00 WIF/USD: -5.74 $ (-2.7 %) stop-loss
    2026-12-14T00:00 CRV/USD: +0.54 $ (+0.3 %) časový limit
 
-Stín Velký [ALIVE] $954.36 (-4.56 %) | obchodů 26, úspěšnost 35 %, PF 0.72, max propad 13.6 %, poplatky $8.33
-   SHORT ADA/USD: prodáno za 0.124583, teď 0.12496 (-0.3 %) - sestupný trend, -2.1 % za 24 h · paměť: podobné obchody -1.0 % -> sázk
+Stín Velký [ALIVE] $954.17 (-4.58 %) | obchodů 26, úspěšnost 35 %, PF 0.72, max propad 13.6 %, poplatky $8.33
+   SHORT ADA/USD: prodáno za 0.124583, teď 0.125058 (-0.4 %) - sestupný trend, -2.1 % za 24 h · paměť: podobné obchody -1.0 % -> sázk
    2026-12-09T15:00 DOT/USD: -8.81 $ (-3.6 %) stop-loss
    2026-12-11T18:00 BCH/USD: -7.18 $ (-3.0 %) stop-loss
    2026-12-11T18:00 LINK/USD: +4.13 $ (+1.7 %) trailing stop
    2026-12-12T15:00 SOL/USD: +5.15 $ (+2.1 %) trailing stop
    2026-12-13T06:00 XRP/USD: -8.06 $ (-3.4 %) trend se otočil nahoru
 
-CELKEM (živí boti) $53398.86 z $57000 (-6.32 %)
+CELKEM (živí boti) $53396.80 z $57000 (-6.32 %)
 HŘBITOV: Orbit ($1001, 2 obch.), Trendy ($996, 12 obch.), Memec ($993, 39 obch.), Vlna ($976, 14 obch.), Šeptač ($999, 0 obch.), Medvěd ($935, 18 obch.), Kapitán ($999, 0 obch.), Degen II ($996, 5 obch.), Lovec ($965, 10 obch.), Stín ($949, 75 obch.), Věštec ($999, 0 obch.)
 SROVNÁNÍ S TRHEM od 2026-11-02 (kdyby se jen drželo): S&P 500 -6.2 %, bitcoin -39.6 %
 
