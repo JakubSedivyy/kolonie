@@ -59,19 +59,19 @@ Stín Rychlý [ALIVE] $825.45 (-17.46 %) | obchodů 42, úspěšnost 21 %, PF 0.
    2026-12-13T07:00 WIF/USD: -5.74 $ (-2.7 %) stop-loss
    2026-12-14T00:00 CRV/USD: +0.54 $ (+0.3 %) časový limit
 
-Stín Velký [ALIVE] $975.64 (-2.44 %) | obchodů 29, úspěšnost 41 %, PF 0.86, max propad 13.6 %, poplatky $9.5
-   SHORT BCH/USD: prodáno za 182.808, teď 181.335 (+0.8 %) - sestupný trend, -2.5 % za 24 h · paměť: podobné obchody -0.9 % -> sázk
-   SHORT ETH/USD: prodáno za 1384.93, teď 1397.69 (-0.9 %) - sestupný trend, -4.6 % za 24 h · paměť: podobné obchody +1.0 % -> sázk
-   SHORT BTC/USD: prodáno za 45150.1, teď 45172.7 (-0.1 %) - sestupný trend, -2.5 % za 24 h
+Stín Velký [ALIVE] $976.73 (-2.33 %) | obchodů 29, úspěšnost 41 %, PF 0.86, max propad 13.6 %, poplatky $9.5
+   SHORT BCH/USD: prodáno za 182.808, teď 180.7 (+1.2 %) - sestupný trend, -2.5 % za 24 h · paměť: podobné obchody -0.9 % -> sázk
+   SHORT ETH/USD: prodáno za 1384.93, teď 1401.14 (-1.2 %) - sestupný trend, -4.6 % za 24 h · paměť: podobné obchody +1.0 % -> sázk
+   SHORT BTC/USD: prodáno za 45150.1, teď 45012.7 (+0.3 %) - sestupný trend, -2.5 % za 24 h
    2026-12-12T15:00 SOL/USD: +5.15 $ (+2.1 %) trailing stop
    2026-12-13T06:00 XRP/USD: -8.06 $ (-3.4 %) trend se otočil nahoru
    2026-12-14T21:00 ADA/USD: +9.44 $ (+3.9 %) časový limit
    2026-12-15T12:00 BTC/USD: +9.12 $ (+3.8 %) trailing stop
    2026-12-15T19:00 AVAX/USD: +2.78 $ (+1.2 %) trailing stop
 
-CELKEM (živí boti) $52139.67 z $57000 (-8.53 %)
+CELKEM (živí boti) $52140.76 z $57000 (-8.52 %)
 HŘBITOV: Orbit ($1001, 2 obch.), Trendy ($996, 12 obch.), Memec ($993, 39 obch.), Vlna ($976, 14 obch.), Šeptač ($999, 0 obch.), Medvěd ($935, 18 obch.), Kapitán ($999, 0 obch.), Degen II ($996, 5 obch.), Lovec ($965, 10 obch.), Stín ($949, 75 obch.), Věštec ($999, 0 obch.)
-SROVNÁNÍ S TRHEM od 2026-11-02 (kdyby se jen drželo): S&P 500 -8.4 %, bitcoin -42.1 %
+SROVNÁNÍ S TRHEM od 2026-11-02 (kdyby se jen drželo): S&P 500 -8.4 %, bitcoin -42.3 %
 
 POSLEDNÍ UDÁLOSTI:
    2026-12-14T21:01:11+00:00 🐻 Stín Velký (simulace) otevřel short BCH/USD za $242 @ 182.899, stop 190.215 - sestupný trend, -2.5 % za 24 h · paměť: podobné obchod
