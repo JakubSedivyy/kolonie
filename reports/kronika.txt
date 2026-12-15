@@ -1,11 +1,11 @@
 KRONIKA - posledních 7 dní (archiv od začátku: state/kronika.db)
-Celkem zapsáno: 1450 signálů, 281 obchodů, 1033 hodinových snímků radaru, 1063 událostí
+Celkem zapsáno: 1462 signálů, 281 obchodů, 1034 hodinových snímků radaru, 1063 událostí
 
 NEKOUPENÉ SIGNÁLY A JAK BY DOPADLY (stínové obchody):
   Stín Opatrný | paměť: když nálada trhu = risk_off            |  19x, vyhrálo by 5, průměr -3.0 %
   Stín Opatrný | plno pozic                                    |  14x, vyhrálo by 2, průměr -3.7 %
   Stín Opatrný | paměť: když coin = CRV/USD                    |   2x, vyhrálo by 2, průměr +4.6 %
-  Stín Rychlý | paměť: když nálada trhu = risk_off            |  29x, vyhrálo by 14, průměr -0.2 %
+  Stín Rychlý | paměť: když nálada trhu = risk_off            |  30x, vyhrálo by 15, průměr +0.0 %
   Stín Rychlý | plno pozic                                    |  13x, vyhrálo by 1, průměr -3.5 %
   Stín Rychlý | paměť: když denní doba = večer (18-24 UTC)    |  11x, vyhrálo by 3, průměr -3.4 %
   Stín Velký | plno pozic                                    |   6x, vyhrálo by 1, průměr -2.2 %
