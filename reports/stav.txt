@@ -58,19 +58,19 @@ Stín Rychlý [ALIVE] $825.45 (-17.46 %) | obchodů 42, úspěšnost 21 %, PF 0.
    2026-12-13T07:00 WIF/USD: -5.74 $ (-2.7 %) stop-loss
    2026-12-14T00:00 CRV/USD: +0.54 $ (+0.3 %) časový limit
 
-Stín Velký [ALIVE] $1000.38 (+0.04 %) | obchodů 27, úspěšnost 37 %, PF 0.78, max propad 13.6 %, poplatky $8.91
-   SHORT BTC/USD: prodáno za 47286, teď 43655.5 (+7.7 %) - sestupný trend, -2.7 % za 24 h
-   SHORT AVAX/USD: prodáno za 5.71164, teď 5.449 (+4.6 %) - sestupný trend, -2.2 % za 24 h
-   SHORT BCH/USD: prodáno za 182.808, teď 177.57 (+2.9 %) - sestupný trend, -2.5 % za 24 h · paměť: podobné obchody -0.9 % -> sázk
+Stín Velký [ALIVE] $996.70 (-0.33 %) | obchodů 27, úspěšnost 37 %, PF 0.78, max propad 13.6 %, poplatky $8.91
+   SHORT BTC/USD: prodáno za 47286, teď 44096.8 (+6.7 %) - sestupný trend, -2.7 % za 24 h
+   SHORT AVAX/USD: prodáno za 5.71164, teď 5.466 (+4.3 %) - sestupný trend, -2.2 % za 24 h
+   SHORT BCH/USD: prodáno za 182.808, teď 178.133 (+2.6 %) - sestupný trend, -2.5 % za 24 h · paměť: podobné obchody -0.9 % -> sázk
    2026-12-11T18:00 BCH/USD: -7.18 $ (-3.0 %) stop-loss
    2026-12-11T18:00 LINK/USD: +4.13 $ (+1.7 %) trailing stop
    2026-12-12T15:00 SOL/USD: +5.15 $ (+2.1 %) trailing stop
    2026-12-13T06:00 XRP/USD: -8.06 $ (-3.4 %) trend se otočil nahoru
    2026-12-14T21:00 ADA/USD: +9.44 $ (+3.9 %) časový limit
 
-CELKEM (živí boti) $52838.65 z $57000 (-7.30 %)
+CELKEM (živí boti) $52834.97 z $57000 (-7.31 %)
 HŘBITOV: Orbit ($1001, 2 obch.), Trendy ($996, 12 obch.), Memec ($993, 39 obch.), Vlna ($976, 14 obch.), Šeptač ($999, 0 obch.), Medvěd ($935, 18 obch.), Kapitán ($999, 0 obch.), Degen II ($996, 5 obch.), Lovec ($965, 10 obch.), Stín ($949, 75 obch.), Věštec ($999, 0 obch.)
-SROVNÁNÍ S TRHEM od 2026-11-02 (kdyby se jen drželo): S&P 500 -7.3 %, bitcoin -43.7 %
+SROVNÁNÍ S TRHEM od 2026-11-02 (kdyby se jen drželo): S&P 500 -7.3 %, bitcoin -43.6 %
 
 POSLEDNÍ UDÁLOSTI:
    2026-12-14T06:00:31+00:00 🔻 Stín Opatrný (simulace) uzavřel short WIF/USD: -8.85 $ (-4.1 %) - stop-loss
