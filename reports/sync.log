@@ -1,10 +1,6 @@
 
 [notice] A new release of pip is available: 26.2.2 -> 26.3
 [notice] To update, run: /root/colony/.venv/bin/python3 -m pip install --upgrade pip
-2026-11-22T16:16:38Z nasazena verze d878741: Poctivý test Lva, nový kandidát Želva, Stín na 5 letech, pravidlo pro nové boty
-
-[notice] A new release of pip is available: 26.2.2 -> 26.3
-[notice] To update, run: /root/colony/.venv/bin/python3 -m pip install --upgrade pip
 2026-11-26T06:58:39Z nasazena verze 76a6ff8: Vyřazený Orbit už ráno nehlásí 'dnes sleduje'
 
 [notice] A new release of pip is available: 26.2.2 -> 26.3
@@ -58,3 +54,7 @@
 [notice] A new release of pip is available: 26.2.2 -> 26.3
 [notice] To update, run: /root/colony/.venv/bin/python3 -m pip install --upgrade pip
 2026-12-08T07:01:16Z nasazena verze 4e480bd: Portfolio: nový týdenní plán se nakoupí ještě týž den
+
+[notice] A new release of pip is available: 26.2.2 -> 26.3.1
+[notice] To update, run: /root/colony/.venv/bin/python3 -m pip install --upgrade pip
+2026-12-15T07:03:29Z nasazena verze 6c6f06d: Kompas: dokoupí, co burza napoprvé nevyplnila
