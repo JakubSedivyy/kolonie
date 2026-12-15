@@ -1880,6 +1880,38 @@ def test_kronika_groups_same_memory_filter():
     assert Kronika.reason_key("plno pozic") == "plno pozic" and Kronika.reason_key("") == "(bez důvodu)"
 
 
+def test_kompas_tops_up_partial_fill():
+    """15. 12. 2026: burza vyplnila Kompasu jen část nákupu (VNQ 1 ks ze 3) a zbytek už nikdy nedokoupil."""
+    from colony.agents.strategies import RotationAgent
+    from colony.agents.base import Entry, Executor
+    from colony.broker import Fill, SimBroker
+    now = datetime(2026, 12, 15, 15, tzinfo=timezone.utc)
+    df = pd.DataFrame({"close": [95.0]})
+    a = RotationAgent()
+    a.targets, a.month = {"VNQ": 0.98 / 3, "DBC": 0.98 / 3}, "2026-12"
+    ex = Executor(SimBroker())
+    ex.broker.buy_usd = lambda s, usd, px, crypto=False: Fill(1.0, px)                # vyplněn jen 1 kus
+    lot = ex.enter(a, "VNQ", 96.0, Entry(stop=81.0, reason="test"), 320.0, now)
+    assert lot.qty == 1 and lot.meta["plan_usd"] == 320.0
+    add = a.topup(df, 0, lot, now)
+    assert add and abs(add[0] - (320.0 - lot.cost)) < 0.01, add
+    ex.broker = SimBroker()
+    assert ex.add(a, "VNQ", 95.0, add[0], now, add[2])
+    assert abs(lot.cost - 320) < 1 and a.topup(df, 0, lot, now) is None               # hotovo, víc nekupuje
+    assert a.topup(pd.DataFrame({"close": [50.0]}), 0, lot, now) is None              # pokles ceny nedokupuje
+    # starší pozice bez uloženého plánu (dnešní stav na serveru): DBC 8 ks za $238
+    dbc = a.wallet.open("DBC", 8.0, 29.77, stop=25.0, now=now)
+    add = a.topup(pd.DataFrame({"close": [28.5]}), 0, dbc, now)
+    assert add and 80 < add[0] < 95, add
+    assert a.topup(pd.DataFrame({"close": [200.0]}), 0, dbc, now) is None             # nestačí ani na celý kus
+    a.targets = {"VNQ": 0.3}
+    assert a.topup(pd.DataFrame({"close": [28.5]}), 0, dbc, now) is None              # už není ve výběru
+    # plně vyplněný nákup se nedokupuje -> dlouhodobý test se nemění
+    b = RotationAgent(); b.targets = {"VTI": 0.98 / 3}
+    full = ex.enter(b, "VTI", 344.0, Entry(stop=290.0, reason="test"), 320.0, now)
+    assert b.topup(pd.DataFrame({"close": [250.0]}), 0, full, now) is None
+
+
 def test_portfolio_research_picks_capital_and_sharing():
     """30. 11. 2026 (Jakub): portfolio má $50 000 a 35 % ve výběru velkých firem (stejným dílem), zbytek pravidla
     ve stejném poměru. Dlouhodobý test výběr vypíná. Stará peněženka s $1000 dostane vklad (výnos se nezkreslí).

@@ -186,6 +186,7 @@ class Executor:
             return None
         # posuň stop/cíl o rozdíl mezi signální cenou a skutečným plněním
         shift = f.price / price
+        meta = dict(meta or {}, plan_usd=round(usd, 2))      # kolik chtěl koupit - burza může vyplnit jen část
         lot = w.open(symbol, f.qty, f.price, stop=e.stop * shift,
                      target=e.target * shift if e.target else None, trail_pct=e.trail_pct,
                      max_hold_min=e.max_hold_min, reason=e.reason, now=now, apply_slippage=self.slip, meta=meta,

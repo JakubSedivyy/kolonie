@@ -668,6 +668,21 @@ class RotationAgent(DailyAgent):
             return "měsíční rotace: už není mezi nejsilnějšími"
         return None
 
+    def topup(self, df, i, lot, now):
+        """15. 12. 2026: dokoupí jen to, co burza napoprvé nevyplnila (VNQ 1 kus ze 3, DBC 8 z 10 -> 35 % peněz
+        leželo ladem). Měří se podle vložených peněz, ne podle ceny - pokles ceny tedy nikdy nedokupuje."""
+        if lot.symbol not in self.targets:
+            return None
+        w = self.wallet
+        plan = lot.meta.get("plan_usd") or w.start * self.targets[lot.symbol]   # starší pozice plán uložený nemají
+        missing = min(plan - lot.cost, w.cash * 0.97)
+        price = float(df["close"].iloc[i])
+        if missing < max(0.15 * plan, 10.0):
+            return None
+        if float(lot.qty).is_integer() and missing < price:      # ETF jen po celých kusech a na další kus to nestačí
+            return None
+        return missing, pd.Timestamp(now).strftime("%Y-%m-%d"), "burza minule vyplnila jen část nákupu"
+
 
 class LeaderAgent(DailyAgent):
     """LEV - velké americké firmy v dlouhodobém trendu (momentum).
