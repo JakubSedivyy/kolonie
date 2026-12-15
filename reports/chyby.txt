@@ -1,2 +1,5 @@
-Dec 15 13:11:14 ubuntu-1gb-hel1-1 python[910278]: 2026-12-15 13:11:14,786 WARNING colony.trends: radar stocktwits: 403 -> pauza 360 min
-Dec 15 13:31:41 ubuntu-1gb-hel1-1 python[910278]: 2026-12-15 13:31:41,438 WARNING colony.trends: radar gdelt: 429 -> pauza 60 min
+Dec 15 14:31:35 ubuntu-1gb-hel1-1 python[910278]: 2026-12-15 14:31:35,541 WARNING colony.broker: order 5ed53697-399f-43c5-bfcf-a74261cd02b8 DBC nevyplněn do 30s -> zrušen, vyplněno 0.0 ks (OrderStatus.CANCELED)
+Dec 15 14:32:13 ubuntu-1gb-hel1-1 python[910278]: 2026-12-15 14:32:13,003 WARNING colony.broker: order b0eccc30-5b6b-4f65-887c-5083bcfb2b08 VNQ nevyplněn do 30s -> zrušen, vyplněno 0.0 ks (OrderStatus.CANCELED)
+Dec 15 14:32:13 ubuntu-1gb-hel1-1 python[910278]: 2026-12-15 14:32:13,004 WARNING colony: Kompas: nákup neprošel, zkusím znovu za 10 min (pokus 1/3)
+Dec 15 14:34:02 ubuntu-1gb-hel1-1 python[910278]: 2026-12-15 14:34:02,219 WARNING colony.trends: radar gdelt: 429 -> pauza 60 min
+Dec 15 14:35:17 ubuntu-1gb-hel1-1 python[910278]: /root/colony/.venv/lib/python3.14/site-packages/pydantic/main.py:520: UserWarning: Pydantic serializer warnings:
