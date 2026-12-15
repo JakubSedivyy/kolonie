@@ -58,19 +58,19 @@ Stín Rychlý [ALIVE] $825.45 (-17.46 %) | obchodů 42, úspěšnost 21 %, PF 0.
    2026-12-13T07:00 WIF/USD: -5.74 $ (-2.7 %) stop-loss
    2026-12-14T00:00 CRV/USD: +0.54 $ (+0.3 %) časový limit
 
-Stín Velký [ALIVE] $986.60 (-1.34 %) | obchodů 28, úspěšnost 39 %, PF 0.84, max propad 13.6 %, poplatky $9.21
-   SHORT AVAX/USD: prodáno za 5.71164, teď 5.508 (+3.6 %) - sestupný trend, -2.2 % za 24 h
-   SHORT BCH/USD: prodáno za 182.808, teď 179.1 (+2.0 %) - sestupný trend, -2.5 % za 24 h · paměť: podobné obchody -0.9 % -> sázk
-   SHORT ETH/USD: prodáno za 1384.93, teď 1385.62 (-0.1 %) - sestupný trend, -4.6 % za 24 h · paměť: podobné obchody +1.0 % -> sázk
+Stín Velký [ALIVE] $976.32 (-2.37 %) | obchodů 28, úspěšnost 39 %, PF 0.84, max propad 13.6 %, poplatky $9.21
+   SHORT AVAX/USD: prodáno za 5.71164, teď 5.58697 (+2.2 %) - sestupný trend, -2.2 % za 24 h
+   SHORT BCH/USD: prodáno za 182.808, teď 182.36 (+0.2 %) - sestupný trend, -2.5 % za 24 h · paměť: podobné obchody -0.9 % -> sázk
+   SHORT ETH/USD: prodáno za 1384.93, teď 1400.59 (-1.1 %) - sestupný trend, -4.6 % za 24 h · paměť: podobné obchody +1.0 % -> sázk
    2026-12-11T18:00 LINK/USD: +4.13 $ (+1.7 %) trailing stop
    2026-12-12T15:00 SOL/USD: +5.15 $ (+2.1 %) trailing stop
    2026-12-13T06:00 XRP/USD: -8.06 $ (-3.4 %) trend se otočil nahoru
    2026-12-14T21:00 ADA/USD: +9.44 $ (+3.9 %) časový limit
    2026-12-15T12:00 BTC/USD: +9.12 $ (+3.8 %) trailing stop
 
-CELKEM (živí boti) $52824.87 z $57000 (-7.32 %)
+CELKEM (živí boti) $52814.59 z $57000 (-7.34 %)
 HŘBITOV: Orbit ($1001, 2 obch.), Trendy ($996, 12 obch.), Memec ($993, 39 obch.), Vlna ($976, 14 obch.), Šeptač ($999, 0 obch.), Medvěd ($935, 18 obch.), Kapitán ($999, 0 obch.), Degen II ($996, 5 obch.), Lovec ($965, 10 obch.), Stín ($949, 75 obch.), Věštec ($999, 0 obch.)
-SROVNÁNÍ S TRHEM od 2026-11-02 (kdyby se jen drželo): S&P 500 -7.3 %, bitcoin -41.9 %
+SROVNÁNÍ S TRHEM od 2026-11-02 (kdyby se jen drželo): S&P 500 -7.3 %, bitcoin -41.4 %
 
 POSLEDNÍ UDÁLOSTI:
    2026-12-14T08:01:04+00:00 🛡️ Stín Velký: max 25% peněženky v jednom symbolu - nákup BTC/USD zmenšila z $315 na $238
