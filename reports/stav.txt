@@ -1,11 +1,11 @@
 ŽIVÝ STAV KOLONIE (papír) | běží od 2026-11-02T11:46 UTC
 
-Kompas [ALIVE] $957.81 (-4.22 %) | obchodů 0, úspěšnost 0 %, PF 0.00, max propad 4.5 %, poplatky $0.0
+Kompas [ALIVE] $957.76 (-4.22 %) | obchodů 0, úspěšnost 0 %, PF 0.00, max propad 4.5 %, poplatky $0.0
    otevřeno VTI: nákup 368.036, teď 340.33 (-7.5 %) - mezi 3 nejsilnějšími ETF (průměrný růst 3/6/12 měs. +4.0 %)
    otevřeno DBC: nákup 29.4168, teď 28.4 (-3.5 %) - mezi 3 nejsilnějšími ETF (průměrný růst 3/6/12 měs. +11.2 %)
    otevřeno VNQ: nákup 96.0332, teď 94.61 (-1.5 %) - mezi 3 nejsilnějšími ETF (průměrný růst 3/6/12 měs. +4.7 %)
 
-Lev [ALIVE] $919.80 (-8.02 %) | obchodů 2, úspěšnost 0 %, PF 0.00, max propad 8.4 %, poplatky $0.0
+Lev [ALIVE] $919.75 (-8.02 %) | obchodů 2, úspěšnost 0 %, PF 0.00, max propad 8.4 %, poplatky $0.0
    otevřeno LLY: nákup 1462.96, teď 1347.18 (-7.9 %) - 3. nejsilnější velká firma (6 měs. +25 %), nad 200denním průměrem
    otevřeno MA: nákup 667.504, teď 640.155 (-4.1 %) - 2. nejsilnější velká firma (6 měs. +25 %), nad 200denním průměrem
    otevřeno V: nákup 430.027, teď 417.065 (-3.0 %) - 4. nejsilnější velká firma (6 měs. +23 %), nad 200denním průměrem
@@ -14,15 +14,15 @@ Lev [ALIVE] $919.80 (-8.02 %) | obchodů 2, úspěšnost 0 %, PF 0.00, max propa
    2026-11-17T14:30 META: -3.92 $ (-2.1 %) trend zlomen (pod 200denním průměrem nebo 6 měsíců bez růstu)
    2026-12-14T14:31 MSFT: -29.93 $ (-15.8 %) trend zlomen (pod 200denním průměrem nebo 6 měsíců bez růstu)
 
-Sokol [ALIVE] $972.51 (-2.75 %) | obchodů 2, úspěšnost 0 %, PF 0.00, max propad 5.7 %, poplatky $0.0
+Sokol [ALIVE] $972.46 (-2.75 %) | obchodů 2, úspěšnost 0 %, PF 0.00, max propad 5.7 %, poplatky $0.0
    2026-11-24T14:30 DIA: -12.58 $ (-2.6 %) odraz hotový (nad 5denním průměrem)
    2026-11-24T14:30 IVV: -13.46 $ (-2.8 %) odraz hotový (nad 5denním průměrem)
 
-Spořič [ALIVE] $928.24 (-7.18 %) | obchodů 0, úspěšnost 0 %, PF 0.00, max propad 7.8 %, poplatky $0.0
+Spořič [ALIVE] $928.19 (-7.18 %) | obchodů 0, úspěšnost 0 %, PF 0.00, max propad 7.8 %, poplatky $0.0
    otevřeno IBIT: nákup 28.1248, teď 25.67 (-8.7 %) - pravidelné spoření: první týdenní nákup
    otevřeno VOO: nákup 670.546, teď 632.88 (-5.6 %) - pravidelné spoření: první týdenní nákup
 
-Portfolio [ALIVE] $45705.16 (-8.59 %) | obchodů 9, úspěšnost 44 %, PF 0.55, max propad 9.2 %, poplatky $0.0
+Portfolio [ALIVE] $45705.11 (-8.59 %) | obchodů 9, úspěšnost 44 %, PF 0.55, max propad 9.2 %, poplatky $0.0
    otevřeno MSFT: nákup 472.658, teď 422.46 (-10.6 %) - výběr velkých firem: čistá marže 41 %, zisk na akcii +31 %, cloud a AI
    otevřeno V: nákup 427.183, teď 416.73 (-2.4 %) - výběr velkých firem: čistá marže 51 %, výnos z kapitálu 65 %, platby p
    otevřeno AMZN: nákup 257.923, teď 251.065 (-2.7 %) - výběr velkých firem: zisk na akcii +29 %, cloud AWS; teď hodně investu
@@ -45,42 +45,38 @@ Portfolio [ALIVE] $45705.16 (-8.59 %) | obchodů 9, úspěšnost 44 %, PF 0.55, 
    2026-12-02T14:40 VGIT: -17.60 $ (-0.6 %) přestavba portfolia: už v něm nemá místo
    2026-12-02T14:40 XLRE: +0.74 $ (+0.2 %) přestavba portfolia: už v něm nemá místo
 
-Stín Opatrný [ALIVE] $855.06 (-14.49 %) | obchodů 24, úspěšnost 17 %, PF 0.23, max propad 14.7 %, poplatky $6.63
+Stín Opatrný [ALIVE] $855.01 (-14.50 %) | obchodů 24, úspěšnost 17 %, PF 0.23, max propad 14.7 %, poplatky $6.63
    2026-12-10T08:00 WIF/USD: -10.39 $ (-4.7 %) stop-loss
    2026-12-11T09:00 BAT/USD: +11.24 $ (+5.1 %) časový limit
    2026-12-12T21:20 AAVE/USD: -5.18 $ (-2.4 %) stop-loss
    2026-12-13T04:00 GRT/USD: -5.94 $ (-2.6 %) stop-loss
    2026-12-14T06:00 WIF/USD: -8.85 $ (-4.1 %) stop-loss
 
-Stín Rychlý [ALIVE] $825.45 (-17.46 %) | obchodů 42, úspěšnost 21 %, PF 0.39, max propad 18.3 %, poplatky $11.65
+Stín Rychlý [ALIVE] $824.69 (-17.53 %) | obchodů 42, úspěšnost 21 %, PF 0.39, max propad 18.3 %, poplatky $12.03
+   SHORT BAT/USD: prodáno za 0.0559325, teď 0.0559605 (-0.1 %) - sestupný trend, -3.0 % za 24 h · paměť: podobné obchody -0.8 % -> sázk
+   SHORT BTC/USD: prodáno za 44216.1, teď 44238.2 (-0.1 %) - sestupný trend, -3.2 % za 24 h
+   SHORT DOGE/USD: prodáno za 0.0440976, teď 0.0441197 (-0.1 %) - sestupný trend, -3.6 % za 24 h · paměť: podobné obchody -0.6 % -> sázk
    2026-12-12T08:00 PEPE/USD: -4.12 $ (-1.9 %) trend se otočil nahoru
    2026-12-12T21:20 AAVE/USD: -5.00 $ (-2.4 %) stop-loss
    2026-12-13T03:00 GRT/USD: -4.82 $ (-2.2 %) časový limit
    2026-12-13T07:00 WIF/USD: -5.74 $ (-2.7 %) stop-loss
    2026-12-14T00:00 CRV/USD: +0.54 $ (+0.3 %) časový limit
 
-Stín Velký [ALIVE] $976.73 (-2.33 %) | obchodů 29, úspěšnost 41 %, PF 0.86, max propad 13.6 %, poplatky $9.5
-   SHORT BCH/USD: prodáno za 182.808, teď 180.7 (+1.2 %) - sestupný trend, -2.5 % za 24 h · paměť: podobné obchody -0.9 % -> sázk
-   SHORT ETH/USD: prodáno za 1384.93, teď 1401.14 (-1.2 %) - sestupný trend, -4.6 % za 24 h · paměť: podobné obchody +1.0 % -> sázk
-   SHORT BTC/USD: prodáno za 45150.1, teď 45012.7 (+0.3 %) - sestupný trend, -2.5 % za 24 h
+Stín Velký [ALIVE] $987.07 (-1.29 %) | obchodů 29, úspěšnost 41 %, PF 0.86, max propad 13.6 %, poplatky $9.5
+   SHORT BCH/USD: prodáno za 182.808, teď 178.975 (+2.1 %) - sestupný trend, -2.5 % za 24 h · paměť: podobné obchody -0.9 % -> sázk
+   SHORT ETH/USD: prodáno za 1384.93, teď 1379.04 (+0.4 %) - sestupný trend, -4.6 % za 24 h · paměť: podobné obchody +1.0 % -> sázk
+   SHORT BTC/USD: prodáno za 45150.1, teď 44238.2 (+2.0 %) - sestupný trend, -2.5 % za 24 h
    2026-12-12T15:00 SOL/USD: +5.15 $ (+2.1 %) trailing stop
    2026-12-13T06:00 XRP/USD: -8.06 $ (-3.4 %) trend se otočil nahoru
    2026-12-14T21:00 ADA/USD: +9.44 $ (+3.9 %) časový limit
    2026-12-15T12:00 BTC/USD: +9.12 $ (+3.8 %) trailing stop
    2026-12-15T19:00 AVAX/USD: +2.78 $ (+1.2 %) trailing stop
 
-CELKEM (živí boti) $52140.76 z $57000 (-8.52 %)
+CELKEM (živí boti) $52150.04 z $57000 (-8.51 %)
 HŘBITOV: Orbit ($1001, 2 obch.), Trendy ($996, 12 obch.), Memec ($993, 39 obch.), Vlna ($976, 14 obch.), Šeptač ($999, 0 obch.), Medvěd ($935, 18 obch.), Kapitán ($999, 0 obch.), Degen II ($996, 5 obch.), Lovec ($965, 10 obch.), Stín ($949, 75 obch.), Věštec ($999, 0 obch.)
-SROVNÁNÍ S TRHEM od 2026-11-02 (kdyby se jen drželo): S&P 500 -8.4 %, bitcoin -42.3 %
+SROVNÁNÍ S TRHEM od 2026-11-02 (kdyby se jen drželo): S&P 500 -8.4 %, bitcoin -42.6 %
 
 POSLEDNÍ UDÁLOSTI:
-   2026-12-14T21:01:11+00:00 🐻 Stín Velký (simulace) otevřel short BCH/USD za $242 @ 182.899, stop 190.215 - sestupný trend, -2.5 % za 24 h · paměť: podobné obchod
-   2026-12-14T21:15:15+00:00 📊 Denní souhrn 14.12. · nálada trhu: risk_off
-💀 Orbit: $1000.91 (+0.1 %) · 2 obch. · úspěšnost 50 % · PF 2.33 · ✝ vyřazen na přání Jak
-   2026-12-15T07:03:29+00:00 🐣 Kolonie startuje (papírový účet). Boti: Orbit, Trendy, Memec, Vlna, Šeptač, Medvěd, Kapitán, Kompas, Lev, Sokol, Spořič, Portfolio, 
-   2026-12-15T07:03:31+00:00 🌡️ Nálada trhu: neutral → risk_off (BTC ↓, S&P ↓)
-   2026-12-15T12:01:03+00:00 ✅ Stín Velký (simulace) uzavřel short BTC/USD: +9.12 $ (+3.8 %) - trailing stop
-   2026-12-15T12:01:03+00:00 🛡️ Stín Velký: max 25% peněženky v jednom symbolu - nákup ETH/USD zmenšila z $325 na $246
    2026-12-15T12:01:03+00:00 🐻 Stín Velký (simulace) otevřel short ETH/USD za $246 @ 1385.62, stop 1441.04 - sestupný trend, -4.6 % za 24 h · paměť: podobné obchod
    2026-12-15T14:32:13+00:00 🛡️ Lev: rezerva 5% hotovosti - nákup COST zmenšila z $178 na $160
    2026-12-15T14:32:14+00:00 🟢 Lev KOUPIL COST za $160.34 @ 1032.59 (5. nejsilnější velká firma (6 měs. +12 %), nad 200denním průměrem)
@@ -91,5 +87,11 @@ POSLEDNÍ UDÁLOSTI:
 💀 Orbit: $1000.91 (+0.1 %) · 2 obch. · úspěšnost 50 % · PF 2.33 · ✝ vyřazen na přání Jak
    2026-12-15T22:01:09+00:00 🛡️ Stín Velký: max 25% peněženky v jednom symbolu - nákup BTC/USD zmenšila z $321 na $244
    2026-12-15T22:01:09+00:00 🐻 Stín Velký (simulace) otevřel short BTC/USD za $244 @ 45172.7, stop 46979.6 - sestupný trend, -2.5 % za 24 h
+   2026-12-16T00:01:02+00:00 🛡️ Stín Rychlý: max 25% peněženky v jednom symbolu - nákup BAT/USD zmenšila z $272 na $206
+   2026-12-16T00:01:03+00:00 🐻 Stín Rychlý (simulace) otevřel short BAT/USD za $206 @ 0.0559605, stop 0.0581989 - sestupný trend, -3.0 % za 24 h · paměť: podobné o
+   2026-12-16T00:01:03+00:00 🛡️ Stín Rychlý: max 25% peněženky v jednom symbolu - nákup BTC/USD zmenšila z $273 na $207
+   2026-12-16T00:01:03+00:00 🐻 Stín Rychlý (simulace) otevřel short BTC/USD za $207 @ 44238.2, stop 46007.8 - sestupný trend, -3.2 % za 24 h
+   2026-12-16T00:01:03+00:00 🛡️ Stín Rychlý: max 25% peněženky v jednom symbolu - nákup DOGE/USD zmenšila z $296 na $224
+   2026-12-16T00:01:03+00:00 🐻 Stín Rychlý (simulace) otevřel short DOGE/USD za $224 @ 0.0441197, stop 0.0458844 - sestupný trend, -3.6 % za 24 h · paměť: podobné 
 
-GROK (radar trendů): Grok odmítl klíč, pauza do 2026-12-15T21:04 - HTTP 400: {"code":"invalid-argument","error":"Incorrect API key provided. You can obtain an API key 
+GROK (radar trendů): Grok odmítl klíč, pauza do 2026-12-16T05:04 - HTTP 400: {"code":"invalid-argument","error":"Incorrect API key provided. You can obtain an API key 
