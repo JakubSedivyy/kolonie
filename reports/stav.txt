@@ -52,29 +52,29 @@ Stín Opatrný [ALIVE] $855.01 (-14.50 %) | obchodů 24, úspěšnost 17 %, PF 0
    2026-12-13T04:00 GRT/USD: -5.94 $ (-2.6 %) stop-loss
    2026-12-14T06:00 WIF/USD: -8.85 $ (-4.1 %) stop-loss
 
-Stín Rychlý [ALIVE] $821.18 (-17.88 %) | obchodů 42, úspěšnost 21 %, PF 0.39, max propad 19.2 %, poplatky $12.03
-   SHORT BAT/USD: prodáno za 0.0559325, teď 0.0558222 (+0.2 %) - sestupný trend, -3.0 % za 24 h · paměť: podobné obchody -0.8 % -> sázk
-   SHORT BTC/USD: prodáno za 44216.1, teď 44699.3 (-1.1 %) - sestupný trend, -3.2 % za 24 h
-   SHORT DOGE/USD: prodáno za 0.0440976, teď 0.0444879 (-0.9 %) - sestupný trend, -3.6 % za 24 h · paměť: podobné obchody -0.6 % -> sázk
+Stín Rychlý [ALIVE] $829.48 (-17.05 %) | obchodů 42, úspěšnost 21 %, PF 0.39, max propad 19.2 %, poplatky $12.03
+   SHORT BAT/USD: prodáno za 0.0559325, teď 0.0545692 (+2.4 %) - sestupný trend, -3.0 % za 24 h · paměť: podobné obchody -0.8 % -> sázk
+   SHORT BTC/USD: prodáno za 44216.1, teď 44337.8 (-0.3 %) - sestupný trend, -3.2 % za 24 h
+   SHORT DOGE/USD: prodáno za 0.0440976, teď 0.0440955 (+0.0 %) - sestupný trend, -3.6 % za 24 h · paměť: podobné obchody -0.6 % -> sázk
    2026-12-12T08:00 PEPE/USD: -4.12 $ (-1.9 %) trend se otočil nahoru
    2026-12-12T21:20 AAVE/USD: -5.00 $ (-2.4 %) stop-loss
    2026-12-13T03:00 GRT/USD: -4.82 $ (-2.2 %) časový limit
    2026-12-13T07:00 WIF/USD: -5.74 $ (-2.7 %) stop-loss
    2026-12-14T00:00 CRV/USD: +0.54 $ (+0.3 %) časový limit
 
-Stín Velký [ALIVE] $977.32 (-2.27 %) | obchodů 29, úspěšnost 41 %, PF 0.86, max propad 13.6 %, poplatky $9.5
-   SHORT BCH/USD: prodáno za 182.808, teď 181.125 (+0.9 %) - sestupný trend, -2.5 % za 24 h · paměť: podobné obchody -0.9 % -> sázk
-   SHORT ETH/USD: prodáno za 1384.93, teď 1403.88 (-1.4 %) - sestupný trend, -4.6 % za 24 h · paměť: podobné obchody +1.0 % -> sázk
-   SHORT BTC/USD: prodáno za 45150.1, teď 44699.3 (+1.0 %) - sestupný trend, -2.5 % za 24 h
+Stín Velký [ALIVE] $982.35 (-1.76 %) | obchodů 29, úspěšnost 41 %, PF 0.86, max propad 13.6 %, poplatky $9.5
+   SHORT BCH/USD: prodáno za 182.808, teď 180.526 (+1.2 %) - sestupný trend, -2.5 % za 24 h · paměť: podobné obchody -0.9 % -> sázk
+   SHORT ETH/USD: prodáno za 1384.93, teď 1391.01 (-0.4 %) - sestupný trend, -4.6 % za 24 h · paměť: podobné obchody +1.0 % -> sázk
+   SHORT BTC/USD: prodáno za 45150.1, teď 44337.8 (+1.8 %) - sestupný trend, -2.5 % za 24 h
    2026-12-12T15:00 SOL/USD: +5.15 $ (+2.1 %) trailing stop
    2026-12-13T06:00 XRP/USD: -8.06 $ (-3.4 %) trend se otočil nahoru
    2026-12-14T21:00 ADA/USD: +9.44 $ (+3.9 %) časový limit
    2026-12-15T12:00 BTC/USD: +9.12 $ (+3.8 %) trailing stop
    2026-12-15T19:00 AVAX/USD: +2.78 $ (+1.2 %) trailing stop
 
-CELKEM (živí boti) $52136.78 z $57000 (-8.53 %)
+CELKEM (živí boti) $52150.11 z $57000 (-8.51 %)
 HŘBITOV: Orbit ($1001, 2 obch.), Trendy ($996, 12 obch.), Memec ($993, 39 obch.), Vlna ($976, 14 obch.), Šeptač ($999, 0 obch.), Medvěd ($935, 18 obch.), Kapitán ($999, 0 obch.), Degen II ($996, 5 obch.), Lovec ($965, 10 obch.), Stín ($949, 75 obch.), Věštec ($999, 0 obch.)
-SROVNÁNÍ S TRHEM od 2026-11-02 (kdyby se jen drželo): S&P 500 -8.4 %, bitcoin -42.8 %
+SROVNÁNÍ S TRHEM od 2026-11-02 (kdyby se jen drželo): S&P 500 -8.4 %, bitcoin -43.5 %
 
 POSLEDNÍ UDÁLOSTI:
    2026-12-15T12:01:03+00:00 🐻 Stín Velký (simulace) otevřel short ETH/USD za $246 @ 1385.62, stop 1441.04 - sestupný trend, -4.6 % za 24 h · paměť: podobné obchod
@@ -94,4 +94,4 @@ POSLEDNÍ UDÁLOSTI:
    2026-12-16T00:01:03+00:00 🛡️ Stín Rychlý: max 25% peněženky v jednom symbolu - nákup DOGE/USD zmenšila z $296 na $224
    2026-12-16T00:01:03+00:00 🐻 Stín Rychlý (simulace) otevřel short DOGE/USD za $224 @ 0.0441197, stop 0.0458844 - sestupný trend, -3.6 % za 24 h · paměť: podobné 
 
-GROK (radar trendů): Grok odmítl klíč, pauza do 2026-12-16T05:04 - HTTP 400: {"code":"invalid-argument","error":"Incorrect API key provided. You can obtain an API key 
+GROK (radar trendů): Grok odmítl klíč, pauza do 2026-12-16T13:06 - HTTP 400: {"code":"invalid-argument","error":"Incorrect API key provided. You can obtain an API key 
