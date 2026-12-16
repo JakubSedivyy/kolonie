@@ -1,1 +1,0 @@
-Dec 16 03:01:58 ubuntu-1gb-hel1-1 python[910278]: 2026-12-16 03:01:58,304 WARNING colony.trends: radar gdelt: 429 -> pauza 60 min
