@@ -45,33 +45,33 @@ Portfolio [ALIVE] $46056.75 (-7.89 %) | obchodů 9, úspěšnost 44 %, PF 0.55, 
    2026-12-02T14:40 VGIT: -17.60 $ (-0.6 %) přestavba portfolia: už v něm nemá místo
    2026-12-02T14:40 XLRE: +0.74 $ (+0.2 %) přestavba portfolia: už v něm nemá místo
 
-Stín Opatrný [ALIVE] $822.90 (-17.71 %) | obchodů 27, úspěšnost 15 %, PF 0.21, max propad 17.9 %, poplatky $7.52
-   SHORT SUSHI/USD: prodáno za 0.120598, teď 0.124185 (-3.0 %) - sestupný trend, -2.4 % za 24 h · paměť: podobné obchody -1.0 % -> sázk
+Stín Opatrný [ALIVE] $821.48 (-17.85 %) | obchodů 27, úspěšnost 15 %, PF 0.21, max propad 18.0 %, poplatky $7.52
+   SHORT SUSHI/USD: prodáno za 0.120598, teď 0.125003 (-3.7 %) - sestupný trend, -2.4 % za 24 h · paměť: podobné obchody -1.0 % -> sázk
    2026-12-13T04:00 GRT/USD: -5.94 $ (-2.6 %) stop-loss
    2026-12-14T06:00 WIF/USD: -8.85 $ (-4.1 %) stop-loss
    2026-12-16T23:00 UNI/USD: -8.06 $ (-3.7 %) stop-loss
    2026-12-17T01:00 LINK/USD: -8.58 $ (-4.0 %) stop-loss
    2026-12-17T10:00 XTZ/USD: -9.06 $ (-4.1 %) stop-loss
 
-Stín Rychlý [ALIVE] $806.05 (-19.39 %) | obchodů 47, úspěšnost 19 %, PF 0.37, max propad 20.0 %, poplatky $13.02
-   SHORT LTC/USD: prodáno za 40.0231, teď 40.4046 (-1.0 %) - sestupný trend, -4.2 % za 24 h
+Stín Rychlý [ALIVE] $803.54 (-19.65 %) | obchodů 47, úspěšnost 19 %, PF 0.37, max propad 20.2 %, poplatky $13.02
+   SHORT LTC/USD: prodáno za 40.0231, teď 40.902 (-2.2 %) - sestupný trend, -4.2 % za 24 h
    2026-12-16T11:00 BAT/USD: -2.03 $ (-1.0 %) stop-loss
    2026-12-16T23:00 BTC/USD: -0.13 $ (-0.1 %) trailing stop
    2026-12-17T01:00 AAVE/USD: -5.42 $ (-2.6 %) stop-loss
    2026-12-17T01:00 DOGE/USD: -1.23 $ (-0.5 %) stop-loss
    2026-12-17T10:00 XTZ/USD: -8.44 $ (-4.1 %) stop-loss
 
-Stín Velký [ALIVE] $977.04 (-2.30 %) | obchodů 33, úspěšnost 45 %, PF 0.88, max propad 13.6 %, poplatky $10.39
-   SHORT LTC/USD: prodáno za 40.0231, teď 40.4046 (-1.0 %) - sestupný trend, -4.2 % za 24 h · paměť: podobné obchody +2.4 % -> sázk
+Stín Velký [ALIVE] $973.99 (-2.60 %) | obchodů 33, úspěšnost 45 %, PF 0.88, max propad 13.6 %, poplatky $10.39
+   SHORT LTC/USD: prodáno za 40.0231, teď 40.902 (-2.2 %) - sestupný trend, -4.2 % za 24 h · paměť: podobné obchody +2.4 % -> sázk
    2026-12-15T19:00 AVAX/USD: +2.78 $ (+1.2 %) trailing stop
    2026-12-16T21:00 ETH/USD: +4.82 $ (+2.0 %) trailing stop
    2026-12-16T23:00 BTC/USD: +4.87 $ (+2.0 %) trailing stop
    2026-12-17T03:00 BCH/USD: +2.97 $ (+1.2 %) trailing stop
    2026-12-17T03:00 LINK/USD: -9.57 $ (-3.8 %) stop-loss
 
-CELKEM (živí boti) $52434.63 z $57000 (-8.01 %)
+CELKEM (živí boti) $52427.65 z $57000 (-8.02 %)
 HŘBITOV: Orbit ($1001, 2 obch.), Trendy ($996, 12 obch.), Memec ($993, 39 obch.), Vlna ($976, 14 obch.), Šeptač ($999, 0 obch.), Medvěd ($935, 18 obch.), Kapitán ($999, 0 obch.), Degen II ($996, 5 obch.), Lovec ($965, 10 obch.), Stín ($949, 75 obch.), Věštec ($999, 0 obch.)
-SROVNÁNÍ S TRHEM od 2026-11-02 (kdyby se jen drželo): S&P 500 -7.4 %, bitcoin -41.7 %
+SROVNÁNÍ S TRHEM od 2026-11-02 (kdyby se jen drželo): S&P 500 -7.4 %, bitcoin -41.6 %
 
 POSLEDNÍ UDÁLOSTI:
    2026-12-17T01:00:37+00:00 🛡️ Stín Opatrný: max 25% peněženky v jednom symbolu - nákup XTZ/USD zmenšila z $395 na $219
