@@ -61,7 +61,7 @@ Stín Velký [ALIVE] $972.81 (-2.72 %) | obchodů 34, úspěšnost 44 %, PF 0.85
 
 CELKEM (živí boti) $53802.00 z $56000 (-3.93 %)
 HŘBITOV: Orbit ($1001, 2 obch.), Trendy ($996, 12 obch.), Memec ($993, 39 obch.), Vlna ($976, 14 obch.), Šeptač ($999, 0 obch.), Medvěd ($935, 18 obch.), Kapitán ($999, 0 obch.), Degen II ($996, 5 obch.), Lovec ($965, 10 obch.), Stín ($949, 75 obch.), Stín Rychlý ($799, 48 obch.), Věštec ($999, 0 obch.)
-SROVNÁNÍ S TRHEM od 2026-11-02 (kdyby se jen drželo): S&P 500 -4.4 %, bitcoin -41.4 %
+SROVNÁNÍ S TRHEM od 2026-11-02 (kdyby se jen drželo): S&P 500 -4.4 %, bitcoin -41.8 %
 
 POSLEDNÍ UDÁLOSTI:
    2026-12-17T01:06:27+00:00 🌡️ Nálada trhu: risk_off → neutral (BTC ↑, S&P ↓)
@@ -82,4 +82,4 @@ POSLEDNÍ UDÁLOSTI:
    2026-12-17T21:15:29+00:00 📊 Denní souhrn 17.12. · nálada trhu: risk_on
 💀 Orbit: $1000.91 (+0.1 %) · 2 obch. · úspěšnost 50 % · PF 2.33 · ✝ vyřazen na přání Jaku
 
-GROK (radar trendů): Grok odmítl klíč, pauza do 2026-12-17T21:14 - HTTP 400: {"code":"invalid-argument","error":"Incorrect API key provided. You can obtain an API key 
+GROK (radar trendů): Grok odmítl klíč, pauza do 2026-12-18T05:17 - HTTP 400: {"code":"invalid-argument","error":"Incorrect API key provided. You can obtain an API key 
