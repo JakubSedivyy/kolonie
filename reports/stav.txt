@@ -45,52 +45,52 @@ Portfolio [ALIVE] $46056.75 (-7.89 %) | obchodů 9, úspěšnost 44 %, PF 0.55, 
    2026-12-02T14:40 VGIT: -17.60 $ (-0.6 %) přestavba portfolia: už v něm nemá místo
    2026-12-02T14:40 XLRE: +0.74 $ (+0.2 %) přestavba portfolia: už v něm nemá místo
 
-Stín Opatrný [ALIVE] $839.30 (-16.07 %) | obchodů 25, úspěšnost 16 %, PF 0.22, max propad 16.2 %, poplatky $7.02
-   SHORT LINK/USD: prodáno za 6.71904, teď 6.95421 (-3.5 %) - sestupný trend, -3.1 % za 24 h
-   2026-12-11T09:00 BAT/USD: +11.24 $ (+5.1 %) časový limit
+Stín Opatrný [ALIVE] $837.85 (-16.21 %) | obchodů 26, úspěšnost 15 %, PF 0.21, max propad 16.4 %, poplatky $7.4
+   SHORT SUSHI/USD: prodáno za 0.120598, teď 0.120658 (-0.1 %) - sestupný trend, -2.4 % za 24 h · paměť: podobné obchody -1.0 % -> sázk
+   SHORT XTZ/USD: prodáno za 0.169795, teď 0.169879 (-0.1 %) - sestupný trend, -2.1 % za 24 h
    2026-12-12T21:20 AAVE/USD: -5.18 $ (-2.4 %) stop-loss
    2026-12-13T04:00 GRT/USD: -5.94 $ (-2.6 %) stop-loss
    2026-12-14T06:00 WIF/USD: -8.85 $ (-4.1 %) stop-loss
    2026-12-16T23:00 UNI/USD: -8.06 $ (-3.7 %) stop-loss
+   2026-12-17T01:00 LINK/USD: -8.58 $ (-4.0 %) stop-loss
 
-Stín Rychlý [ALIVE] $818.85 (-18.11 %) | obchodů 44, úspěšnost 20 %, PF 0.39, max propad 19.2 %, poplatky $12.4
-   SHORT DOGE/USD: prodáno za 0.0440976, teď 0.044006 (+0.2 %) - sestupný trend, -3.6 % za 24 h · paměť: podobné obchody -0.6 % -> sázk
-   SHORT AAVE/USD: prodáno za 84.3493, teď 86.2035 (-2.2 %) - sestupný trend, -3.6 % za 24 h
-   2026-12-13T03:00 GRT/USD: -4.82 $ (-2.2 %) časový limit
-   2026-12-13T07:00 WIF/USD: -5.74 $ (-2.7 %) stop-loss
+Stín Rychlý [ALIVE] $816.32 (-18.37 %) | obchodů 46, úspěšnost 20 %, PF 0.38, max propad 19.2 %, poplatky $12.78
+   SHORT XTZ/USD: prodáno za 0.169795, teď 0.169879 (-0.1 %) - sestupný trend, -2.1 % za 24 h
    2026-12-14T00:00 CRV/USD: +0.54 $ (+0.3 %) časový limit
    2026-12-16T11:00 BAT/USD: -2.03 $ (-1.0 %) stop-loss
    2026-12-16T23:00 BTC/USD: -0.13 $ (-0.1 %) trailing stop
+   2026-12-17T01:00 AAVE/USD: -5.42 $ (-2.6 %) stop-loss
+   2026-12-17T01:00 DOGE/USD: -1.23 $ (-0.5 %) stop-loss
 
-Stín Velký [ALIVE] $991.97 (-0.80 %) | obchodů 31, úspěšnost 45 %, PF 0.92, max propad 13.6 %, poplatky $9.95
-   SHORT BCH/USD: prodáno za 182.808, teď 175.485 (+4.0 %) - sestupný trend, -2.5 % za 24 h · paměť: podobné obchody -0.9 % -> sázk
-   SHORT LINK/USD: prodáno za 6.85707, teď 6.95421 (-1.4 %) - sestupný trend, -3.0 % za 24 h
+Stín Velký [ALIVE] $989.51 (-1.05 %) | obchodů 31, úspěšnost 45 %, PF 0.92, max propad 13.6 %, poplatky $9.95
+   SHORT BCH/USD: prodáno za 182.808, teď 176.797 (+3.3 %) - sestupný trend, -2.5 % za 24 h · paměť: podobné obchody -0.9 % -> sázk
+   SHORT LINK/USD: prodáno za 6.85707, teď 6.97413 (-1.7 %) - sestupný trend, -3.0 % za 24 h
    2026-12-14T21:00 ADA/USD: +9.44 $ (+3.9 %) časový limit
    2026-12-15T12:00 BTC/USD: +9.12 $ (+3.8 %) trailing stop
    2026-12-15T19:00 AVAX/USD: +2.78 $ (+1.2 %) trailing stop
    2026-12-16T21:00 ETH/USD: +4.82 $ (+2.0 %) trailing stop
    2026-12-16T23:00 BTC/USD: +4.87 $ (+2.0 %) trailing stop
 
-CELKEM (živí boti) $52478.76 z $57000 (-7.93 %)
+CELKEM (živí boti) $52472.32 z $57000 (-7.94 %)
 HŘBITOV: Orbit ($1001, 2 obch.), Trendy ($996, 12 obch.), Memec ($993, 39 obch.), Vlna ($976, 14 obch.), Šeptač ($999, 0 obch.), Medvěd ($935, 18 obch.), Kapitán ($999, 0 obch.), Degen II ($996, 5 obch.), Lovec ($965, 10 obch.), Stín ($949, 75 obch.), Věštec ($999, 0 obch.)
-SROVNÁNÍ S TRHEM od 2026-11-02 (kdyby se jen drželo): S&P 500 -7.4 %, bitcoin -43.8 %
+SROVNÁNÍ S TRHEM od 2026-11-02 (kdyby se jen drželo): S&P 500 -7.4 %, bitcoin -42.9 %
 
 POSLEDNÍ UDÁLOSTI:
-   2026-12-16T00:01:03+00:00 🐻 Stín Rychlý (simulace) otevřel short DOGE/USD za $224 @ 0.0441197, stop 0.0458844 - sestupný trend, -3.6 % za 24 h · paměť: podobné 
-   2026-12-16T11:00:59+00:00 🔻 Stín Rychlý (simulace) uzavřel short BAT/USD: -2.03 $ (-1.0 %) - stop-loss
-   2026-12-16T15:01:08+00:00 🛡️ Stín Rychlý: max 25% peněženky v jednom symbolu - nákup AAVE/USD zmenšila z $273 na $207
-   2026-12-16T15:01:08+00:00 🐻 Stín Rychlý (simulace) otevřel short AAVE/USD za $207 @ 84.3915, stop 87.7672 - sestupný trend, -3.6 % za 24 h
-   2026-12-16T17:01:09+00:00 🛡️ Stín Opatrný: max 25% peněženky v jednom symbolu - nákup LINK/USD zmenšila z $385 na $214
-   2026-12-16T17:01:09+00:00 🐻 Stín Opatrný (simulace) otevřel short LINK/USD za $214 @ 6.72241, stop 6.9913 - sestupný trend, -3.1 % za 24 h
-   2026-12-16T17:01:09+00:00 🛡️ Stín Opatrný: max 25% peněženky v jednom symbolu - nákup UNI/USD zmenšila z $395 na $219
-   2026-12-16T17:01:09+00:00 🐻 Stín Opatrný (simulace) otevřel short UNI/USD za $219 @ 3.69997, stop 3.85404 - sestupný trend, -3.0 % za 24 h
-   2026-12-16T21:01:33+00:00 ✅ Stín Velký (simulace) uzavřel short ETH/USD: +4.82 $ (+2.0 %) - trailing stop
-   2026-12-16T21:01:33+00:00 🛡️ Stín Velký: max 25% peněženky v jednom symbolu - nákup LINK/USD zmenšila z $330 na $250
    2026-12-16T21:01:33+00:00 🐻 Stín Velký (simulace) otevřel short LINK/USD za $250 @ 6.8605, stop 7.13492 - sestupný trend, -3.0 % za 24 h
    2026-12-16T21:15:23+00:00 📊 Denní souhrn 16.12. · nálada trhu: risk_off
 💀 Orbit: $1000.91 (+0.1 %) · 2 obch. · úspěšnost 50 % · PF 2.33 · ✝ vyřazen na přání Jak
    2026-12-16T23:00:37+00:00 🔻 Stín Opatrný (simulace) uzavřel short UNI/USD: -8.06 $ (-3.7 %) - stop-loss
    2026-12-16T23:00:50+00:00 🔻 Stín Rychlý (simulace) uzavřel short BTC/USD: -0.13 $ (-0.1 %) - trailing stop
    2026-12-16T23:00:54+00:00 ✅ Stín Velký (simulace) uzavřel short BTC/USD: +4.87 $ (+2.0 %) - trailing stop
+   2026-12-17T01:00:37+00:00 🔻 Stín Opatrný (simulace) uzavřel short LINK/USD: -8.58 $ (-4.0 %) - stop-loss
+   2026-12-17T01:00:37+00:00 🛡️ Stín Opatrný: max 25% peněženky v jednom symbolu - nákup SUSHI/USD zmenšila z $364 na $210
+   2026-12-17T01:00:37+00:00 🐻 Stín Opatrný (simulace) otevřel short SUSHI/USD za $210 @ 0.120658, stop 0.125647 - sestupný trend, -2.4 % za 24 h · paměť: podobné 
+   2026-12-17T01:00:37+00:00 🛡️ Stín Opatrný: max 25% peněženky v jednom symbolu - nákup XTZ/USD zmenšila z $395 na $219
+   2026-12-17T01:00:38+00:00 🐻 Stín Opatrný (simulace) otevřel short XTZ/USD za $219 @ 0.169879, stop 0.176675 - sestupný trend, -2.1 % za 24 h
+   2026-12-17T01:00:48+00:00 🔻 Stín Rychlý (simulace) uzavřel short AAVE/USD: -5.42 $ (-2.6 %) - stop-loss
+   2026-12-17T01:00:49+00:00 🔻 Stín Rychlý (simulace) uzavřel short DOGE/USD: -1.23 $ (-0.5 %) - stop-loss
+   2026-12-17T01:00:49+00:00 🛡️ Stín Rychlý: max 25% peněženky v jednom symbolu - nákup XTZ/USD zmenšila z $269 na $204
+   2026-12-17T01:00:49+00:00 🐻 Stín Rychlý (simulace) otevřel short XTZ/USD za $204 @ 0.169879, stop 0.176675 - sestupný trend, -2.1 % za 24 h
+   2026-12-17T01:06:27+00:00 🌡️ Nálada trhu: risk_off → neutral (BTC ↑, S&P ↓)
 
 GROK (radar trendů): Grok odmítl klíč, pauza do 2026-12-17T05:08 - HTTP 400: {"code":"invalid-argument","error":"Incorrect API key provided. You can obtain an API key 
