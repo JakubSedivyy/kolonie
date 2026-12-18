@@ -61,7 +61,7 @@ Stín Velký [ALIVE] $972.76 (-2.72 %) | obchodů 34, úspěšnost 44 %, PF 0.85
 
 CELKEM (živí boti) $53801.65 z $56000 (-3.93 %)
 HŘBITOV: Orbit ($1001, 2 obch.), Trendy ($996, 12 obch.), Memec ($993, 39 obch.), Vlna ($976, 14 obch.), Šeptač ($999, 0 obch.), Medvěd ($935, 18 obch.), Kapitán ($999, 0 obch.), Degen II ($996, 5 obch.), Lovec ($965, 10 obch.), Stín ($949, 75 obch.), Stín Rychlý ($799, 48 obch.), Věštec ($999, 0 obch.)
-SROVNÁNÍ S TRHEM od 2026-11-02 (kdyby se jen drželo): S&P 500 -4.4 %, bitcoin -42.5 %
+SROVNÁNÍ S TRHEM od 2026-11-02 (kdyby se jen drželo): S&P 500 -4.4 %, bitcoin -43.0 %
 
 POSLEDNÍ UDÁLOSTI:
    2026-12-17T09:00:46+00:00 🛡️ Stín Rychlý: max 25% peněženky v jednom symbolu - nákup LTC/USD zmenšila z $267 na $202
