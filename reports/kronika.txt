@@ -1,12 +1,12 @@
 KRONIKA - posledních 7 dní (archiv od začátku: state/kronika.db)
-Celkem zapsáno: 1515 signálů, 298 obchodů, 1094 hodinových snímků radaru, 1118 událostí
+Celkem zapsáno: 1515 signálů, 298 obchodů, 1095 hodinových snímků radaru, 1119 událostí
 
 NEKOUPENÉ SIGNÁLY A JAK BY DOPADLY (stínové obchody):
-  Stín Opatrný | paměť: když nálada trhu = risk_off            |  43x, vyhrálo by 12, průměr -2.0 %
+  Stín Opatrný | paměť: když nálada trhu = risk_off            |  42x, vyhrálo by 12, průměr -2.0 %
   Stín Opatrný | paměť: když denní doba = večer (18-24 UTC)    |   8x, vyhrálo by 6, průměr +2.0 %
   Stín Opatrný | paměť: když coin = CRV/USD                    |   3x, vyhrálo by 2, průměr +1.5 %
   Stín Opatrný | plno pozic                                    |   1x, vyhrálo by 0, průměr -4.2 %
-  Stín Rychlý | paměť: když nálada trhu = risk_off            |  57x, vyhrálo by 23, průměr -0.6 %
+  Stín Rychlý | paměť: když nálada trhu = risk_off            |  56x, vyhrálo by 23, průměr -0.6 %
   Stín Rychlý | paměť: když denní doba = večer (18-24 UTC)    |   9x, vyhrálo by 6, průměr +0.5 %
   Stín Rychlý | plno pozic                                    |   8x, vyhrálo by 0, průměr -4.5 %
   Stín Rychlý | paměť: když coin = TRUMP/USD                  |   2x, vyhrálo by 0, průměr -6.8 %
@@ -15,8 +15,8 @@ NEKOUPENÉ SIGNÁLY A JAK BY DOPADLY (stínové obchody):
 UZAVŘENÉ OBCHODY:
   Lev       |   1 obchodů, 0 výher, průměr -15.8 %, celkem -29.93 $
   Stín Opatrný |   8 obchodů, 1 výher, průměr -2.5 %, celkem -43.19 $
-  Stín Rychlý |  12 obchodů, 1 výher, průměr -2.1 %, celkem -52.61 $
+  Stín Rychlý |  11 obchodů, 1 výher, průměr -2.0 %, celkem -45.11 $
   Stín Velký |  12 obchodů, 8 výher, průměr +0.4 %, celkem +11.75 $
 
 NEJČASTĚJŠÍ COINY NA RADARU:
-  BTC (168h), TOSHI (99h), SOL (99h), CATE (93h), PENGU (85h), ETH (82h), KEYCAT (63h), XRP (58h), HYPE (58h), SUI (57h), ZEC (56h), PUNCH (56h), BTW (50h), PONS (46h), STRK (41h), TAO (39h), PI (39h), EVAA (32h), NEAR (30h), BROK (29h)
+  BTC (168h), SOL (100h), TOSHI (98h), CATE (93h), PENGU (84h), ETH (83h), KEYCAT (63h), HYPE (58h), SUI (58h), ZEC (57h), XRP (57h), PUNCH (56h), BTW (50h), PONS (46h), STRK (42h), TAO (39h), PI (39h), EVAA (32h), NEAR (30h), BROK (29h)
