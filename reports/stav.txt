@@ -45,29 +45,27 @@ Portfolio [ALIVE] $48175.10 (-3.65 %) | obchodů 9, úspěšnost 44 %, PF 0.55, 
    2026-12-02T14:40 VGIT: -17.60 $ (-0.6 %) přestavba portfolia: už v něm nemá místo
    2026-12-02T14:40 XLRE: +0.74 $ (+0.2 %) přestavba portfolia: už v něm nemá místo
 
-Stín Opatrný [ALIVE] $820.45 (-17.95 %) | obchodů 28, úspěšnost 14 %, PF 0.20, max propad 18.1 %, poplatky $7.64
+Stín Opatrný [ALIVE] $820.23 (-17.98 %) | obchodů 28, úspěšnost 14 %, PF 0.20, max propad 18.1 %, poplatky $7.77
+   SHORT BCH/USD: prodáno za 177.532, teď 177.62 (-0.1 %) - sestupný trend, -2.6 % za 24 h · paměť: podobné obchody -0.8 % -> sázk
    2026-12-14T06:00 WIF/USD: -8.85 $ (-4.1 %) stop-loss
    2026-12-16T23:00 UNI/USD: -8.06 $ (-3.7 %) stop-loss
    2026-12-17T01:00 LINK/USD: -8.58 $ (-4.0 %) stop-loss
    2026-12-17T10:00 XTZ/USD: -9.06 $ (-4.1 %) stop-loss
    2026-12-17T15:00 SUSHI/USD: -8.76 $ (-4.2 %) stop-loss
 
-Stín Velký [ALIVE] $972.76 (-2.72 %) | obchodů 34, úspěšnost 44 %, PF 0.85, max propad 13.6 %, poplatky $10.53
+Stín Velký [ALIVE] $972.49 (-2.75 %) | obchodů 34, úspěšnost 44 %, PF 0.85, max propad 13.6 %, poplatky $10.68
+   SHORT BCH/USD: prodáno za 177.532, teď 177.62 (-0.1 %) - sestupný trend, -2.6 % za 24 h · paměť: podobné obchody +0.9 % -> sázk
    2026-12-16T21:00 ETH/USD: +4.82 $ (+2.0 %) trailing stop
    2026-12-16T23:00 BTC/USD: +4.87 $ (+2.0 %) trailing stop
    2026-12-17T03:00 BCH/USD: +2.97 $ (+1.2 %) trailing stop
    2026-12-17T03:00 LINK/USD: -9.57 $ (-3.8 %) stop-loss
    2026-12-17T15:00 LTC/USD: -6.71 $ (-2.7 %) trend se otočil nahoru
 
-CELKEM (živí boti) $53801.65 z $56000 (-3.93 %)
+CELKEM (živí boti) $53801.16 z $56000 (-3.93 %)
 HŘBITOV: Orbit ($1001, 2 obch.), Trendy ($996, 12 obch.), Memec ($993, 39 obch.), Vlna ($976, 14 obch.), Šeptač ($999, 0 obch.), Medvěd ($935, 18 obch.), Kapitán ($999, 0 obch.), Degen II ($996, 5 obch.), Lovec ($965, 10 obch.), Stín ($949, 75 obch.), Stín Rychlý ($799, 48 obch.), Věštec ($999, 0 obch.)
 SROVNÁNÍ S TRHEM od 2026-11-02 (kdyby se jen drželo): S&P 500 -4.7 %, bitcoin -42.7 %
 
 POSLEDNÍ UDÁLOSTI:
-   2026-12-17T09:00:46+00:00 🛡️ Stín Rychlý: max 25% peněženky v jednom symbolu - nákup LTC/USD zmenšila z $267 na $202
-   2026-12-17T09:00:46+00:00 🐻 Stín Rychlý (simulace) otevřel short LTC/USD za $202 @ 40.0431, stop 41.8021 - sestupný trend, -4.2 % za 24 h
-   2026-12-17T09:00:50+00:00 🛡️ Stín Velký: max 25% peněženky v jednom symbolu - nákup LTC/USD zmenšila z $323 na $245
-   2026-12-17T09:00:50+00:00 🐻 Stín Velký (simulace) otevřel short LTC/USD za $245 @ 40.0431, stop 42.2419 - sestupný trend, -4.2 % za 24 h · paměť: podobné obchod
    2026-12-17T10:00:36+00:00 🔻 Stín Opatrný (simulace) uzavřel short XTZ/USD: -9.06 $ (-4.1 %) - stop-loss
    2026-12-17T10:00:45+00:00 🔻 Stín Rychlý (simulace) uzavřel short XTZ/USD: -8.44 $ (-4.1 %) - stop-loss
    2026-12-17T13:00:50+00:00 🔻 Stín Rychlý (simulace) uzavřel short LTC/USD: -8.72 $ (-4.3 %) - stop-loss
@@ -81,5 +79,9 @@ POSLEDNÍ UDÁLOSTI:
    2026-12-18T00:06:30+00:00 🌡️ Nálada trhu: risk_on → neutral (BTC ↓, S&P ↑)
    2026-12-18T01:06:30+00:00 🌡️ Nálada trhu: neutral → risk_on (BTC ↑, S&P ↑)
    2026-12-18T02:06:49+00:00 🌡️ Nálada trhu: risk_on → neutral (BTC ↓, S&P ↑)
+   2026-12-18T07:00:58+00:00 🛡️ Stín Opatrný: max 25% peněženky v jednom symbolu - nákup BCH/USD zmenšila z $369 na $205
+   2026-12-18T07:00:58+00:00 🐻 Stín Opatrný (simulace) otevřel short BCH/USD za $205 @ 177.62, stop 184.725 - sestupný trend, -2.6 % za 24 h · paměť: podobné obcho
+   2026-12-18T07:01:02+00:00 🛡️ Stín Velký: max 25% peněženky v jednom symbolu - nákup BCH/USD zmenšila z $321 na $243
+   2026-12-18T07:01:02+00:00 🐻 Stín Velký (simulace) otevřel short BCH/USD za $243 @ 177.62, stop 184.725 - sestupný trend, -2.6 % za 24 h · paměť: podobné obchody
 
-GROK (radar trendů): Grok odmítl klíč, pauza do 2026-12-18T05:17 - HTTP 400: {"code":"invalid-argument","error":"Incorrect API key provided. You can obtain an API key 
+GROK (radar trendů): Grok odmítl klíč, pauza do 2026-12-18T13:19 - HTTP 400: {"code":"invalid-argument","error":"Incorrect API key provided. You can obtain an API key 
