@@ -1754,6 +1754,42 @@ def test_research_build_survives_dead_sources():
             os.environ["RESEARCH_OFF"] = old
 
 
+def test_research_keeps_last_macro_value_when_fred_blocks():
+    """FRED občas hodinu vrací 403: přehled ukáže poslední číslo (označené), ale nejvýš týden staré."""
+    from colony import research as R
+
+    class Resp:
+        text = "DATE,X\n2026-10-01,3.0\n2026-11-01,2.5\n"
+        def raise_for_status(self): pass
+
+    class Sess:
+        headers = {}
+        dead = False
+        def get(self, url, params=None, timeout=None):
+            if "fred" in url and not self.dead:
+                return Resp()
+            raise ConnectionError("403")
+
+    s = Sess()
+    r = R.Research(None, s, path=os.path.join(tempfile.mkdtemp(), "research.json"))
+    t0 = datetime(2026, 12, 18, 22, tzinfo=timezone.utc)
+    r.state = r.build(t0)
+    assert not r.state["macro"]["UNRATE"].get("stale")
+    s.dead = True
+    for h in (2, 4):                                                  # i druhý výpadek po sobě drží původní čas stažení
+        r.state = r.build(t0 + timedelta(hours=h))
+    m = r.state["macro"]["UNRATE"]
+    assert m["value"] == 2.5 and m["stale"] and m["fetched"].startswith("2026-12-18T22")
+    assert any("FRED UNRATE" in e for e in r.state["errors"])         # chyba zůstává vidět
+    assert "zdroj teď neodpovídá, staženo 2026-12-18" in R.text(r.state)
+    assert r.build(t0 + timedelta(days=R.MACRO_KEEP_DAYS + 1))["macro"] == {}
+    s.dead = False
+    assert not r.build(t0 + timedelta(hours=6))["macro"]["UNRATE"].get("stale")
+    del r.state["macro"]["UNRATE"]["fetched"]                         # soubor ze starší verze nesmí shodit výzkum
+    s.dead = True
+    assert "UNRATE" not in r.build(t0 + timedelta(hours=8))["macro"]
+
+
 def test_dashboard_has_pages_for_shadows_others_and_research():
     html = open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "colony", "web", "dashboard.html")).read()
     for needle in ('data-p="stin"', 'data-p="other"', 'data-p="research"', 'data-p="portfolio"', "function renderPortfolio", 'id="pageResearch"', 'id="pageBots"',

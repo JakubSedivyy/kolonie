@@ -58,6 +58,7 @@ FRED = {   # id -> (název, jednotka, převod) ; převod "yoy" = meziroční zm�
     "VIXCLS": ("VIX - index strachu na akciích", "", None),
     "BAMLH0A0HYM2": ("Riziková prémie rizikových dluhopisů", "%", None),
 }
+MACRO_KEEP_DAYS = 7   # jak dlouho při výpadku FRED ukazovat poslední stažené číslo
 # 4. 12. 2026: CNBC (403) a Yahoo Finance (429) server na Hetzneru trvale blokovaly -> BBC a Guardian
 NEWS = {"BBC Business": "https://feeds.bbci.co.uk/news/business/rss.xml",
         "MarketWatch": "https://feeds.content.dowjones.io/public/rss/mw_topstories",
@@ -118,6 +119,16 @@ def macro_from_csv(text: str, kind: str | None = None) -> dict | None:
     monthly = s[s.index >= last - pd.Timedelta(days=3 * 365)].resample("MS").last().dropna()   # 3 roky po měsících
     return {"value": round(float(s.iloc[-1]), 2), "date": last.strftime("%Y-%m-%d"), "m1": at(28), "y1": at(360),
             "hist": [[d.strftime("%Y-%m"), round(float(v), 2)] for d, v in monthly.items()]}
+
+
+def last_known(old: dict | None, now: datetime) -> dict | None:
+    """Číslo z minulého přehledu pro případ výpadku zdroje; starší než MACRO_KEEP_DAYS už nepoužít."""
+    try:
+        if old and now - datetime.fromisoformat(old["fetched"]) <= timedelta(days=MACRO_KEEP_DAYS):
+            return {**old, "stale": True}
+    except (KeyError, TypeError, ValueError):                      # záznam ze staré verze bez času stažení
+        pass
+    return None
 
 
 def parse_rss(xml_text: str, source: str, limit: int = 12) -> list[dict]:
@@ -303,9 +314,13 @@ class Research:
                 r.raise_for_status()
                 m = macro_from_csv(r.text, kind)
                 if m:
-                    macro[sid] = {"name": name, "unit": unit, **m}
+                    macro[sid] = {"name": name, "unit": unit, **m, "fetched": now.isoformat(timespec="seconds")}
             except Exception as e:
                 errors.append(f"FRED {sid}: {e}"[:160])
+            if sid not in macro:                                   # výpadek FRED (19. 12. 2026: 403) -> poslední známé číslo
+                old = last_known(self.state.get("macro", {}).get(sid), now)
+                if old:
+                    macro[sid] = old
         for src, url in NEWS.items():
             try:
                 r = self.s.get(url, timeout=15)
@@ -331,7 +346,8 @@ def text(st: dict) -> str:
                      f"{'nad' if m.get('above200') else 'pod'} 200d průměrem")
     lines.append("")
     for sid, m in st.get("macro", {}).items():
-        lines.append(f"{m['name']}: {m['value']} {m['unit']} ({m['date']}, před rokem {m.get('y1')})")
+        lines.append(f"{m['name']}: {m['value']} {m['unit']} ({m['date']}, před rokem {m.get('y1')})"
+                     + (f" - zdroj teď neodpovídá, staženo {m['fetched'][:10]}" if m.get("stale") else ""))
     if st.get("errors"):
         lines += ["", "CHYBY: " + " | ".join(st["errors"])]
     return "\n".join(lines) + "\n"
