@@ -1,2 +1,1 @@
-Dec 19 09:11:06 ubuntu-1gb-hel1-1 python[981642]: 2026-12-19 09:11:06,406 WARNING colony.trends: radar gdelt: 429 -> pauza 60 min
-Dec 19 09:11:09 ubuntu-1gb-hel1-1 python[981642]: 2026-12-19 09:11:09,475 WARNING colony: clock: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+Dec 19 10:23:05 ubuntu-1gb-hel1-1 python[981642]: 2026-12-19 10:23:05,131 WARNING colony.trends: radar gdelt: 429 -> pauza 60 min
