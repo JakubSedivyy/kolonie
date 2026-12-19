@@ -61,11 +61,9 @@ Stín Velký [ALIVE] $957.13 (-4.29 %) | obchodů 37, úspěšnost 41 %, PF 0.78
 
 CELKEM (živí boti) $54595.33 z $56000 (-2.51 %)
 HŘBITOV: Orbit ($1001, 2 obch.), Trendy ($996, 12 obch.), Memec ($993, 39 obch.), Vlna ($976, 14 obch.), Šeptač ($999, 0 obch.), Medvěd ($935, 18 obch.), Kapitán ($999, 0 obch.), Degen II ($996, 5 obch.), Lovec ($965, 10 obch.), Stín ($949, 75 obch.), Stín Rychlý ($799, 48 obch.), Věštec ($999, 0 obch.)
-SROVNÁNÍ S TRHEM od 2026-11-02 (kdyby se jen drželo): S&P 500 -3.3 %, bitcoin -39.9 %
+SROVNÁNÍ S TRHEM od 2026-11-02 (kdyby se jen drželo): S&P 500 -3.3 %, bitcoin -39.6 %
 
 POSLEDNÍ UDÁLOSTI:
-   2026-12-18T07:01:02+00:00 🛡️ Stín Velký: max 25% peněženky v jednom symbolu - nákup BCH/USD zmenšila z $321 na $243
-   2026-12-18T07:01:02+00:00 🐻 Stín Velký (simulace) otevřel short BCH/USD za $243 @ 177.62, stop 184.725 - sestupný trend, -2.6 % za 24 h · paměť: podobné obchody
    2026-12-18T12:00:58+00:00 🛡️ Stín Opatrný: max 25% peněženky v jednom symbolu - nákup BTC/USD zmenšila z $370 na $206
    2026-12-18T12:00:58+00:00 🐻 Stín Opatrný (simulace) otevřel short BTC/USD za $206 @ 44475.4, stop 46254.4 - sestupný trend, -2.7 % za 24 h · paměť: podobné obch
    2026-12-18T12:01:02+00:00 🛡️ Stín Velký: max 25% peněženky v jednom symbolu - nákup BTC/USD zmenšila z $322 na $244
@@ -80,5 +78,7 @@ POSLEDNÍ UDÁLOSTI:
    2026-12-18T18:01:04+00:00 🔻 Stín Velký (simulace) uzavřel short BCH/USD: -1.72 $ (-0.7 %) - stop-loss
    2026-12-18T21:15:02+00:00 📊 Denní souhrn 18.12. · nálada trhu: risk_on
 💀 Orbit: $1000.91 (+0.1 %) · 2 obch. · úspěšnost 50 % · PF 2.33 · ✝ vyřazen na přání Jaku
+   2026-12-19T07:07:22+00:00 🐣 Kolonie startuje (papírový účet). Boti: Orbit, Trendy, Memec, Vlna, Šeptač, Medvěd, Kapitán, Kompas, Lev, Sokol, Spořič, Portfolio, 
+   2026-12-19T07:07:24+00:00 🌡️ Nálada trhu: neutral → risk_on (BTC ↑, S&P ↑)
 
-GROK (radar trendů): Grok odmítl klíč, pauza do 2026-12-19T05:32 - HTTP 400: {"code":"invalid-argument","error":"Incorrect API key provided. You can obtain an API key 
+GROK (radar trendů): Grok odmítl klíč, pauza do 2026-12-19T13:07 - HTTP 400: {"code":"invalid-argument","error":"Incorrect API key provided. You can obtain an API key 
