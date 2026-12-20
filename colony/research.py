@@ -58,6 +58,7 @@ FRED = {   # id -> (název, jednotka, převod) ; převod "yoy" = meziroční zm�
     "VIXCLS": ("VIX - index strachu na akciích", "", None),
     "BAMLH0A0HYM2": ("Riziková prémie rizikových dluhopisů", "%", None),
 }
+MACRO_FRESH_H = 12    # čísla se mění nejvýš denně -> mladší než tohle znovu nestahovat (FRED při častých dotazech blokuje)
 MACRO_KEEP_DAYS = 7   # jak dlouho při výpadku FRED ukazovat poslední stažené číslo
 # 4. 12. 2026: CNBC (403) a Yahoo Finance (429) server na Hetzneru trvale blokovaly -> BBC a Guardian
 NEWS = {"BBC Business": "https://feeds.bbci.co.uk/news/business/rss.xml",
@@ -119,6 +120,16 @@ def macro_from_csv(text: str, kind: str | None = None) -> dict | None:
     monthly = s[s.index >= last - pd.Timedelta(days=3 * 365)].resample("MS").last().dropna()   # 3 roky po měsících
     return {"value": round(float(s.iloc[-1]), 2), "date": last.strftime("%Y-%m-%d"), "m1": at(28), "y1": at(360),
             "hist": [[d.strftime("%Y-%m"), round(float(v), 2)] for d, v in monthly.items()]}
+
+
+def still_fresh(old: dict | None, now: datetime) -> dict | None:
+    """Nedávno stažené číslo, které není potřeba stahovat znovu."""
+    try:
+        if old and now - datetime.fromisoformat(old["fetched"]) < timedelta(hours=MACRO_FRESH_H):
+            return {k: v for k, v in old.items() if k != "stale"}
+    except (KeyError, TypeError, ValueError):
+        pass
+    return None
 
 
 def last_known(old: dict | None, now: datetime) -> dict | None:
@@ -309,6 +320,10 @@ class Research:
         except Exception as e:
             errors.append(f"firmy: {e}"[:160])
         for sid, (name, unit, kind) in FRED.items():
+            fresh = still_fresh(self.state.get("macro", {}).get(sid), now)
+            if fresh:
+                macro[sid] = fresh
+                continue
             try:
                 r = self.s.get("https://fred.stlouisfed.org/graph/fredgraph.csv", params={"id": sid}, timeout=15)
                 r.raise_for_status()

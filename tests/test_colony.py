@@ -1765,7 +1765,9 @@ def test_research_keeps_last_macro_value_when_fred_blocks():
     class Sess:
         headers = {}
         dead = False
+        asked = []
         def get(self, url, params=None, timeout=None):
+            self.asked.append((params or {}).get("id"))
             if "fred" in url and not self.dead:
                 return Resp()
             raise ConnectionError("403")
@@ -1775,8 +1777,11 @@ def test_research_keeps_last_macro_value_when_fred_blocks():
     t0 = datetime(2026, 12, 18, 22, tzinfo=timezone.utc)
     r.state = r.build(t0)
     assert not r.state["macro"]["UNRATE"].get("stale")
-    s.dead = True
-    for h in (2, 4):                                                  # i druhý výpadek po sobě drží původní čas stažení
+    s.dead, s.asked = True, []
+    r.state = r.build(t0 + timedelta(hours=R.MACRO_FRESH_H - 1))      # čerstvé číslo: FRED se vůbec neptá, nic není "staré"
+    assert "UNRATE" not in s.asked and not r.state["macro"]["UNRATE"].get("stale")
+    assert not any("FRED UNRATE" in e for e in r.state["errors"])
+    for h in (13, 15):                                                 # i druhý výpadek po sobě drží původní čas stažení
         r.state = r.build(t0 + timedelta(hours=h))
     m = r.state["macro"]["UNRATE"]
     assert m["value"] == 2.5 and m["stale"] and m["fetched"].startswith("2026-12-18T22")
