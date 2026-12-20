@@ -61,11 +61,9 @@ Stín Velký [ALIVE] $957.08 (-4.29 %) | obchodů 37, úspěšnost 41 %, PF 0.78
 
 CELKEM (živí boti) $54594.98 z $56000 (-2.51 %)
 HŘBITOV: Orbit ($1001, 2 obch.), Trendy ($996, 12 obch.), Memec ($993, 39 obch.), Vlna ($976, 14 obch.), Šeptač ($999, 0 obch.), Medvěd ($935, 18 obch.), Kapitán ($999, 0 obch.), Degen II ($996, 5 obch.), Lovec ($965, 10 obch.), Stín ($949, 75 obch.), Stín Rychlý ($799, 48 obch.), Věštec ($999, 0 obch.)
-SROVNÁNÍ S TRHEM od 2026-11-02 (kdyby se jen drželo): S&P 500 -3.3 %, bitcoin -40.6 %
+SROVNÁNÍ S TRHEM od 2026-11-02 (kdyby se jen drželo): S&P 500 -3.3 %, bitcoin -40.5 %
 
 POSLEDNÍ UDÁLOSTI:
-   2026-12-18T12:01:02+00:00 🐻 Stín Velký (simulace) otevřel short BTC/USD za $244 @ 44475.4, stop 46254.4 - sestupný trend, -2.7 % za 24 h · paměť: podobné obchod
-   2026-12-18T12:01:03+00:00 🛡️ Stín Velký: max 25% peněženky v jednom symbolu - nákup SOL/USD zmenšila z $325 na $246
    2026-12-18T12:01:03+00:00 🐻 Stín Velký (simulace) otevřel short SOL/USD za $246 @ 55.239, stop 57.4486 - sestupný trend, -3.1 % za 24 h · paměť: podobné obchody
    2026-12-18T16:06:49+00:00 🌡️ Nálada trhu: neutral → risk_on (BTC ↑, S&P ↑)
    2026-12-18T17:01:02+00:00 🔻 Stín Opatrný (simulace) uzavřel short BTC/USD: -5.36 $ (-2.6 %) - stop-loss
@@ -81,5 +79,7 @@ POSLEDNÍ UDÁLOSTI:
 💀 Orbit: $1000.91 (+0.1 %) · 2 obch. · úspěšnost 50 % · PF 2.33 · ✝ vyřazen na přání Jaku
    2026-12-20T05:07:38+00:00 🌡️ Nálada trhu: risk_on → neutral (BTC ↓, S&P ↑)
    2026-12-20T06:07:38+00:00 🌡️ Nálada trhu: neutral → risk_on (BTC ↑, S&P ↑)
+   2026-12-20T06:55:22+00:00 🐣 Kolonie startuje (papírový účet). Boti: Orbit, Trendy, Memec, Vlna, Šeptač, Medvěd, Kapitán, Kompas, Lev, Sokol, Spořič, Portfolio, 
+   2026-12-20T06:55:23+00:00 🌡️ Nálada trhu: neutral → risk_on (BTC ↑, S&P ↑)
 
-GROK (radar trendů): Grok odmítl klíč, pauza do 2026-12-20T05:14 - HTTP 400: {"code":"invalid-argument","error":"Incorrect API key provided. You can obtain an API key 
+GROK (radar trendů): Grok odmítl klíč, pauza do 2026-12-20T12:55 - HTTP 400: {"code":"invalid-argument","error":"Incorrect API key provided. You can obtain an API key 
