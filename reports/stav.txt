@@ -45,7 +45,8 @@ Portfolio [ALIVE] $48971.21 (-2.06 %) | obchodů 9, úspěšnost 44 %, PF 0.55, 
    2026-12-02T14:40 VGIT: -17.60 $ (-0.6 %) přestavba portfolia: už v něm nemá místo
    2026-12-02T14:40 XLRE: +0.74 $ (+0.2 %) přestavba portfolia: už v něm nemá místo
 
-Stín Opatrný [ALIVE] $813.54 (-18.65 %) | obchodů 30, úspěšnost 13 %, PF 0.19, max propad 18.8 %, poplatky $8.13
+Stín Opatrný [ALIVE] $813.31 (-18.67 %) | obchodů 30, úspěšnost 13 %, PF 0.19, max propad 18.8 %, poplatky $8.26
+   SHORT SHIB/USD: prodáno za 3.1934e-06, teď 3.195e-06 (-0.1 %) - sestupný trend, -3.2 % za 24 h · paměť: podobné obchody -0.7 % -> sázk
    2026-12-17T01:00 LINK/USD: -8.58 $ (-4.0 %) stop-loss
    2026-12-17T10:00 XTZ/USD: -9.06 $ (-4.1 %) stop-loss
    2026-12-17T15:00 SUSHI/USD: -8.76 $ (-4.2 %) stop-loss
@@ -59,14 +60,11 @@ Stín Velký [ALIVE] $957.08 (-4.29 %) | obchodů 37, úspěšnost 41 %, PF 0.78
    2026-12-18T17:00 SOL/USD: -7.50 $ (-3.0 %) stop-loss
    2026-12-18T18:00 BCH/USD: -1.72 $ (-0.7 %) stop-loss
 
-CELKEM (živí boti) $54594.98 z $56000 (-2.51 %)
+CELKEM (živí boti) $54594.75 z $56000 (-2.51 %)
 HŘBITOV: Orbit ($1001, 2 obch.), Trendy ($996, 12 obch.), Memec ($993, 39 obch.), Vlna ($976, 14 obch.), Šeptač ($999, 0 obch.), Medvěd ($935, 18 obch.), Kapitán ($999, 0 obch.), Degen II ($996, 5 obch.), Lovec ($965, 10 obch.), Stín ($949, 75 obch.), Stín Rychlý ($799, 48 obch.), Věštec ($999, 0 obch.)
-SROVNÁNÍ S TRHEM od 2026-11-02 (kdyby se jen drželo): S&P 500 -3.3 %, bitcoin -39.7 %
+SROVNÁNÍ S TRHEM od 2026-11-02 (kdyby se jen drželo): S&P 500 -3.3 %, bitcoin -41.1 %
 
 POSLEDNÍ UDÁLOSTI:
-   2026-12-18T17:01:02+00:00 🔻 Stín Opatrný (simulace) uzavřel short BTC/USD: -5.36 $ (-2.6 %) - stop-loss
-   2026-12-18T17:01:09+00:00 🔻 Stín Velký (simulace) uzavřel short BTC/USD: -6.36 $ (-2.6 %) - stop-loss
-   2026-12-18T17:01:10+00:00 🔻 Stín Velký (simulace) uzavřel short SOL/USD: -7.50 $ (-3.0 %) - stop-loss
    2026-12-18T18:00:59+00:00 🔻 Stín Opatrný (simulace) uzavřel short BCH/USD: -1.45 $ (-0.7 %) - stop-loss
    2026-12-18T18:01:04+00:00 🔻 Stín Velký (simulace) uzavřel short BCH/USD: -1.72 $ (-0.7 %) - stop-loss
    2026-12-18T21:15:02+00:00 📊 Denní souhrn 18.12. · nálada trhu: risk_on
@@ -81,5 +79,8 @@ POSLEDNÍ UDÁLOSTI:
    2026-12-20T06:55:23+00:00 🌡️ Nálada trhu: neutral → risk_on (BTC ↑, S&P ↑)
    2026-12-20T10:55:23+00:00 🌡️ Nálada trhu: risk_on → neutral (BTC ↓, S&P ↑)
    2026-12-20T11:55:39+00:00 🌡️ Nálada trhu: neutral → risk_on (BTC ↑, S&P ↑)
+   2026-12-20T14:55:40+00:00 🌡️ Nálada trhu: risk_on → neutral (BTC ↓, S&P ↑)
+   2026-12-20T15:00:48+00:00 🛡️ Stín Opatrný: max 25% peněženky v jednom symbolu - nákup SHIB/USD zmenšila z $366 na $203
+   2026-12-20T15:00:48+00:00 🐻 Stín Opatrný (simulace) otevřel short SHIB/USD za $203 @ 3.195e-06, stop 3.3228e-06 - sestupný trend, -3.2 % za 24 h · paměť: podobn
 
-GROK (radar trendů): Grok odmítl klíč, pauza do 2026-12-20T12:55 - HTTP 400: {"code":"invalid-argument","error":"Incorrect API key provided. You can obtain an API key 
+GROK (radar trendů): Grok odmítl klíč, pauza do 2026-12-20T20:56 - HTTP 400: {"code":"invalid-argument","error":"Incorrect API key provided. You can obtain an API key 
