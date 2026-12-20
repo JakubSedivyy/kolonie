@@ -61,7 +61,7 @@ Stín Velký [ALIVE] $957.08 (-4.29 %) | obchodů 37, úspěšnost 41 %, PF 0.78
 
 CELKEM (živí boti) $54594.98 z $56000 (-2.51 %)
 HŘBITOV: Orbit ($1001, 2 obch.), Trendy ($996, 12 obch.), Memec ($993, 39 obch.), Vlna ($976, 14 obch.), Šeptač ($999, 0 obch.), Medvěd ($935, 18 obch.), Kapitán ($999, 0 obch.), Degen II ($996, 5 obch.), Lovec ($965, 10 obch.), Stín ($949, 75 obch.), Stín Rychlý ($799, 48 obch.), Věštec ($999, 0 obch.)
-SROVNÁNÍ S TRHEM od 2026-11-02 (kdyby se jen drželo): S&P 500 -3.3 %, bitcoin -40.1 %
+SROVNÁNÍ S TRHEM od 2026-11-02 (kdyby se jen drželo): S&P 500 -3.3 %, bitcoin -40.0 %
 
 POSLEDNÍ UDÁLOSTI:
    2026-12-18T12:00:58+00:00 🐻 Stín Opatrný (simulace) otevřel short BTC/USD za $206 @ 44475.4, stop 46254.4 - sestupný trend, -2.7 % za 24 h · paměť: podobné obch
