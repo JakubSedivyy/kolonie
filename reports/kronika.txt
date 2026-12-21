@@ -1,5 +1,5 @@
 KRONIKA - posledních 7 dní (archiv od začátku: state/kronika.db)
-Celkem zapsáno: 1558 signálů, 303 obchodů, 1186 hodinových snímků radaru, 1162 událostí
+Celkem zapsáno: 1558 signálů, 303 obchodů, 1187 hodinových snímků radaru, 1162 událostí
 
 NEKOUPENÉ SIGNÁLY A JAK BY DOPADLY (stínové obchody):
   Stín Opatrný | paměť: když nálada trhu = risk_off            |  26x, vyhrálo by 0, průměr -4.5 %
@@ -16,7 +16,7 @@ NEKOUPENÉ SIGNÁLY A JAK BY DOPADLY (stínové obchody):
 UZAVŘENÉ OBCHODY:
   Stín Opatrný |   6 obchodů, 0 výher, průměr -3.2 %, celkem -41.27 $
   Stín Rychlý |   6 obchodů, 0 výher, průměr -2.1 %, celkem -25.97 $
-  Stín Velký |  11 obchodů, 6 výher, průměr +0.1 %, celkem +2.15 $
+  Stín Velký |  10 obchodů, 5 výher, průměr -0.3 %, celkem -7.29 $
 
 NEJČASTĚJŠÍ COINY NA RADARU:
-  BTC (168h), CATE (123h), ETH (98h), SOL (97h), FLOKI (79h), STRK (70h), VVV (66h), TOSHI (59h), HYPE (57h), ZEC (54h), TAO (54h), SUI (53h), NATIX (44h), XRP (40h), KEYCAT (40h), ONDO (37h), PONS (31h), BROK (29h), ENA (28h), NEAR (26h)
+  BTC (168h), CATE (122h), ETH (99h), SOL (98h), FLOKI (80h), STRK (70h), VVV (67h), TOSHI (58h), HYPE (57h), ZEC (54h), SUI (53h), TAO (53h), NATIX (44h), XRP (39h), KEYCAT (39h), ONDO (38h), PONS (31h), BROK (29h), ENA (28h), KIBSHI (26h)
