@@ -45,28 +45,28 @@ Portfolio [ALIVE] $49370.89 (-1.26 %) | obchodů 9, úspěšnost 44 %, PF 0.55, 
    2026-12-02T14:40 VGIT: -17.60 $ (-0.6 %) přestavba portfolia: už v něm nemá místo
    2026-12-02T14:40 XLRE: +0.74 $ (+0.2 %) přestavba portfolia: už v něm nemá místo
 
-Stín Opatrný [ALIVE] $828.74 (-17.13 %) | obchodů 30, úspěšnost 13 %, PF 0.19, max propad 19.0 %, poplatky $8.38
-   SHORT SHIB/USD: prodáno za 3.1934e-06, teď 3.115e-06 (+2.5 %) - sestupný trend, -3.2 % za 24 h · paměť: podobné obchody -0.7 % -> sázk
-   SHORT AVAX/USD: prodáno za 5.97345, teď 5.663 (+5.2 %) - sestupný trend, -2.6 % za 24 h · paměť: podobné obchody -0.6 % -> sázk
+Stín Opatrný [ALIVE] $830.17 (-16.98 %) | obchodů 30, úspěšnost 13 %, PF 0.19, max propad 19.0 %, poplatky $8.38
+   SHORT SHIB/USD: prodáno za 3.1934e-06, teď 3.105e-06 (+2.8 %) - sestupný trend, -3.2 % za 24 h · paměť: podobné obchody -0.7 % -> sázk
+   SHORT AVAX/USD: prodáno za 5.97345, teď 5.63945 (+5.6 %) - sestupný trend, -2.6 % za 24 h · paměť: podobné obchody -0.6 % -> sázk
    2026-12-17T01:00 LINK/USD: -8.58 $ (-4.0 %) stop-loss
    2026-12-17T10:00 XTZ/USD: -9.06 $ (-4.1 %) stop-loss
    2026-12-17T15:00 SUSHI/USD: -8.76 $ (-4.2 %) stop-loss
    2026-12-18T17:00 BTC/USD: -5.36 $ (-2.6 %) stop-loss
    2026-12-18T18:00 BCH/USD: -1.45 $ (-0.7 %) stop-loss
 
-Stín Velký [ALIVE] $995.26 (-0.47 %) | obchodů 37, úspěšnost 41 %, PF 0.78, max propad 13.6 %, poplatky $11.83
-   SHORT AVAX/USD: prodáno za 5.97345, teď 5.663 (+5.2 %) - sestupný trend, -2.6 % za 24 h
-   SHORT DOT/USD: prodáno za 0.574667, teď 0.530846 (+7.6 %) - sestupný trend, -3.8 % za 24 h · paměť: podobné obchody +0.5 % -> sázk
-   SHORT XRP/USD: prodáno za 0.769499, teď 0.742807 (+3.5 %) - sestupný trend, -2.7 % za 24 h · paměť: podobné obchody +0.6 % -> sázk
+Stín Velký [ALIVE] $999.03 (-0.10 %) | obchodů 37, úspěšnost 41 %, PF 0.78, max propad 13.6 %, poplatky $11.83
+   SHORT AVAX/USD: prodáno za 5.97345, teď 5.63945 (+5.6 %) - sestupný trend, -2.6 % za 24 h
+   SHORT DOT/USD: prodáno za 0.574667, teď 0.525745 (+8.5 %) - sestupný trend, -3.8 % za 24 h · paměť: podobné obchody +0.5 % -> sázk
+   SHORT XRP/USD: prodáno za 0.769499, teď 0.740445 (+3.8 %) - sestupný trend, -2.7 % za 24 h · paměť: podobné obchody +0.6 % -> sázk
    2026-12-17T03:00 LINK/USD: -9.57 $ (-3.8 %) stop-loss
    2026-12-17T15:00 LTC/USD: -6.71 $ (-2.7 %) trend se otočil nahoru
    2026-12-18T17:00 BTC/USD: -6.36 $ (-2.6 %) stop-loss
    2026-12-18T17:00 SOL/USD: -7.50 $ (-3.0 %) stop-loss
    2026-12-18T18:00 BCH/USD: -1.72 $ (-0.7 %) stop-loss
 
-CELKEM (živí boti) $55034.67 z $56000 (-1.72 %)
+CELKEM (živí boti) $55039.87 z $56000 (-1.71 %)
 HŘBITOV: Orbit ($1001, 2 obch.), Trendy ($996, 12 obch.), Memec ($993, 39 obch.), Vlna ($976, 14 obch.), Šeptač ($999, 0 obch.), Medvěd ($935, 18 obch.), Kapitán ($999, 0 obch.), Degen II ($996, 5 obch.), Lovec ($965, 10 obch.), Stín ($949, 75 obch.), Stín Rychlý ($799, 48 obch.), Věštec ($999, 0 obch.)
-SROVNÁNÍ S TRHEM od 2026-11-02 (kdyby se jen drželo): S&P 500 -2.7 %, bitcoin -42.1 %
+SROVNÁNÍ S TRHEM od 2026-11-02 (kdyby se jen drželo): S&P 500 -2.7 %, bitcoin -42.2 %
 
 POSLEDNÍ UDÁLOSTI:
    2026-12-20T22:00:38+00:00 🐻 Stín Opatrný (simulace) otevřel short AVAX/USD za $203 @ 5.97644, stop 6.2155 - sestupný trend, -2.6 % za 24 h · paměť: podobné obch
