@@ -1,4 +1,4 @@
-VÝZKUM 2026-12-23T07:11:50+00:00 | Fakta a signály z dat, ne investiční doporučení. Rozhodnutí je na tobě.
+VÝZKUM 2026-12-23T09:11:50+00:00 | Fakta a signály z dat, ne investiční doporučení. Rozhodnutí je na tobě.
 
 [opatrnost] Americké akcie jsou pod 200denním průměrem - S&P 500 je pod dlouhým průměrem (měsíc +1.2 %). Historicky jsou pak propady hlubší. (riziko: Pod průměrem často vznikají i nejlepší nákupní příležitosti - jen s větším kolísáním.)
 [trh] Šíře trhu: 7 z 11 sektorů roste v dlouhém trendu - Když roste většina sektorů, růst stojí na širokých základech. Když jen pár, je křehčí. (riziko: Jen orientační ukazatel, ne signál k nákupu.)
@@ -35,13 +35,13 @@ DBC      Suroviny                       měsíc    +1.4 % | 12 měs.   +30 % | p
 USO      Ropa                           měsíc    +6.9 % | 12 měs.  +103 % | nad 200d průměrem
 UUP      Americký dolar                 měsíc    +2.1 % | 12 měs.   +13 % | nad 200d průměrem
 BTC/USD  Bitcoin                        měsíc   -22.7 % | 12 měs.   -46 % | pod 200d průměrem
-ETH/USD  Ethereum                       měsíc   -10.9 % | 12 měs.   -49 % | pod 200d průměrem
-SOL/USD  Solana                         měsíc   -18.5 % | 12 měs.   -53 % | pod 200d průměrem
+ETH/USD  Ethereum                       měsíc   -11.0 % | 12 měs.   -49 % | pod 200d průměrem
+SOL/USD  Solana                         měsíc   -17.9 % | 12 měs.   -52 % | pod 200d průměrem
 
 Úrok centrální banky USA (Fed): 3.88 % (2026-11-01, před rokem 3.88)
 Inflace v USA (meziročně): 3.73 % (2026-11-01, před rokem 2.99)
 Nezaměstnanost v USA: 4.0 % (2026-11-01, před rokem 4.5)
-Výnos 10letého dluhopisu USA: 4.98 % (2026-12-18, před rokem 4.18)
+Výnos 10letého dluhopisu USA: 5.02 % (2026-12-21, před rokem 4.14)
 Výnosová křivka (10 let minus 2 roky): 0.17 b. (2026-12-22, před rokem 0.68)
 VIX - index strachu na akciích: 17.0  (2026-12-21, před rokem 13.6)
 Riziková prémie rizikových dluhopisů: 3.57 % (2026-12-21, před rokem 2.86)
