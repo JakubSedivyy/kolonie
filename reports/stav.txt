@@ -1,11 +1,11 @@
 ŽIVÝ STAV KOLONIE (papír) | běží od 2026-11-02T11:46 UTC
 
-Kompas [ALIVE] $985.04 (-1.50 %) | obchodů 0, úspěšnost 0 %, PF 0.00, max propad 4.6 %, poplatky $0.0
+Kompas [ALIVE] $984.99 (-1.50 %) | obchodů 0, úspěšnost 0 %, PF 0.00, max propad 4.6 %, poplatky $0.0
    otevřeno VTI: nákup 368.036, teď 362.05 (-1.6 %) - mezi 3 nejsilnějšími ETF (průměrný růst 3/6/12 měs. +4.0 %)
    otevřeno DBC: nákup 29.4168, teď 28.44 (-3.3 %) - mezi 3 nejsilnějšími ETF (průměrný růst 3/6/12 měs. +11.2 %)
    otevřeno VNQ: nákup 96.0332, teď 96.93 (+0.9 %) - mezi 3 nejsilnějšími ETF (průměrný růst 3/6/12 měs. +4.7 %)
 
-Lev [ALIVE] $949.89 (-5.01 %) | obchodů 2, úspěšnost 0 %, PF 0.00, max propad 9.3 %, poplatky $0.0
+Lev [ALIVE] $949.84 (-5.02 %) | obchodů 2, úspěšnost 0 %, PF 0.00, max propad 9.3 %, poplatky $0.0
    otevřeno LLY: nákup 1462.96, teď 1330.1 (-9.1 %) - 3. nejsilnější velká firma (6 měs. +25 %), nad 200denním průměrem
    otevřeno MA: nákup 667.504, teď 672.735 (+0.8 %) - 2. nejsilnější velká firma (6 měs. +25 %), nad 200denním průměrem
    otevřeno V: nákup 430.027, teď 440.21 (+2.4 %) - 4. nejsilnější velká firma (6 měs. +23 %), nad 200denním průměrem
@@ -14,15 +14,15 @@ Lev [ALIVE] $949.89 (-5.01 %) | obchodů 2, úspěšnost 0 %, PF 0.00, max propa
    2026-11-17T14:30 META: -3.92 $ (-2.1 %) trend zlomen (pod 200denním průměrem nebo 6 měsíců bez růstu)
    2026-12-14T14:31 MSFT: -29.93 $ (-15.8 %) trend zlomen (pod 200denním průměrem nebo 6 měsíců bez růstu)
 
-Sokol [ALIVE] $972.11 (-2.79 %) | obchodů 2, úspěšnost 0 %, PF 0.00, max propad 5.7 %, poplatky $0.0
+Sokol [ALIVE] $972.06 (-2.79 %) | obchodů 2, úspěšnost 0 %, PF 0.00, max propad 5.7 %, poplatky $0.0
    2026-11-24T14:30 DIA: -12.58 $ (-2.6 %) odraz hotový (nad 5denním průměrem)
    2026-11-24T14:30 IVV: -13.46 $ (-2.8 %) odraz hotový (nad 5denním průměrem)
 
-Spořič [ALIVE] $976.57 (-2.34 %) | obchodů 0, úspěšnost 0 %, PF 0.00, max propad 10.3 %, poplatky $0.0
+Spořič [ALIVE] $976.52 (-2.35 %) | obchodů 0, úspěšnost 0 %, PF 0.00, max propad 10.3 %, poplatky $0.0
    otevřeno IBIT: nákup 28.1248, teď 26.695 (-5.1 %) - pravidelné spoření: první týdenní nákup
    otevřeno VOO: nákup 670.546, teď 675.11 (+0.7 %) - pravidelné spoření: první týdenní nákup
 
-Portfolio [ALIVE] $49602.52 (-0.79 %) | obchodů 9, úspěšnost 44 %, PF 0.55, max propad 10.0 %, poplatky $0.0
+Portfolio [ALIVE] $49602.47 (-0.80 %) | obchodů 9, úspěšnost 44 %, PF 0.55, max propad 10.0 %, poplatky $0.0
    otevřeno MSFT: nákup 472.658, teď 459.84 (-2.7 %) - výběr velkých firem: čistá marže 41 %, zisk na akcii +31 %, cloud a AI
    otevřeno V: nákup 427.183, teď 440.21 (+3.0 %) - výběr velkých firem: čistá marže 51 %, výnos z kapitálu 65 %, platby p
    otevřeno AMZN: nákup 257.923, teď 273.1 (+5.9 %) - výběr velkých firem: zisk na akcii +29 %, cloud AWS; teď hodně investu
@@ -45,21 +45,21 @@ Portfolio [ALIVE] $49602.52 (-0.79 %) | obchodů 9, úspěšnost 44 %, PF 0.55, 
    2026-12-02T14:40 VGIT: -17.60 $ (-0.6 %) přestavba portfolia: už v něm nemá místo
    2026-12-02T14:40 XLRE: +0.74 $ (+0.2 %) přestavba portfolia: už v něm nemá místo
 
-Stín Opatrný [ALIVE] $819.05 (-18.10 %) | obchodů 33, úspěšnost 18 %, PF 0.24, max propad 19.0 %, poplatky $8.87
+Stín Opatrný [ALIVE] $819.00 (-18.10 %) | obchodů 33, úspěšnost 18 %, PF 0.24, max propad 19.0 %, poplatky $8.87
    2026-12-18T17:00 BTC/USD: -5.36 $ (-2.6 %) stop-loss
    2026-12-18T18:00 BCH/USD: -1.45 $ (-0.7 %) stop-loss
    2026-12-22T15:00 SHIB/USD: +4.53 $ (+2.2 %) časový limit
    2026-12-22T21:00 AAVE/USD: -5.74 $ (-2.8 %) stop-loss
    2026-12-22T22:00 AVAX/USD: +6.88 $ (+3.4 %) trailing stop
 
-Stín Velký [ALIVE] $980.60 (-1.94 %) | obchodů 40, úspěšnost 45 %, PF 0.90, max propad 13.6 %, poplatky $12.27
+Stín Velký [ALIVE] $980.55 (-1.95 %) | obchodů 40, úspěšnost 45 %, PF 0.90, max propad 13.6 %, poplatky $12.27
    2026-12-18T17:00 SOL/USD: -7.50 $ (-3.0 %) stop-loss
    2026-12-18T18:00 BCH/USD: -1.72 $ (-0.7 %) stop-loss
    2026-12-22T21:00 DOT/USD: +14.08 $ (+5.9 %) trailing stop
    2026-12-22T21:00 XRP/USD: +1.48 $ (+0.6 %) trailing stop
    2026-12-22T22:00 AVAX/USD: +8.10 $ (+3.4 %) trailing stop
 
-CELKEM (živí boti) $55285.78 z $56000 (-1.28 %)
+CELKEM (živí boti) $55285.43 z $56000 (-1.28 %)
 HŘBITOV: Orbit ($1001, 2 obch.), Trendy ($996, 12 obch.), Memec ($993, 39 obch.), Vlna ($976, 14 obch.), Šeptač ($999, 0 obch.), Medvěd ($935, 18 obch.), Kapitán ($999, 0 obch.), Degen II ($996, 5 obch.), Lovec ($965, 10 obch.), Stín ($949, 75 obch.), Stín Rychlý ($799, 48 obch.), Věštec ($999, 0 obch.)
 SROVNÁNÍ S TRHEM od 2026-11-02 (kdyby se jen drželo): S&P 500 -2.3 %, bitcoin -40.0 %
 
@@ -82,4 +82,4 @@ POSLEDNÍ UDÁLOSTI:
    2026-12-23T21:15:01+00:00 📊 Denní souhrn 23.12. · nálada trhu: risk_on
 💀 Orbit: $1000.91 (+0.1 %) · 2 obch. · úspěšnost 50 % · PF 2.33 · ✝ vyřazen na přání Jaku
 
-GROK (radar trendů): Grok odmítl klíč, pauza do 2026-12-23T21:39 - HTTP 400: {"code":"invalid-argument","error":"Incorrect API key provided. You can obtain an API key 
+GROK (radar trendů): Grok odmítl klíč, pauza do 2026-12-24T05:41 - HTTP 400: {"code":"invalid-argument","error":"Incorrect API key provided. You can obtain an API key 

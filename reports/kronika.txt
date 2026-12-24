@@ -1,14 +1,14 @@
 KRONIKA - posledních 7 dní (archiv od začátku: state/kronika.db)
-Celkem zapsáno: 1560 signálů, 309 obchodů, 1237 hodinových snímků radaru, 1180 událostí
+Celkem zapsáno: 1560 signálů, 309 obchodů, 1238 hodinových snímků radaru, 1180 událostí
 
 NEKOUPENÉ SIGNÁLY A JAK BY DOPADLY (stínové obchody):
   Stín Opatrný | plno pozic                                    |  23x, vyhrálo by 6, průměr -2.4 %
   Stín Opatrný | paměť: když coin = TRUMP/USD                  |   2x, vyhrálo by 0, průměr -10.2 %
 
 UZAVŘENÉ OBCHODY:
-  Stín Opatrný |   9 obchodů, 2 výher, průměr -1.8 %, celkem -35.61 $
-  Stín Rychlý |   5 obchodů, 0 výher, průměr -2.3 %, celkem -23.94 $
-  Stín Velký |  10 obchodů, 5 výher, průměr +0.0 %, celkem -0.35 $
+  Stín Opatrný |   8 obchodů, 2 výher, průměr -1.6 %, celkem -27.56 $
+  Stín Rychlý |   4 obchodů, 0 výher, průměr -2.9 %, celkem -23.81 $
+  Stín Velký |   9 obchodů, 4 výher, průměr -0.2 %, celkem -5.22 $
 
 NEJČASTĚJŠÍ COINY NA RADARU:
-  BTC (168h), CATE (124h), FLOKI (113h), SOL (103h), ETH (101h), STRK (75h), VVV (75h), ONDO (74h), ZEC (60h), HYPE (53h), SUI (48h), TAO (44h), NATIX (44h), XRP (40h), TOSHI (39h), KIBSHI (28h), ENA (25h), KEYCAT (23h), PONS (23h), BROK (20h)
+  BTC (168h), CATE (123h), FLOKI (113h), SOL (103h), ETH (102h), VVV (76h), STRK (75h), ONDO (75h), ZEC (60h), HYPE (53h), SUI (48h), TAO (44h), NATIX (44h), XRP (40h), TOSHI (39h), KIBSHI (28h), ENA (25h), PONS (23h), KEYCAT (22h), SKYNET (20h)
