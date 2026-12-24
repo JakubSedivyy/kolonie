@@ -61,10 +61,9 @@ Stín Velký [ALIVE] $980.55 (-1.95 %) | obchodů 40, úspěšnost 45 %, PF 0.90
 
 CELKEM (živí boti) $55841.15 z $56000 (-0.28 %)
 HŘBITOV: Orbit ($1001, 2 obch.), Trendy ($996, 12 obch.), Memec ($993, 39 obch.), Vlna ($976, 14 obch.), Šeptač ($999, 0 obch.), Medvěd ($935, 18 obch.), Kapitán ($999, 0 obch.), Degen II ($996, 5 obch.), Lovec ($965, 10 obch.), Stín ($949, 75 obch.), Stín Rychlý ($799, 48 obch.), Věštec ($999, 0 obch.)
-SROVNÁNÍ S TRHEM od 2026-11-02 (kdyby se jen drželo): S&P 500 -1.6 %, bitcoin -38.2 %
+SROVNÁNÍ S TRHEM od 2026-11-02 (kdyby se jen drželo): S&P 500 -1.6 %, bitcoin -37.9 %
 
 POSLEDNÍ UDÁLOSTI:
-   2026-12-22T08:56:35+00:00 🌡️ Nálada trhu: neutral → risk_on (BTC ↑, S&P ↑)
    2026-12-22T09:56:48+00:00 🌡️ Nálada trhu: risk_on → neutral (BTC ↓, S&P ↑)
    2026-12-22T10:56:48+00:00 🌡️ Nálada trhu: neutral → risk_on (BTC ↑, S&P ↑)
    2026-12-22T11:56:48+00:00 🌡️ Nálada trhu: risk_on → neutral (BTC ↓, S&P ↑)
@@ -80,6 +79,8 @@ POSLEDNÍ UDÁLOSTI:
    2026-12-22T22:00:57+00:00 ✅ Stín Opatrný (simulace) uzavřel short AVAX/USD: +6.88 $ (+3.4 %) - trailing stop
    2026-12-22T22:01:03+00:00 ✅ Stín Velký (simulace) uzavřel short AVAX/USD: +8.10 $ (+3.4 %) - trailing stop
    2026-12-23T21:15:01+00:00 📊 Denní souhrn 23.12. · nálada trhu: risk_on
+💀 Orbit: $1000.91 (+0.1 %) · 2 obch. · úspěšnost 50 % · PF 2.33 · ✝ vyřazen na přání Jaku
+   2026-12-24T21:15:04+00:00 📊 Denní souhrn 24.12. · nálada trhu: risk_on
 💀 Orbit: $1000.91 (+0.1 %) · 2 obch. · úspěšnost 50 % · PF 2.33 · ✝ vyřazen na přání Jaku
 
 GROK (radar trendů): Grok odmítl klíč, pauza do 2026-12-24T21:45 - HTTP 400: {"code":"invalid-argument","error":"Incorrect API key provided. You can obtain an API key 
