@@ -1,4 +1,4 @@
-VÝZKUM 2026-12-23T23:13:01+00:00 | Fakta a signály z dat, ne investiční doporučení. Rozhodnutí je na tobě.
+VÝZKUM 2026-12-24T01:13:01+00:00 | Fakta a signály z dat, ne investiční doporučení. Rozhodnutí je na tobě.
 
 [trh] Americké akcie jsou v dlouhém růstovém trendu - S&P 500 je nad 200denním průměrem (12 měsíců +8 %, měsíc +2.0 %). (riziko: Trend se může kdykoli zlomit; nad průměrem byl trh i těsně před propady.)
 [trh] Šíře trhu: 8 z 11 sektorů roste v dlouhém trendu - Když roste většina sektorů, růst stojí na širokých základech. Když jen pár, je křehčí. (riziko: Jen orientační ukazatel, ne signál k nákupu.)
@@ -8,7 +8,7 @@ VÝZKUM 2026-12-23T23:13:01+00:00 | Fakta a signály z dat, ne investiční dopo
 [příležitost] Nejsilnější velké firmy za 6 měsíců - ACN +76 %, TMO +46 %, MA +37 %, DIS +35 %, V +33 % - všechny nad 200denním průměrem (podle tohohle vybírá i Lev). (riziko: Lev s tímhle pravidlem měl v historii propad až 33 %; jednotlivé akcie kolísají víc než index.)
 [trh] Inflace v USA 3.7 % a roste - Před rokem 3.0 %. Rostoucí inflace může Fed přimět držet úroky výš (horší pro akcie i dluhopisy). (riziko: Data jsou měsíc stará.)
 [opatrnost] Dlouhé dluhopisy jsou v poklesu - TLT je pod 200denním průměrem - rostoucí úroky srážejí ceny dlouhých dluhopisů. (riziko: Když úroky začnou klesat, dlouhé dluhopisy rostou nejvíc.)
-[opatrnost] Bitcoin pod 200denním průměrem - Měsíc -23.2 %, 12 měsíců -46 %, od maxima -46 %. (riziko: Bitcoin v historii padal až o 67 % (v našem testu 2022).)
+[opatrnost] Bitcoin pod 200denním průměrem - Měsíc -21.1 %, 12 měsíců -46 %, od maxima -46 %. (riziko: Bitcoin v historii padal až o 67 % (v našem testu 2022).)
 
 SPY      S&P 500 (500 největších US fir měsíc    +2.0 % | 12 měs.    +8 % | nad 200d průměrem
 QQQ      Nasdaq 100 (technologie)       měsíc    +4.2 % | 12 měs.    +9 % | pod 200d průměrem
@@ -34,9 +34,9 @@ IEF      Střední US dluhopisy           měsíc    -0.3 % | 12 měs.    -2 % |
 DBC      Suroviny                       měsíc    +0.7 % | 12 měs.   +29 % | pod 200d průměrem
 USO      Ropa                           měsíc    +3.1 % | 12 měs.   +96 % | nad 200d průměrem
 UUP      Americký dolar                 měsíc    +2.3 % | 12 měs.   +13 % | nad 200d průměrem
-BTC/USD  Bitcoin                        měsíc   -23.2 % | 12 měs.   -46 % | pod 200d průměrem
-ETH/USD  Ethereum                       měsíc   -11.0 % | 12 měs.   -49 % | pod 200d průměrem
-SOL/USD  Solana                         měsíc   -18.1 % | 12 měs.   -52 % | pod 200d průměrem
+BTC/USD  Bitcoin                        měsíc   -21.1 % | 12 měs.   -46 % | pod 200d průměrem
+ETH/USD  Ethereum                       měsíc    -8.9 % | 12 měs.   -48 % | pod 200d průměrem
+SOL/USD  Solana                         měsíc   -15.2 % | 12 měs.   -52 % | pod 200d průměrem
 
 Úrok centrální banky USA (Fed): 3.88 % (2026-11-01, před rokem 3.88)
 Inflace v USA (meziročně): 3.73 % (2026-11-01, před rokem 2.99)
