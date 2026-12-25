@@ -84,4 +84,4 @@ POSLEDNÍ UDÁLOSTI:
    2026-12-25T21:15:12+00:00 📊 Denní souhrn 25.12. · nálada trhu: risk_on
 💀 Orbit: $1000.91 (+0.1 %) · 2 obch. · úspěšnost 50 % · PF 2.33 · ✝ vyřazen na přání Jaku
 
-GROK (radar trendů): Grok odmítl klíč, pauza do 2026-12-25T21:01 - HTTP 400: {"code":"invalid-argument","error":"Incorrect API key provided. You can obtain an API key 
+GROK (radar trendů): Grok odmítl klíč, pauza do 2026-12-26T05:05 - HTTP 400: {"code":"invalid-argument","error":"Incorrect API key provided. You can obtain an API key 
