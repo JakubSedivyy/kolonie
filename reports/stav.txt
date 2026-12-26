@@ -45,28 +45,28 @@ Portfolio [ALIVE] $50114.74 (+0.23 %) | obchodů 9, úspěšnost 44 %, PF 0.55, 
    2026-12-02T14:40 VGIT: -17.60 $ (-0.6 %) přestavba portfolia: už v něm nemá místo
    2026-12-02T14:40 XLRE: +0.74 $ (+0.2 %) přestavba portfolia: už v něm nemá místo
 
-Stín Opatrný [ALIVE] $818.25 (-18.18 %) | obchodů 33, úspěšnost 18 %, PF 0.24, max propad 19.0 %, poplatky $9.12
-   SHORT DOT/USD: prodáno za 0.546042, teď 0.54265 (+0.6 %) - sestupný trend, -2.3 % za 24 h · paměť: podobné obchody -0.8 % -> sázk
-   SHORT LTC/USD: prodáno za 41.614, teď 41.955 (-0.8 %) - sestupný trend, -2.2 % za 24 h
+Stín Opatrný [ALIVE] $818.22 (-18.18 %) | obchodů 33, úspěšnost 18 %, PF 0.24, max propad 19.0 %, poplatky $9.12
+   SHORT DOT/USD: prodáno za 0.546042, teď 0.541036 (+0.9 %) - sestupný trend, -2.3 % za 24 h · paměť: podobné obchody -0.8 % -> sázk
+   SHORT LTC/USD: prodáno za 41.614, teď 42.0825 (-1.1 %) - sestupný trend, -2.2 % za 24 h
    2026-12-18T17:00 BTC/USD: -5.36 $ (-2.6 %) stop-loss
    2026-12-18T18:00 BCH/USD: -1.45 $ (-0.7 %) stop-loss
    2026-12-22T15:00 SHIB/USD: +4.53 $ (+2.2 %) časový limit
    2026-12-22T21:00 AAVE/USD: -5.74 $ (-2.8 %) stop-loss
    2026-12-22T22:00 AVAX/USD: +6.88 $ (+3.4 %) trailing stop
 
-Stín Velký [ALIVE] $979.39 (-2.06 %) | obchodů 40, úspěšnost 45 %, PF 0.90, max propad 13.6 %, poplatky $12.71
-   SHORT DOT/USD: prodáno za 0.546042, teď 0.54265 (+0.6 %) - sestupný trend, -2.3 % za 24 h · paměť: podobné obchody +0.6 % -> sázk
-   SHORT LTC/USD: prodáno za 41.614, teď 41.955 (-0.8 %) - sestupný trend, -2.2 % za 24 h · paměť: podobné obchody +0.9 % -> sázk
-   SHORT ADA/USD: prodáno za 0.12788, teď 0.127945 (-0.1 %) - sestupný trend, -2.8 % za 24 h
+Stín Velký [ALIVE] $979.98 (-2.00 %) | obchodů 40, úspěšnost 45 %, PF 0.90, max propad 13.6 %, poplatky $12.71
+   SHORT DOT/USD: prodáno za 0.546042, teď 0.541036 (+0.9 %) - sestupný trend, -2.3 % za 24 h · paměť: podobné obchody +0.6 % -> sázk
+   SHORT LTC/USD: prodáno za 41.614, teď 42.0825 (-1.1 %) - sestupný trend, -2.2 % za 24 h · paměť: podobné obchody +0.9 % -> sázk
+   SHORT ADA/USD: prodáno za 0.12788, teď 0.127627 (+0.2 %) - sestupný trend, -2.8 % za 24 h
    2026-12-18T17:00 SOL/USD: -7.50 $ (-3.0 %) stop-loss
    2026-12-18T18:00 BCH/USD: -1.72 $ (-0.7 %) stop-loss
    2026-12-22T21:00 DOT/USD: +14.08 $ (+5.9 %) trailing stop
    2026-12-22T21:00 XRP/USD: +1.48 $ (+0.6 %) trailing stop
    2026-12-22T22:00 AVAX/USD: +8.10 $ (+3.4 %) trailing stop
 
-CELKEM (živí boti) $55838.74 z $56000 (-0.29 %)
+CELKEM (živí boti) $55839.30 z $56000 (-0.29 %)
 HŘBITOV: Orbit ($1001, 2 obch.), Trendy ($996, 12 obch.), Memec ($993, 39 obch.), Vlna ($976, 14 obch.), Šeptač ($999, 0 obch.), Medvěd ($935, 18 obch.), Kapitán ($999, 0 obch.), Degen II ($996, 5 obch.), Lovec ($965, 10 obch.), Stín ($949, 75 obch.), Stín Rychlý ($799, 48 obch.), Věštec ($999, 0 obch.)
-SROVNÁNÍ S TRHEM od 2026-11-02 (kdyby se jen drželo): S&P 500 -1.6 %, bitcoin -36.6 %
+SROVNÁNÍ S TRHEM od 2026-11-02 (kdyby se jen drželo): S&P 500 -1.6 %, bitcoin -36.8 %
 
 POSLEDNÍ UDÁLOSTI:
    2026-12-25T21:15:12+00:00 📊 Denní souhrn 25.12. · nálada trhu: risk_on

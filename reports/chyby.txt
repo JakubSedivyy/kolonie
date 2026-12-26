@@ -1,3 +1,0 @@
-Dec 26 19:08:17 ubuntu-1gb-hel1-1 python[1103292]: 2026-12-26 19:08:17,738 WARNING colony.trends: radar gdelt: HTTPSConnectionPool(host='api.gdeltproject.org', port=443): Read timed out. (read timeout=20)
-Dec 26 19:18:03 ubuntu-1gb-hel1-1 python[1103292]: 2026-12-26 19:18:03,937 WARNING colony.trends: radar stocktwits: 403 -> pauza 360 min
-Dec 26 19:28:03 ubuntu-1gb-hel1-1 python[1103292]: 2026-12-26 19:28:03,181 WARNING colony.trends: radar gdelt: 429 -> pauza 60 min
