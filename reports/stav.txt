@@ -45,31 +45,30 @@ Portfolio [ALIVE] $50114.64 (+0.23 %) | obchodů 9, úspěšnost 44 %, PF 0.55, 
    2026-12-02T14:40 VGIT: -17.60 $ (-0.6 %) přestavba portfolia: už v něm nemá místo
    2026-12-02T14:40 XLRE: +0.74 $ (+0.2 %) přestavba portfolia: už v něm nemá místo
 
-Stín Opatrný [ALIVE] $818.95 (-18.11 %) | obchodů 34, úspěšnost 18 %, PF 0.23, max propad 19.0 %, poplatky $9.36
-   SHORT DOT/USD: prodáno za 0.546042, teď 0.53079 (+2.8 %) - sestupný trend, -2.3 % za 24 h · paměť: podobné obchody -0.8 % -> sázk
-   SHORT ADA/USD: prodáno za 0.123573, teď 0.123824 (-0.2 %) - sestupný trend, -2.6 % za 24 h · paměť: podobné obchody -1.4 % -> sázk
+Stín Opatrný [ALIVE] $820.09 (-17.99 %) | obchodů 34, úspěšnost 18 %, PF 0.23, max propad 19.0 %, poplatky $9.36
+   SHORT DOT/USD: prodáno za 0.546042, teď 0.528995 (+3.1 %) - sestupný trend, -2.3 % za 24 h · paměť: podobné obchody -0.8 % -> sázk
+   SHORT ADA/USD: prodáno za 0.123573, teď 0.123538 (+0.0 %) - sestupný trend, -2.6 % za 24 h · paměť: podobné obchody -1.4 % -> sázk
    2026-12-18T18:00 BCH/USD: -1.45 $ (-0.7 %) stop-loss
    2026-12-22T15:00 SHIB/USD: +4.53 $ (+2.2 %) časový limit
    2026-12-22T21:00 AAVE/USD: -5.74 $ (-2.8 %) stop-loss
    2026-12-22T22:00 AVAX/USD: +6.88 $ (+3.4 %) trailing stop
    2026-12-27T11:00 LTC/USD: -4.90 $ (-2.4 %) trend se otočil nahoru
 
-Stín Velký [ALIVE] $988.79 (-1.12 %) | obchodů 41, úspěšnost 44 %, PF 0.88, max propad 13.6 %, poplatky $12.85
-   SHORT DOT/USD: prodáno za 0.546042, teď 0.53079 (+2.8 %) - sestupný trend, -2.3 % za 24 h · paměť: podobné obchody +0.6 % -> sázk
-   SHORT ADA/USD: prodáno za 0.12788, teď 0.123824 (+3.2 %) - sestupný trend, -2.8 % za 24 h
+Stín Velký [ALIVE] $989.87 (-1.01 %) | obchodů 41, úspěšnost 44 %, PF 0.88, max propad 13.6 %, poplatky $13.0
+   SHORT DOT/USD: prodáno za 0.546042, teď 0.528995 (+3.1 %) - sestupný trend, -2.3 % za 24 h · paměť: podobné obchody +0.6 % -> sázk
+   SHORT ADA/USD: prodáno za 0.12788, teď 0.123538 (+3.4 %) - sestupný trend, -2.8 % za 24 h
+   SHORT XRP/USD: prodáno za 0.783268, teď 0.78366 (-0.1 %) - sestupný trend, -2.3 % za 24 h · paměť: podobné obchody +0.6 % -> sázk
    2026-12-18T18:00 BCH/USD: -1.72 $ (-0.7 %) stop-loss
    2026-12-22T21:00 DOT/USD: +14.08 $ (+5.9 %) trailing stop
    2026-12-22T21:00 XRP/USD: +1.48 $ (+0.6 %) trailing stop
    2026-12-22T22:00 AVAX/USD: +8.10 $ (+3.4 %) trailing stop
    2026-12-27T11:00 LTC/USD: -5.87 $ (-2.4 %) trend se otočil nahoru
 
-CELKEM (živí boti) $55848.34 z $56000 (-0.27 %)
+CELKEM (živí boti) $55850.56 z $56000 (-0.27 %)
 HŘBITOV: Orbit ($1001, 2 obch.), Trendy ($996, 12 obch.), Memec ($993, 39 obch.), Vlna ($976, 14 obch.), Šeptač ($999, 0 obch.), Medvěd ($935, 18 obch.), Kapitán ($999, 0 obch.), Degen II ($996, 5 obch.), Lovec ($965, 10 obch.), Stín ($949, 75 obch.), Stín Rychlý ($799, 48 obch.), Věštec ($999, 0 obch.)
-SROVNÁNÍ S TRHEM od 2026-11-02 (kdyby se jen drželo): S&P 500 -1.6 %, bitcoin -37.7 %
+SROVNÁNÍ S TRHEM od 2026-11-02 (kdyby se jen drželo): S&P 500 -1.6 %, bitcoin -38.1 %
 
 POSLEDNÍ UDÁLOSTI:
-   2026-12-26T06:00:54+00:00 🐻 Stín Opatrný (simulace) otevřel short LTC/USD za $205 @ 41.6348, stop 43.3002 - sestupný trend, -2.2 % za 24 h
-   2026-12-26T06:00:58+00:00 🛡️ Stín Velký: max 25% peněženky v jednom symbolu - nákup LTC/USD zmenšila z $323 na $245
    2026-12-26T06:00:58+00:00 🐻 Stín Velký (simulace) otevřel short LTC/USD za $245 @ 41.6348, stop 43.3002 - sestupný trend, -2.2 % za 24 h · paměť: podobné obchod
    2026-12-26T07:00:57+00:00 🛡️ Stín Velký: max 25% peněženky v jednom symbolu - nákup ADA/USD zmenšila z $323 na $245
    2026-12-26T07:00:58+00:00 🐻 Stín Velký (simulace) otevřel short ADA/USD za $245 @ 0.127944, stop 0.133062 - sestupný trend, -2.8 % za 24 h
@@ -85,5 +84,7 @@ POSLEDNÍ UDÁLOSTI:
    2026-12-27T23:52:41+00:00 🌡️ Nálada trhu: risk_on → neutral (BTC ↓, S&P ↑)
    2026-12-28T00:00:52+00:00 🛡️ Stín Opatrný: max 25% peněženky v jednom symbolu - nákup ADA/USD zmenšila z $354 na $205
    2026-12-28T00:00:52+00:00 🐻 Stín Opatrný (simulace) otevřel short ADA/USD za $205 @ 0.123635, stop 0.12858 - sestupný trend, -2.6 % za 24 h · paměť: podobné obc
+   2026-12-28T02:00:55+00:00 🛡️ Stín Velký: max 25% peněženky v jednom symbolu - nákup XRP/USD zmenšila z $326 na $247
+   2026-12-28T02:00:55+00:00 🐻 Stín Velký (simulace) otevřel short XRP/USD za $247 @ 0.78366, stop 0.815006 - sestupný trend, -2.3 % za 24 h · paměť: podobné obcho
 
 GROK (radar trendů): Grok odmítl klíč, pauza do 2026-12-28T05:18 - HTTP 400: {"code":"invalid-argument","error":"Incorrect API key provided. You can obtain an API key 
