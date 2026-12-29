@@ -45,18 +45,18 @@ Portfolio [ALIVE] $49539.93 (-0.92 %) | obchodů 9, úspěšnost 44 %, PF 0.55, 
    2026-12-02T14:40 VGIT: -17.60 $ (-0.6 %) přestavba portfolia: už v něm nemá místo
    2026-12-02T14:40 XLRE: +0.74 $ (+0.2 %) přestavba portfolia: už v něm nemá místo
 
-Stín Velký [ALIVE] $1006.13 (+0.61 %) | obchodů 43, úspěšnost 47 %, PF 0.98, max propad 13.6 %, poplatky $13.46
-   SHORT XRP/USD: prodáno za 0.783268, teď 0.74625 (+4.7 %) - sestupný trend, -2.3 % za 24 h · paměť: podobné obchody +0.6 % -> sázk
-   SHORT LTC/USD: prodáno za 39.4758, teď 39.5045 (-0.1 %) - sestupný trend, -2.9 % za 24 h · paměť: podobné obchody +0.8 % -> sázk
+Stín Velký [ALIVE] $1003.97 (+0.40 %) | obchodů 43, úspěšnost 47 %, PF 0.98, max propad 13.6 %, poplatky $13.46
+   SHORT XRP/USD: prodáno za 0.783268, teď 0.748607 (+4.4 %) - sestupný trend, -2.3 % za 24 h · paměť: podobné obchody +0.6 % -> sázk
+   SHORT LTC/USD: prodáno za 39.4758, teď 39.728 (-0.6 %) - sestupný trend, -2.9 % za 24 h · paměť: podobné obchody +0.8 % -> sázk
    2026-12-22T21:00 XRP/USD: +1.48 $ (+0.6 %) trailing stop
    2026-12-22T22:00 AVAX/USD: +8.10 $ (+3.4 %) trailing stop
    2026-12-27T11:00 LTC/USD: -5.87 $ (-2.4 %) trend se otočil nahoru
    2026-12-29T06:00 DOT/USD: +11.96 $ (+4.9 %) časový limit
    2026-12-29T08:00 ADA/USD: +8.54 $ (+3.5 %) časový limit
 
-CELKEM (živí boti) $54442.65 z $55000 (-1.01 %)
+CELKEM (živí boti) $54440.49 z $55000 (-1.02 %)
 HŘBITOV: Orbit ($1001, 2 obch.), Trendy ($996, 12 obch.), Memec ($993, 39 obch.), Vlna ($976, 14 obch.), Šeptač ($999, 0 obch.), Medvěd ($935, 18 obch.), Kapitán ($999, 0 obch.), Degen II ($996, 5 obch.), Lovec ($965, 10 obch.), Stín ($949, 75 obch.), Stín Opatrný ($804, 37 obch.), Stín Rychlý ($799, 48 obch.), Věštec ($999, 0 obch.)
-SROVNÁNÍ S TRHEM od 2026-11-02 (kdyby se jen drželo): S&P 500 -2.1 %, bitcoin -38.8 %
+SROVNÁNÍ S TRHEM od 2026-11-02 (kdyby se jen drželo): S&P 500 -2.1 %, bitcoin -38.6 %
 
 POSLEDNÍ UDÁLOSTI:
    2026-12-28T02:00:55+00:00 🐻 Stín Velký (simulace) otevřel short XRP/USD za $247 @ 0.78366, stop 0.815006 - sestupný trend, -2.3 % za 24 h · paměť: podobné obcho
