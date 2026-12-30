@@ -1,11 +1,11 @@
 ŽIVÝ STAV KOLONIE (papír) | běží od 2026-11-02T11:46 UTC
 
-Kompas [ALIVE] $979.86 (-2.01 %) | obchodů 0, úspěšnost 0 %, PF 0.00, max propad 4.6 %, poplatky $0.0
+Kompas [ALIVE] $979.81 (-2.02 %) | obchodů 0, úspěšnost 0 %, PF 0.00, max propad 4.6 %, poplatky $0.0
    otevřeno VTI: nákup 368.036, teď 362.77 (-1.4 %) - mezi 3 nejsilnějšími ETF (průměrný růst 3/6/12 měs. +4.0 %)
    otevřeno DBC: nákup 29.4168, teď 27.79 (-5.5 %) - mezi 3 nejsilnějšími ETF (průměrný růst 3/6/12 měs. +11.2 %)
    otevřeno VNQ: nákup 96.0332, teď 97.43 (+1.5 %) - mezi 3 nejsilnějšími ETF (průměrný růst 3/6/12 měs. +4.7 %)
 
-Lev [ALIVE] $960.33 (-3.97 %) | obchodů 2, úspěšnost 0 %, PF 0.00, max propad 9.3 %, poplatky $0.0
+Lev [ALIVE] $960.28 (-3.97 %) | obchodů 2, úspěšnost 0 %, PF 0.00, max propad 9.3 %, poplatky $0.0
    otevřeno LLY: nákup 1462.96, teď 1350.65 (-7.7 %) - 3. nejsilnější velká firma (6 měs. +25 %), nad 200denním průměrem
    otevřeno MA: nákup 667.504, teď 683.29 (+2.4 %) - 2. nejsilnější velká firma (6 měs. +25 %), nad 200denním průměrem
    otevřeno V: nákup 430.027, teď 446.91 (+3.9 %) - 4. nejsilnější velká firma (6 měs. +23 %), nad 200denním průměrem
@@ -14,15 +14,15 @@ Lev [ALIVE] $960.33 (-3.97 %) | obchodů 2, úspěšnost 0 %, PF 0.00, max propa
    2026-11-17T14:30 META: -3.92 $ (-2.1 %) trend zlomen (pod 200denním průměrem nebo 6 měsíců bez růstu)
    2026-12-14T14:31 MSFT: -29.93 $ (-15.8 %) trend zlomen (pod 200denním průměrem nebo 6 měsíců bez růstu)
 
-Sokol [ALIVE] $971.81 (-2.82 %) | obchodů 2, úspěšnost 0 %, PF 0.00, max propad 5.7 %, poplatky $0.0
+Sokol [ALIVE] $971.76 (-2.82 %) | obchodů 2, úspěšnost 0 %, PF 0.00, max propad 5.7 %, poplatky $0.0
    2026-11-24T14:30 DIA: -12.58 $ (-2.6 %) odraz hotový (nad 5denním průměrem)
    2026-11-24T14:30 IVV: -13.46 $ (-2.8 %) odraz hotový (nad 5denním průměrem)
 
-Spořič [ALIVE] $984.59 (-1.54 %) | obchodů 0, úspěšnost 0 %, PF 0.00, max propad 10.3 %, poplatky $0.0
+Spořič [ALIVE] $984.54 (-1.55 %) | obchodů 0, úspěšnost 0 %, PF 0.00, max propad 10.3 %, poplatky $0.0
    otevřeno IBIT: nákup 28.1248, teď 27.1 (-3.6 %) - pravidelné spoření: první týdenní nákup
    otevřeno VOO: nákup 670.546, teď 676.83 (+0.9 %) - pravidelné spoření: první týdenní nákup
 
-Portfolio [ALIVE] $49539.93 (-0.92 %) | obchodů 9, úspěšnost 44 %, PF 0.55, max propad 10.0 %, poplatky $0.0
+Portfolio [ALIVE] $49539.88 (-0.92 %) | obchodů 9, úspěšnost 44 %, PF 0.55, max propad 10.0 %, poplatky $0.0
    otevřeno MSFT: nákup 472.658, teď 461.8 (-2.3 %) - výběr velkých firem: čistá marže 41 %, zisk na akcii +31 %, cloud a AI
    otevřeno V: nákup 427.183, teď 446.91 (+4.6 %) - výběr velkých firem: čistá marže 51 %, výnos z kapitálu 65 %, platby p
    otevřeno AMZN: nákup 257.923, teď 274.01 (+6.2 %) - výběr velkých firem: zisk na akcii +29 %, cloud AWS; teď hodně investu
@@ -45,22 +45,21 @@ Portfolio [ALIVE] $49539.93 (-0.92 %) | obchodů 9, úspěšnost 44 %, PF 0.55, 
    2026-12-02T14:40 VGIT: -17.60 $ (-0.6 %) přestavba portfolia: už v něm nemá místo
    2026-12-02T14:40 XLRE: +0.74 $ (+0.2 %) přestavba portfolia: už v něm nemá místo
 
-Stín Velký [ALIVE] $1004.05 (+0.41 %) | obchodů 43, úspěšnost 47 %, PF 0.98, max propad 13.6 %, poplatky $13.46
-   SHORT XRP/USD: prodáno za 0.783268, teď 0.750595 (+4.2 %) - sestupný trend, -2.3 % za 24 h · paměť: podobné obchody +0.6 % -> sázk
-   SHORT LTC/USD: prodáno za 39.4758, teď 39.6151 (-0.4 %) - sestupný trend, -2.9 % za 24 h · paměť: podobné obchody +0.8 % -> sázk
+Stín Velký [ALIVE] $1005.54 (+0.55 %) | obchodů 43, úspěšnost 47 %, PF 0.98, max propad 13.6 %, poplatky $13.61
+   SHORT XRP/USD: prodáno za 0.783268, teď 0.749717 (+4.3 %) - sestupný trend, -2.3 % za 24 h · paměť: podobné obchody +0.6 % -> sázk
+   SHORT LTC/USD: prodáno za 39.4758, teď 39.3725 (+0.3 %) - sestupný trend, -2.9 % za 24 h · paměť: podobné obchody +0.8 % -> sázk
+   SHORT AVAX/USD: prodáno za 5.49241, teď 5.49516 (-0.1 %) - sestupný trend, -2.5 % za 24 h · paměť: podobné obchody +0.8 % -> sázk
    2026-12-22T21:00 XRP/USD: +1.48 $ (+0.6 %) trailing stop
    2026-12-22T22:00 AVAX/USD: +8.10 $ (+3.4 %) trailing stop
    2026-12-27T11:00 LTC/USD: -5.87 $ (-2.4 %) trend se otočil nahoru
    2026-12-29T06:00 DOT/USD: +11.96 $ (+4.9 %) časový limit
    2026-12-29T08:00 ADA/USD: +8.54 $ (+3.5 %) časový limit
 
-CELKEM (živí boti) $54440.57 z $55000 (-1.02 %)
+CELKEM (živí boti) $54441.81 z $55000 (-1.01 %)
 HŘBITOV: Orbit ($1001, 2 obch.), Trendy ($996, 12 obch.), Memec ($993, 39 obch.), Vlna ($976, 14 obch.), Šeptač ($999, 0 obch.), Medvěd ($935, 18 obch.), Kapitán ($999, 0 obch.), Degen II ($996, 5 obch.), Lovec ($965, 10 obch.), Stín ($949, 75 obch.), Stín Opatrný ($804, 37 obch.), Stín Rychlý ($799, 48 obch.), Věštec ($999, 0 obch.)
 SROVNÁNÍ S TRHEM od 2026-11-02 (kdyby se jen drželo): S&P 500 -2.1 %, bitcoin -38.6 %
 
 POSLEDNÍ UDÁLOSTI:
-   2026-12-28T02:00:55+00:00 🐻 Stín Velký (simulace) otevřel short XRP/USD za $247 @ 0.78366, stop 0.815006 - sestupný trend, -2.3 % za 24 h · paměť: podobné obcho
-   2026-12-28T06:00:51+00:00 ✅ Stín Opatrný (simulace) uzavřel short DOT/USD: +7.08 $ (+3.5 %) - časový limit
    2026-12-28T06:00:51+00:00 🛡️ Stín Opatrný: max 25% peněženky v jednom symbolu - nákup SHIB/USD zmenšila z $363 na $205
    2026-12-28T06:00:51+00:00 🐻 Stín Opatrný (simulace) otevřel short SHIB/USD za $205 @ 3.08e-06, stop 3.2032e-06 - sestupný trend, -2.2 % za 24 h · paměť: podobné
    2026-12-28T21:15:11+00:00 📊 Denní souhrn 28.12. · nálada trhu: neutral
@@ -77,5 +76,7 @@ POSLEDNÍ UDÁLOSTI:
 Žil 30 dní, 37 obchodů, úspěšnost 19 %. Odpočívej v pokoji.
    2026-12-29T21:15:15+00:00 📊 Denní souhrn 29.12. · nálada trhu: neutral
 💀 Orbit: $1000.91 (+0.1 %) · 2 obch. · úspěšnost 50 % · PF 2.33 · ✝ vyřazen na přání Jaku
+   2026-12-30T00:00:49+00:00 🛡️ Stín Velký: max 25% peněženky v jednom symbolu - nákup AVAX/USD zmenšila z $331 na $251
+   2026-12-30T00:00:50+00:00 🐻 Stín Velký (simulace) otevřel short AVAX/USD za $251 @ 5.49516, stop 5.71497 - sestupný trend, -2.5 % za 24 h · paměť: podobné obcho
 
-GROK (radar trendů): Grok odmítl klíč, pauza do 2026-12-29T21:29 - HTTP 400: {"code":"invalid-argument","error":"Incorrect API key provided. You can obtain an API key 
+GROK (radar trendů): Grok odmítl klíč, pauza do 2026-12-30T05:30 - HTTP 400: {"code":"invalid-argument","error":"Incorrect API key provided. You can obtain an API key 
