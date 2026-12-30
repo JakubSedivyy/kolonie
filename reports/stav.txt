@@ -45,26 +45,11 @@ Portfolio [ALIVE] $49539.88 (-0.92 %) | obchodů 9, úspěšnost 44 %, PF 0.55, 
    2026-12-02T14:40 VGIT: -17.60 $ (-0.6 %) přestavba portfolia: už v něm nemá místo
    2026-12-02T14:40 XLRE: +0.74 $ (+0.2 %) přestavba portfolia: už v něm nemá místo
 
-Stín Velký [ALIVE] $1006.18 (+0.62 %) | obchodů 43, úspěšnost 47 %, PF 0.98, max propad 13.6 %, poplatky $13.61
-   SHORT XRP/USD: prodáno za 0.783268, teď 0.747731 (+4.5 %) - sestupný trend, -2.3 % za 24 h · paměť: podobné obchody +0.6 % -> sázk
-   SHORT LTC/USD: prodáno za 39.4758, teď 39.3587 (+0.3 %) - sestupný trend, -2.9 % za 24 h · paměť: podobné obchody +0.8 % -> sázk
-   SHORT AVAX/USD: prodáno za 5.49241, teď 5.49687 (-0.1 %) - sestupný trend, -2.5 % za 24 h · paměť: podobné obchody +0.8 % -> sázk
-   2026-12-22T21:00 XRP/USD: +1.48 $ (+0.6 %) trailing stop
-   2026-12-22T22:00 AVAX/USD: +8.10 $ (+3.4 %) trailing stop
-   2026-12-27T11:00 LTC/USD: -5.87 $ (-2.4 %) trend se otočil nahoru
-   2026-12-29T06:00 DOT/USD: +11.96 $ (+4.9 %) časový limit
-   2026-12-29T08:00 ADA/USD: +8.54 $ (+3.5 %) časový limit
-
-CELKEM (živí boti) $54442.45 z $55000 (-1.01 %)
-HŘBITOV: Orbit ($1001, 2 obch.), Trendy ($996, 12 obch.), Memec ($993, 39 obch.), Vlna ($976, 14 obch.), Šeptač ($999, 0 obch.), Medvěd ($935, 18 obch.), Kapitán ($999, 0 obch.), Degen II ($996, 5 obch.), Lovec ($965, 10 obch.), Stín ($949, 75 obch.), Stín Opatrný ($804, 37 obch.), Stín Rychlý ($799, 48 obch.), Věštec ($999, 0 obch.)
-SROVNÁNÍ S TRHEM od 2026-11-02 (kdyby se jen drželo): S&P 500 -2.1 %, bitcoin -38.8 %
+CELKEM (živí boti) $53436.27 z $54000 (-1.04 %)
+HŘBITOV: Orbit ($1001, 2 obch.), Trendy ($996, 12 obch.), Memec ($993, 39 obch.), Vlna ($976, 14 obch.), Šeptač ($999, 0 obch.), Medvěd ($935, 18 obch.), Kapitán ($999, 0 obch.), Degen II ($996, 5 obch.), Lovec ($965, 10 obch.), Stín ($949, 75 obch.), Stín Opatrný ($804, 37 obch.), Stín Rychlý ($799, 48 obch.), Stín Velký ($960, 46 obch.), Věštec ($999, 0 obch.)
+SROVNÁNÍ S TRHEM od 2026-11-02 (kdyby se jen drželo): S&P 500 -2.1 %, bitcoin -37.7 %
 
 POSLEDNÍ UDÁLOSTI:
-   2026-12-28T06:00:51+00:00 🛡️ Stín Opatrný: max 25% peněženky v jednom symbolu - nákup SHIB/USD zmenšila z $363 na $205
-   2026-12-28T06:00:51+00:00 🐻 Stín Opatrný (simulace) otevřel short SHIB/USD za $205 @ 3.08e-06, stop 3.2032e-06 - sestupný trend, -2.2 % za 24 h · paměť: podobné
-   2026-12-28T21:15:11+00:00 📊 Denní souhrn 28.12. · nálada trhu: neutral
-💀 Orbit: $1000.91 (+0.1 %) · 2 obch. · úspěšnost 50 % · PF 2.33 · ✝ vyřazen na přání Jaku
-   2026-12-28T23:52:42+00:00 🌡️ Nálada trhu: neutral → risk_on (BTC ↑, S&P ↑)
    2026-12-29T02:52:42+00:00 🌡️ Nálada trhu: risk_on → neutral (BTC ↓, S&P ↑)
    2026-12-29T03:52:42+00:00 🌡️ Nálada trhu: neutral → risk_on (BTC ↑, S&P ↑)
    2026-12-29T06:00:41+00:00 ✅ Stín Velký (simulace) uzavřel short DOT/USD: +11.96 $ (+4.9 %) - časový limit
@@ -78,5 +63,10 @@ POSLEDNÍ UDÁLOSTI:
 💀 Orbit: $1000.91 (+0.1 %) · 2 obch. · úspěšnost 50 % · PF 2.33 · ✝ vyřazen na přání Jaku
    2026-12-30T00:00:49+00:00 🛡️ Stín Velký: max 25% peněženky v jednom symbolu - nákup AVAX/USD zmenšila z $331 na $251
    2026-12-30T00:00:50+00:00 🐻 Stín Velký (simulace) otevřel short AVAX/USD za $251 @ 5.49516, stop 5.71497 - sestupný trend, -2.5 % za 24 h · paměť: podobné obcho
+   2026-12-30T05:53:16+00:00 🌡️ Nálada trhu: neutral → risk_on (BTC ↑, S&P ↑)
+   2026-12-30T06:00:49+00:00 💀 Stín Velký UMŘEL: za 30 dní nevydělal ($997.88)
+Žil 30 dní, 46 obchodů, úspěšnost 43 %. Odpočívej v pokoji.
+   2026-12-30T06:07:06+00:00 🐣 Kolonie startuje (papírový účet). Boti: Orbit, Trendy, Memec, Vlna, Šeptač, Medvěd, Kapitán, Kompas, Lev, Sokol, Spořič, Portfolio, 
+   2026-12-30T06:07:07+00:00 🌡️ Nálada trhu: neutral → risk_on (BTC ↑, S&P ↑)
 
-GROK (radar trendů): Grok odmítl klíč, pauza do 2026-12-30T05:30 - HTTP 400: {"code":"invalid-argument","error":"Incorrect API key provided. You can obtain an API key 
+GROK (radar trendů): Grok odmítl klíč, pauza do 2026-12-30T12:07 - HTTP 400: {"code":"invalid-argument","error":"Incorrect API key provided. You can obtain an API key 
