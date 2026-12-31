@@ -47,7 +47,7 @@ Portfolio [ALIVE] $49129.47 (-1.74 %) | obchodů 9, úspěšnost 44 %, PF 0.55, 
 
 CELKEM (živí boti) $53007.55 z $54000 (-1.84 %)
 HŘBITOV: Orbit ($1001, 2 obch.), Trendy ($996, 12 obch.), Memec ($993, 39 obch.), Vlna ($976, 14 obch.), Šeptač ($999, 0 obch.), Medvěd ($935, 18 obch.), Kapitán ($999, 0 obch.), Degen II ($996, 5 obch.), Lovec ($965, 10 obch.), Stín ($949, 75 obch.), Stín Opatrný ($804, 37 obch.), Stín Rychlý ($799, 48 obch.), Stín Velký ($960, 46 obch.), Věštec ($999, 0 obch.)
-SROVNÁNÍ S TRHEM od 2026-11-02 (kdyby se jen drželo): S&P 500 -3.0 %, bitcoin -35.0 %
+SROVNÁNÍ S TRHEM od 2026-11-02 (kdyby se jen drželo): S&P 500 -3.0 %, bitcoin -34.7 %
 
 POSLEDNÍ UDÁLOSTI:
    2026-12-29T07:52:58+00:00 🌡️ Nálada trhu: risk_on → neutral (BTC ↓, S&P ↑)
