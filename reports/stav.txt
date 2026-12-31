@@ -70,4 +70,4 @@ POSLEDNÍ UDÁLOSTI:
 💀 Orbit: $1000.91 (+0.1 %) · 2 obch. · úspěšnost 50 % · PF 2.33 · ✝ vyřazen na přání Jaku
    2026-12-30T22:07:11+00:00 🌡️ Nálada trhu: neutral → risk_on (BTC ↑, S&P ↑)
 
-GROK (radar trendů): Grok odmítl klíč, pauza do 2026-12-31T04:13 - HTTP 400: {"code":"invalid-argument","error":"Incorrect API key provided. You can obtain an API key 
+GROK (radar trendů): Grok odmítl klíč, pauza do 2026-12-31T12:17 - HTTP 400: {"code":"invalid-argument","error":"Incorrect API key provided. You can obtain an API key 
