@@ -47,11 +47,9 @@ Portfolio [ALIVE] $48798.34 (-2.40 %) | obchodů 9, úspěšnost 44 %, PF 0.55, 
 
 CELKEM (živí boti) $52670.04 z $54000 (-2.46 %)
 HŘBITOV: Orbit ($1001, 2 obch.), Trendy ($996, 12 obch.), Memec ($993, 39 obch.), Vlna ($976, 14 obch.), Šeptač ($999, 0 obch.), Medvěd ($935, 18 obch.), Kapitán ($999, 0 obch.), Degen II ($996, 5 obch.), Lovec ($965, 10 obch.), Stín ($949, 75 obch.), Stín Opatrný ($804, 37 obch.), Stín Rychlý ($799, 48 obch.), Stín Velký ($960, 46 obch.), Věštec ($999, 0 obch.)
-SROVNÁNÍ S TRHEM od 2026-11-02 (kdyby se jen drželo): S&P 500 -3.9 %, bitcoin -36.8 %
+SROVNÁNÍ S TRHEM od 2026-11-02 (kdyby se jen drželo): S&P 500 -3.9 %, bitcoin -36.9 %
 
 POSLEDNÍ UDÁLOSTI:
-   2026-12-29T21:15:15+00:00 📊 Denní souhrn 29.12. · nálada trhu: neutral
-💀 Orbit: $1000.91 (+0.1 %) · 2 obch. · úspěšnost 50 % · PF 2.33 · ✝ vyřazen na přání Jaku
    2026-12-30T00:00:49+00:00 🛡️ Stín Velký: max 25% peněženky v jednom symbolu - nákup AVAX/USD zmenšila z $331 na $251
    2026-12-30T00:00:50+00:00 🐻 Stín Velký (simulace) otevřel short AVAX/USD za $251 @ 5.49516, stop 5.71497 - sestupný trend, -2.5 % za 24 h · paměť: podobné obcho
    2026-12-30T05:53:16+00:00 🌡️ Nálada trhu: neutral → risk_on (BTC ↑, S&P ↑)
@@ -69,5 +67,6 @@ POSLEDNÍ UDÁLOSTI:
    2026-12-31T21:15:19+00:00 📊 Denní souhrn 31.12. · nálada trhu: neutral
 💀 Orbit: $1000.91 (+0.1 %) · 2 obch. · úspěšnost 50 % · PF 2.33 · ✝ vyřazen na přání Jaku
    2027-01-01T10:07:43+00:00 🌡️ Nálada trhu: neutral → risk_on (BTC ↑, S&P ↑)
+   2027-01-01T13:07:43+00:00 🌡️ Nálada trhu: risk_on → neutral (BTC ↓, S&P ↑)
 
 GROK (radar trendů): Grok odmítl klíč, pauza do 2027-01-01T12:30 - HTTP 400: {"code":"invalid-argument","error":"Incorrect API key provided. You can obtain an API key 
