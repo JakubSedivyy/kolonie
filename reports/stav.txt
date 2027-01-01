@@ -1,11 +1,11 @@
 ŽIVÝ STAV KOLONIE (papír) | běží od 2026-11-02T11:46 UTC
 
-Kompas [ALIVE] $969.58 (-3.04 %) | obchodů 0, úspěšnost 0 %, PF 0.00, max propad 4.6 %, poplatky $0.0
+Kompas [ALIVE] $969.53 (-3.05 %) | obchodů 0, úspěšnost 0 %, PF 0.00, max propad 4.6 %, poplatky $0.0
    otevřeno VTI: nákup 368.036, teď 356.34 (-3.2 %) - mezi 3 nejsilnějšími ETF (průměrný růst 3/6/12 měs. +4.0 %)
    otevřeno DBC: nákup 29.4168, teď 28.19 (-4.2 %) - mezi 3 nejsilnějšími ETF (průměrný růst 3/6/12 měs. +11.2 %)
    otevřeno VNQ: nákup 96.0332, teď 94.81 (-1.3 %) - mezi 3 nejsilnějšími ETF (průměrný růst 3/6/12 měs. +4.7 %)
 
-Lev [ALIVE] $941.48 (-5.85 %) | obchodů 2, úspěšnost 0 %, PF 0.00, max propad 9.3 %, poplatky $0.0
+Lev [ALIVE] $941.43 (-5.86 %) | obchodů 2, úspěšnost 0 %, PF 0.00, max propad 9.3 %, poplatky $0.0
    otevřeno LLY: nákup 1462.96, teď 1326.12 (-9.4 %) - 3. nejsilnější velká firma (6 měs. +25 %), nad 200denním průměrem
    otevřeno MA: nákup 667.504, teď 663.21 (-0.6 %) - 2. nejsilnější velká firma (6 měs. +25 %), nad 200denním průměrem
    otevřeno V: nákup 430.027, teď 434.33 (+1.0 %) - 4. nejsilnější velká firma (6 měs. +23 %), nad 200denním průměrem
@@ -14,15 +14,15 @@ Lev [ALIVE] $941.48 (-5.85 %) | obchodů 2, úspěšnost 0 %, PF 0.00, max propa
    2026-11-17T14:30 META: -3.92 $ (-2.1 %) trend zlomen (pod 200denním průměrem nebo 6 měsíců bez růstu)
    2026-12-14T14:31 MSFT: -29.93 $ (-15.8 %) trend zlomen (pod 200denním průměrem nebo 6 měsíců bez růstu)
 
-Sokol [ALIVE] $971.71 (-2.83 %) | obchodů 2, úspěšnost 0 %, PF 0.00, max propad 5.7 %, poplatky $0.0
+Sokol [ALIVE] $971.66 (-2.83 %) | obchodů 2, úspěšnost 0 %, PF 0.00, max propad 5.7 %, poplatky $0.0
    2026-11-24T14:30 DIA: -12.58 $ (-2.6 %) odraz hotový (nad 5denním průměrem)
    2026-11-24T14:30 IVV: -13.46 $ (-2.8 %) odraz hotový (nad 5denním průměrem)
 
-Spořič [ALIVE] $989.13 (-1.09 %) | obchodů 0, úspěšnost 0 %, PF 0.00, max propad 10.3 %, poplatky $0.0
+Spořič [ALIVE] $989.08 (-1.09 %) | obchodů 0, úspěšnost 0 %, PF 0.00, max propad 10.3 %, poplatky $0.0
    otevřeno IBIT: nákup 28.1248, teď 27.85 (-1.0 %) - pravidelné spoření: první týdenní nákup
    otevřeno VOO: nákup 670.546, teď 665.31 (-0.8 %) - pravidelné spoření: první týdenní nákup
 
-Portfolio [ALIVE] $48798.39 (-2.40 %) | obchodů 9, úspěšnost 44 %, PF 0.55, max propad 10.0 %, poplatky $0.0
+Portfolio [ALIVE] $48798.34 (-2.40 %) | obchodů 9, úspěšnost 44 %, PF 0.55, max propad 10.0 %, poplatky $0.0
    otevřeno MSFT: nákup 472.658, teď 456.9 (-3.3 %) - výběr velkých firem: čistá marže 41 %, zisk na akcii +31 %, cloud a AI
    otevřeno V: nákup 427.183, teď 434.09 (+1.6 %) - výběr velkých firem: čistá marže 51 %, výnos z kapitálu 65 %, platby p
    otevřeno AMZN: nákup 257.923, teď 269.74 (+4.6 %) - výběr velkých firem: zisk na akcii +29 %, cloud AWS; teď hodně investu
@@ -45,9 +45,9 @@ Portfolio [ALIVE] $48798.39 (-2.40 %) | obchodů 9, úspěšnost 44 %, PF 0.55, 
    2026-12-02T14:40 VGIT: -17.60 $ (-0.6 %) přestavba portfolia: už v něm nemá místo
    2026-12-02T14:40 XLRE: +0.74 $ (+0.2 %) přestavba portfolia: už v něm nemá místo
 
-CELKEM (živí boti) $52670.29 z $54000 (-2.46 %)
+CELKEM (živí boti) $52670.04 z $54000 (-2.46 %)
 HŘBITOV: Orbit ($1001, 2 obch.), Trendy ($996, 12 obch.), Memec ($993, 39 obch.), Vlna ($976, 14 obch.), Šeptač ($999, 0 obch.), Medvěd ($935, 18 obch.), Kapitán ($999, 0 obch.), Degen II ($996, 5 obch.), Lovec ($965, 10 obch.), Stín ($949, 75 obch.), Stín Opatrný ($804, 37 obch.), Stín Rychlý ($799, 48 obch.), Stín Velký ($960, 46 obch.), Věštec ($999, 0 obch.)
-SROVNÁNÍ S TRHEM od 2026-11-02 (kdyby se jen drželo): S&P 500 -3.9 %, bitcoin -36.8 %
+SROVNÁNÍ S TRHEM od 2026-11-02 (kdyby se jen drželo): S&P 500 -3.9 %, bitcoin -36.9 %
 
 POSLEDNÍ UDÁLOSTI:
    2026-12-29T16:10:46+00:00 💀 Stín Opatrný UMŘEL: za 30 dní nevydělal ($824.15)
