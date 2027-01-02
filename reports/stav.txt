@@ -70,4 +70,4 @@ POSLEDNÍ UDÁLOSTI:
    2027-01-01T21:15:13+00:00 📊 Denní souhrn 01.01. · nálada trhu: neutral
 💀 Orbit: $1000.91 (+0.1 %) · 2 obch. · úspěšnost 50 % · PF 2.33 · ✝ vyřazen na přání Jaku
 
-GROK (radar trendů): Grok odmítl klíč, pauza do 2027-01-02T04:36 - HTTP 400: {"code":"invalid-argument","error":"Incorrect API key provided. You can obtain an API key 
+GROK (radar trendů): Grok odmítl klíč, pauza do 2027-01-02T12:38 - HTTP 400: {"code":"invalid-argument","error":"Incorrect API key provided. You can obtain an API key 
